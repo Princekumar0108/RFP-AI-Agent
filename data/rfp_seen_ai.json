@@ -186,30 +186,30 @@
     }
   },
   "904690-2026": {
-    "hash": "aefb1a79cdac8c6e",
+    "hash": "d643e4074647ada4",
     "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T05:34:16.095Z",
+    "scoredAt": "2026-12-30T07:30:48.775Z",
     "result": {
       "workType": "salesforce",
-      "fitScore": 7,
-      "englishTitle": "Salesforce MOCA Application Third-Party Maintenance and Support Services",
-      "buyerDemand": "The buyer requires third-party application maintenance (TMA) for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+      "fitScore": 9,
+      "englishTitle": "Salesforce MOCA Application Third-Party Application Maintenance (TMA)",
+      "buyerDemand": "The buyer requires third-party application maintenance (TMA) services for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific developments over a 48-month period.",
       "matchedServices": [
         "Salesforce maintenance and support",
         "Salesforce development and administration"
       ],
       "requirementBullets": [
-        "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce-based MOCA application",
-        "Perform specific custom developments as requested by the buyer",
-        "Contract duration is for forty-eight (48) months",
-        "Economic evaluation based on total cost of services and linear GRAMP financial scoring formula"
+        "Perform corrective, adaptive, and evolutionary maintenance for the MOCA Salesforce application",
+        "Deliver specific custom developments and enhancements as requested",
+        "Execute services over a contract duration of forty-eight (48) months",
+        "Submit financial offers evaluated based on AFPA's financial simulation models"
       ],
       "deadline": "2027-02-17",
       "eligibilityRisk": "medium",
       "remoteOk": null,
       "estimatedValue": "",
-      "bidVerdict": "Check Eligibility",
-      "reason": "The tender explicitly requests Salesforce maintenance and custom development services for the MOCA application within an open lot, matching Salesforce maintenance and support."
+      "bidVerdict": "Recommended Bid",
+      "reason": "Matched via Lot LOT-0001 specs explicitly requiring Salesforce application maintenance and custom developments."
     }
   },
   "834347-2026": {
@@ -699,121 +699,116 @@
     }
   },
   "SERP-aHR0cHM6Ly95": {
-    "hash": "e03c98e3748ec839",
-    "version": "sf-hs-deep-lot-v4",
-    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "hash": "66ae7fee91289349",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T07:30:48.775Z",
     "result": {
       "workType": "salesforce",
       "fitScore": 9,
-      "englishTitle": "Salesforce Support and Customization for National Young Farmers Coalition",
-      "buyerDemand": "The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for their Development and National Organizing teams. The project includes ongoing system maintenance, report building, Quorum integration, QuickBooks integration, and acknowledgment letter automation.",
+      "englishTitle": "Salesforce Support Services for National Young Farmers Coalition",
+      "buyerDemand": "The buyer seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for Development and National Organizing teams. The work involves ongoing maintenance, troubleshooting reports/automations, and completing Quorum and QuickBooks integrations.",
       "matchedServices": [
         "Salesforce maintenance and support",
         "Salesforce integrations and APIs",
         "Salesforce automation and AI solutions"
       ],
       "requirementBullets": [
-        "Ongoing Salesforce maintenance covering system notifications, release updates, security alerts, and contact deduplication.",
-        "Troubleshooting broken reports, dashboards, and automations as needed by staff.",
-        "Building and maintaining integrations for Quorum, QuickBooks, and automated acknowledgment letter templates."
+        "Provide ongoing Salesforce maintenance including monthly contact deduplication, bulk uploads, and layout management",
+        "Troubleshoot and fix broken reports, dashboards, and automations",
+        "Integrate Quorum engagement data and build QuickBooks payment and invoice syncing workflows",
+        "Create automated processes for generating acknowledgment letters from opportunity stage changes"
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": true,
       "estimatedValue": "USD 10k",
       "bidVerdict": "Recommended Bid",
-      "reason": "Explicit Salesforce support, maintenance, and integration requirements are detailed in the procurement documents from youngfarmers.org, making this a strong match for Salesforce maintenance and integration services."
+      "reason": "Matched via notice and RFP documentation requesting ongoing Salesforce support, maintenance, and integrations."
     }
   },
   "SERP-aHR0cHM6Ly9w": {
-    "hash": "8cbcf215fb63fa5a",
-    "version": "sf-hs-deep-lot-v4",
-    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "hash": "2c71d0f5a8340647",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T07:31:07.984Z",
     "result": {
-      "workType": "salesforce",
-      "fitScore": 8,
-      "englishTitle": "Salesforce Support RFP Template & Partner Evaluation Scorecard",
-      "buyerDemand": "Prudentia Technologies provides a template and scorecard framework for organizations issuing requests for proposals for Salesforce managed services. The framework defines requirements for SLAs, scopes of service, team credentials, commercial models, and governance.",
-      "matchedServices": [
-        "Salesforce maintenance and support"
-      ],
-      "requirementBullets": [
-        "Define explicit scopes of service including administration, support tickets, enhancements, and reporting.",
-        "Establish rigorous SLA requirements with target response and resolution times.",
-        "Evaluate responder team qualifications, named resources, and commercial transparency."
-      ],
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Best AI Tools for Sales Proposals & RFP Responses in 2027",
+      "buyerDemand": "This is a blog post and vendor comparison guide discussing AI-powered proposal and RFP response tools, not a public solicitation or procurement tender from an actual buyer seeking to hire a consulting agency.",
+      "matchedServices": [],
+      "requirementBullets": [],
       "deadline": "",
-      "eligibilityRisk": "low",
-      "remoteOk": true,
+      "eligibilityRisk": "high",
+      "remoteOk": null,
       "estimatedValue": "",
-      "bidVerdict": "Recommended Bid",
-      "reason": "The document provides standard guidelines and templates explicitly focused on structuring Salesforce support and managed services contracts."
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is an informative blog article and software review page rather than a genuine tender solicitation from a buyer seeking CRM consulting or implementation services."
     }
   },
   "SERP-aHR0cHM6Ly90": {
-    "hash": "ba29ca2c1fc438fc",
-    "version": "sf-hs-deep-lot-v4",
-    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "hash": "5c8cb2312ff69c9c",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T07:30:48.775Z",
     "result": {
-      "workType": "salesforce",
-      "fitScore": 3,
-      "englishTitle": "Hunley Group AI RFP Response Software for Salesforce",
-      "buyerDemand": "Hunley Group offers an AI-driven software product that integrates with Salesforce to automate RFP intake, requirement extraction, and proposal generation. The tool automatically populates standard Opportunity records with bid details and requirements.",
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "RFP Intake Software for Salesforce by Hunley Group",
+      "buyerDemand": "The buyer offers a software product that automates RFP intake and parses solicitations into Salesforce records. This is a SaaS product offering rather than a consulting RFP.",
       "matchedServices": [],
       "requirementBullets": [
-        "Automated extraction of RFP requirements directly into Salesforce Opportunity records.",
-        "AI-driven fit assessment and requirement categorization."
+        "Software product advertisement for automated RFP ingestion into Salesforce",
+        "Vendor offering license-based tools for proposal teams"
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is a software product marketing page for AI RFP tools rather than a direct request for Salesforce consulting or implementation services."
+      "reason": "Rejected because it is a SaaS software product page rather than a genuine solicitation seeking to hire a consulting vendor."
     }
   },
   "SERP-aHR0cHM6Ly93": {
-    "hash": "3443d324852fce41",
-    "version": "sf-hs-deep-lot-v4",
-    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "hash": "8e4952c38bc92824",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T07:30:48.775Z",
     "result": {
-      "workType": "hubspot",
-      "fitScore": 3,
-      "englishTitle": "HubSpot Services for Public Sector by Campaign Creators",
-      "buyerDemand": "Campaign Creators provides digital marketing, website development, onboarding, and retainer services for HubSpot users in the public sector and related industries. The agency highlights its status as a HubSpot Elite Solutions Partner.",
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Custom Analytics Vendor RFP Submission Page",
+      "buyerDemand": "The vendor invites prospective clients to submit RFPs for Salesforce and Microsoft Dynamics services. This is a vendor's marketing and intake page rather than a buyer's RFP.",
       "matchedServices": [],
       "requirementBullets": [
-        "HubSpot onboarding, migration, and integration development.",
-        "Website growth, conversion rate optimization, and HubSpot support enablement."
+        "Vendor intake page inviting third-party RFPs for consulting services",
+        "Lists service offerings including Salesforce implementation and managed services"
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is a marketing landing page promoting an agency's own HubSpot services rather than an open public tender or RFP."
+      "reason": "Rejected because this is a consulting agency's intake page for receiving RFPs rather than an actual buyer solicitation."
     }
   },
   "SERP-aHR0cHM6Ly9y": {
-    "hash": "60e9599a79cb8863",
-    "version": "sf-hs-deep-lot-v4",
-    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "hash": "c6024ba7ef5c562c",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T07:30:48.775Z",
     "result": {
       "workType": "hubspot",
-      "fitScore": 3,
-      "englishTitle": "Rohirrim HubSpot CRM Integration and Proposal Software",
-      "buyerDemand": "Rohirrim provides AI-powered proposal writing software featuring a direct integration with HubSpot Sales Hub. The platform helps teams bring CRM context and deal history from HubSpot into proposal drafting workflows.",
+      "fitScore": 0,
+      "englishTitle": "Rohirrim HubSpot CRM Integration and Proposal Feature",
+      "buyerDemand": "The notice highlights software capabilities for integrating HubSpot Sales Hub with proposal generation tools. This is a software feature description rather than an open client tender.",
       "matchedServices": [],
       "requirementBullets": [
-        "Connect HubSpot Sales Hub opportunities and deal context into proposal generation tools.",
-        "Verify data synchronization and record mapping between HubSpot accounts and the control center."
+        "Software feature overview for connecting HubSpot CRM data to proposal writing tools",
+        "Demonstration of syncing deal records and discovery notes"
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is a software vendor feature page describing their HubSpot integration capabilities rather than an open consulting RFP."
+      "reason": "Rejected as this is a software platform feature description rather than a live procurement solicitation."
     }
   },
   "SERP-aHR0cHM6Ly94": {
@@ -836,6 +831,28 @@
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
       "reason": "This is a translation management system (TMS) software platform page referencing a HubSpot connector, not an open HubSpot implementation or consulting tender."
+    }
+  },
+  "SERP-aHR0cHM6Ly9v": {
+    "hash": "1779c23aa41ec77e",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T07:30:48.775Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "VA Enterprise Solicitation and Salesforce Agentforce Inquiry",
+      "buyerDemand": "The buyer reports on upcoming government solicitations and market research regarding Salesforce Agentforce and Einstein AI. No direct open RFP is being tendered for vendor response.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Market research news article regarding VA GSA MAS and Salesforce Agentforce",
+        "Mentions potential upcoming federal opportunities"
+      ],
+      "deadline": "",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Rejected as this is an industry news article discussing upcoming agency interest rather than an active RFP solicitation."
     }
   }
 }

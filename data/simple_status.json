@@ -3,16 +3,16 @@
   "apiUrl": "https://api.ted.europa.eu/v3/notices/search",
   "apiStatus": "working",
   "lastHttpStatus": 200,
-  "lastCheckedAt": "2026-12-30T05:33:20.146Z",
+  "lastCheckedAt": "2026-12-30T07:37:36.264Z",
   "lastError": null,
   "lastKeywordMode": "both",
   "lastWindowMode": "open",
-  "lastFetchedCount": 4,
+  "lastFetchedCount": 10,
   "lastAddedCount": 0,
   "googleWebhookUrl": "https://script.google.com/macros/s/AKfycbxWUNgKHGksp80KDJf6MF7THk6D1E9s4G0pbzvp3WU_pkXIbaWWyz-W8w4IVwO8CLYh/exec",
-  "lastWebhookSyncAt": "2026-12-30T05:34:18.166Z",
+  "lastWebhookSyncAt": "2026-12-30T07:38:25.513Z",
   "lastWebhookError": null,
-  "lastWebhookSummary": "Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (76 total in Google Sheet).",
+  "lastWebhookSummary": "Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (3 total in Google Sheet).",
   "googleSheetUrl": "https://docs.google.com/spreadsheets/d/1mANRLJzbt4Yy2jW79dMckyYbX0VAjxrufe0s3gbwL-k/edit",
   "apiSources": [
     {
@@ -23,7 +23,7 @@
       "httpStatus": 200,
       "matchedCount": 1,
       "scannedCount": 8,
-      "lastCheckedAt": "2026-12-30T05:33:20.155Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.265Z",
       "error": null
     },
     {
@@ -34,7 +34,7 @@
       "httpStatus": 200,
       "matchedCount": 1,
       "scannedCount": 58,
-      "lastCheckedAt": "2026-12-30T05:33:20.188Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.265Z",
       "error": null
     },
     {
@@ -45,7 +45,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 10,
-      "lastCheckedAt": "2026-12-30T05:33:20.194Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.266Z",
       "error": null
     },
     {
@@ -56,7 +56,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 0,
-      "lastCheckedAt": "2026-12-30T05:33:20.196Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.266Z",
       "error": null
     },
     {
@@ -67,7 +67,7 @@
       "httpStatus": 200,
       "matchedCount": 2,
       "scannedCount": 800,
-      "lastCheckedAt": "2026-12-30T05:33:20.197Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.266Z",
       "error": null
     },
     {
@@ -78,7 +78,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 964,
-      "lastCheckedAt": "2026-12-30T05:33:20.198Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.266Z",
       "error": null
     },
     {
@@ -89,7 +89,29 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 219,
-      "lastCheckedAt": "2026-12-30T05:33:20.199Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.267Z",
+      "error": null
+    },
+    {
+      "id": "simap-ch",
+      "name": "Switzerland SIMAP.ch API",
+      "region": "Switzerland (DE/FR/IT/EN -> EN)",
+      "status": "working",
+      "httpStatus": 200,
+      "matchedCount": 0,
+      "scannedCount": 11,
+      "lastCheckedAt": "2026-12-30T07:37:36.267Z",
+      "error": null
+    },
+    {
+      "id": "colombia-secop",
+      "name": "Colombia SECOP II Open API",
+      "region": "Colombia (Spanish -> EN)",
+      "status": "working",
+      "httpStatus": 200,
+      "matchedCount": 0,
+      "scannedCount": 0,
+      "lastCheckedAt": "2026-12-30T07:37:36.267Z",
       "error": null
     },
     {
@@ -99,20 +121,20 @@
       "status": "working",
       "httpStatus": 200,
       "matchedCount": 0,
-      "scannedCount": 2,
-      "lastCheckedAt": "2026-12-30T05:33:20.201Z",
+      "scannedCount": 52,
+      "lastCheckedAt": "2026-12-30T07:37:36.268Z",
       "error": null
     },
     {
       "id": "serp-search",
       "name": "SerpAPI Global & India/UAE Portals",
       "region": "Global + India (GeM) + UAE + UN",
-      "status": "needs-key",
-      "httpStatus": 429,
-      "matchedCount": 0,
-      "scannedCount": 0,
-      "lastCheckedAt": "2026-12-30T05:33:20.203Z",
-      "error": "Live web search quota exceeded on free tier — add SERPAPI_KEY (or select a billing-enabled Gemini key in Settings > Secrets) to enable Global/India/UAE search.",
+      "status": "working",
+      "httpStatus": 200,
+      "matchedCount": 7,
+      "scannedCount": 30,
+      "lastCheckedAt": "2026-12-30T07:37:36.268Z",
+      "error": null,
       "requiresKeyEnv": "SERPAPI_KEY"
     },
     {
@@ -123,7 +145,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 0,
-      "lastCheckedAt": "2026-12-30T05:33:20.208Z",
+      "lastCheckedAt": "2026-12-30T07:37:36.271Z",
       "error": null
     }
   ],
@@ -132,10 +154,50 @@
     "intervalHours": 1,
     "keywordMode": "both",
     "windowMode": "open",
-    "nextRunAt": "2026-12-30T05:54:56.629Z",
-    "lastAutoRunAt": "2026-12-30T04:54:17.930Z"
+    "nextRunAt": "2026-12-30T08:31:08.063Z",
+    "lastAutoRunAt": "2026-12-30T07:29:38.493Z"
   },
   "logs": [
+    {
+      "time": "2026-12-30T07:38:25.513Z",
+      "level": "ok",
+      "message": "[Google Sheet Auto-Sync] Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (3 total in Google Sheet)."
+    },
+    {
+      "time": "2026-12-30T07:37:36.264Z",
+      "level": "ok",
+      "message": "[Manual] 12/11 free APIs live · Scanned 10 candidates · AI translated/scored 0 new (10 cached) -> 3 relevant English RFP(s) saved (10.2 KB)."
+    },
+    {
+      "time": "2026-12-30T07:37:26.800Z",
+      "level": "ok",
+      "message": "[Google Sheet Auto-Sync] Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (3 total in Google Sheet)."
+    },
+    {
+      "time": "2026-12-30T07:36:39.891Z",
+      "level": "ok",
+      "message": "[Manual] 12/11 free APIs live · Scanned 10 candidates · AI translated/scored 0 new (10 cached) -> 3 relevant English RFP(s) saved (10.2 KB)."
+    },
+    {
+      "time": "2026-12-30T07:32:10.910Z",
+      "level": "ok",
+      "message": "[Google Sheet Auto-Sync] Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (3 total in Google Sheet)."
+    },
+    {
+      "time": "2026-12-30T07:31:22.421Z",
+      "level": "ok",
+      "message": "[Manual] 12/11 free APIs live · Scanned 10 candidates · AI translated/scored 0 new (10 cached) -> 3 relevant English RFP(s) saved (10.2 KB)."
+    },
+    {
+      "time": "2026-12-30T07:31:11.757Z",
+      "level": "ok",
+      "message": "[Google Sheet Auto-Sync] Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (3 total in Google Sheet)."
+    },
+    {
+      "time": "2026-12-30T07:29:38.493Z",
+      "level": "ok",
+      "message": "[Auto-Run] 12/11 free APIs live · Scanned 10 candidates · AI translated/scored 7 new (3 cached) -> 3 relevant English RFP(s) saved (10.2 KB)."
+    },
     {
       "time": "2026-12-30T05:34:18.166Z",
       "level": "ok",
@@ -345,46 +407,6 @@
       "time": "2026-12-29T08:28:52.912Z",
       "level": "ok",
       "message": "[Google Sheet Auto-Sync] Appended 0 new row(s) below previous rows and refreshed 94 row(s) (94 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T08:28:30.115Z",
-      "level": "ok",
-      "message": "[Auto-Run] 5/5 free APIs live — found 94 RFP(s). Appended 0 new row(s) below previous 94 row(s) in data/rfps.xlsx (94 total, 25.8 KB)."
-    },
-    {
-      "time": "2026-12-29T07:16:24.690Z",
-      "level": "ok",
-      "message": "[Google Sheet Auto-Sync] Appended 12 new row(s) below previous rows and refreshed 82 row(s) (94 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T07:15:58.467Z",
-      "level": "ok",
-      "message": "[Manual] 5/5 free APIs live — found 94 RFP(s). Appended 13 new row(s) below previous 81 row(s) in data/rfps.xlsx (94 total, 25.8 KB)."
-    },
-    {
-      "time": "2026-12-29T06:54:55.038Z",
-      "level": "ok",
-      "message": "[Google Sheet Auto-Sync] Connected webhook — Appended 0 new row(s) below previous rows and refreshed 81 row(s) (82 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T06:17:40.266Z",
-      "level": "ok",
-      "message": "[Google Sheet Auto-Sync] Connected webhook — Appended 0 new row(s) below previous rows and refreshed 82 row(s) (82 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T06:16:42.355Z",
-      "level": "ok",
-      "message": "[Auto-Run] 4/5 free APIs live — found 82 RFP(s). Appended 1 new row(s) below previous 81 row(s) in data/rfps.xlsx (82 total, 22.9 KB)."
-    },
-    {
-      "time": "2026-12-24T08:28:21.567Z",
-      "level": "ok",
-      "message": "[Manual] 5/5 free APIs live — found 81 RFP(s). Appended 14 new row(s) below previous 67 row(s) in data/rfps.xlsx (81 total, 22.7 KB)."
-    },
-    {
-      "time": "2026-12-24T08:25:58.535Z",
-      "level": "ok",
-      "message": "[Auto-Run] 5/5 free APIs live — found 64 RFP(s). Appended 0 new row(s) below previous 67 row(s) in data/rfps.xlsx (67 total, 21.2 KB)."
     }
   ]
 }
