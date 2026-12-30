@@ -1,0 +1,581 @@
+Step 12: Compliance, limits, costs and troubleshooting
+Compliance
+•	Collect only public posts. Never log in to a site to scrape it, and never scrape LinkedIn directly.
+•	Read each site's terms of use and robots.txt before fetching pages yourself. Prefer official APIs and search APIs.
+•	Cold email and calling rules differ by region: GDPR and PECR in the EU and UK, CAN-SPAM and TCPA in the US, the Spam Act in Australia, and TRAI/DND rules in India. Include a clear opt-out in every email, and check the rules before you call or text anyone.
+•	Store only the data you need (name, company, public link). Delete leads you will not contact.
+Realistic expectations
+•	A well-tuned run produces roughly 20 to 50 qualified leads a week. It will not produce thousands of good leads.
+•	Reddit and community posts give the best leads. Job posts give the highest volume but the lowest conversion.
+•	Contact data from enrichment tools is often incomplete. Plan to find some contacts manually.
+Approximate monthly cost (confirm each provider's current pricing)
+Item	Approximate cost
+Claude scoring on a small model	A few dollars to $15
+Jobs API (JSearch, Adzuna)	Free tier to about $25
+SerpAPI for site searches	About $25 to $75
+Apollo or Hunter for contacts	Free tier to about $50
+Server or scheduler	Free (GitHub Actions) to about $5
+Troubleshooting
+Problem	Fix
+Claude returns text that is not valid JSON	The scorer already trims to the outer braces. If it still fails, lower the text length or add "Return only JSON" to the end of the user message.
+Too many irrelevant leads	Tighten the rubric in SYSTEM_PROMPT and raise MIN_SCORE to 7.
+Too few leads	Add query phrases in config.py and the community PHRASES lists, and widen the search window.
+Google Sheets write fails	Confirm the sheet is shared with the service account's email as Editor and the Sheets API is enabled.
+Reddit returns nothing	Check the client ID and secret, and that REDDIT_USER_AGENT is set.
+A community collector stops working	For Method A, check your SerpAPI quota. For Method B, the site's HTML changed, so update the CSS selector.
+Same lead appears twice	Delete data/seen.json only if you want a full reset. Otherwise check that URLs are stable and not carrying tracking parameters.
+Improving results over time. Review the Sheet weekly. Mark each lead's status as contacted, replied or won. Feed the lead types that actually converted back into the Step 1 rubric, and remove sources that produce only noise.
+Agent 2: RFP and Tender Finder
+RFP Agent, Step 1: What it does and where RFPs live
+This second agent finds open Salesforce, HubSpot and web design RFPs worldwide, drops expired ones, scores each against your company, and writes the live ones to CSV, Excel and a second Google Sheet tab. It reuses the project, keys, scorer pattern and storage code from Agent 1.
+RFPs are not in one place. Government buyers publish on official portals, many of which have free APIs. Private companies mostly send RFPs directly to invited vendors, so they appear only on paid aggregators or by search. Plan for three source layers:
+Layer	Sources	Method	Coverage
+Official APIs	SAM.gov (US federal), TED (EU), UK Contracts Finder and Find a Tender	Free APIs with date and keyword filters	Strong for government RFPs in those regions
+Other national and development portals	Canada (CanadaBuys), Australia (AusTender), India (GeM, CPPP), UAE and Dubai portals, UNGM (United Nations), World Bank, ADB	Portal email alerts, open-data downloads, or search API	Varies by portal; several need a free registration
+Search and aggregators	Google search through SerpAPI, plus a paid tender aggregator (for example DgMarket, GlobalTenders, TendersOnTime or BidNet)	Search API, or the aggregator's own API or email alerts	Widest global reach, including some private-sector RFPs
+Be aware of three limits before you build:
+•	Eligibility. Many government RFPs require local registration, local presence or prior local contracts. Claude flags these so you do not waste time on tenders you cannot win.
+•	Private RFPs are mostly invisible. Public sources show mainly government and public-sector buyers.
+•	Some portals block automation or use captchas (India's CPPP is one). For those, use the portal's own email alert and import it, rather than scraping.
+Project additions:
+lead-agent/
+  rfp/
+    __init__.py
+    rfp_models.py
+    sam_gov.py
+    ted_eu.py
+    uk_tenders.py
+    search_rfps.py
+    rfp_scorer.py
+    rfp_storage.py
+    rfp_main.py
+  data/
+    rfps.csv
+    rfps.xlsx
+    rfp_seen.json
+RFP Agent, Step 2: Config and data model
+Add these lines to config.py:
+# config.py (additions)
+SAM_GOV_API_KEY = os.getenv("SAM_GOV_API_KEY")   # free key from sam.gov, under your account's API Key section
+
+RFP_KEYWORDS = [
+    "Salesforce",
+    "HubSpot",
+    "CRM implementation",
+    "CRM platform",
+    "website design",
+    "website redesign",
+    "web design services",
+    "website development",
+]
+
+# EU procurement classification codes. Confirm each on the TED site before relying on it.
+TED_CPV_CODES = ["72413000", "72212000", "72200000"]
+
+RFP_MIN_SCORE = 6
+Add SAM_GOV_API_KEY=your_key to .env.
+# rfp/rfp_models.py
+from dataclasses import dataclass, asdict, field
+from datetime import datetime
+
+
+@dataclass
+class RfpItem:
+    source: str             # sam_gov, ted, uk_contracts, search
+    title: str
+    description: str
+    url: str
+    buyer: str = ""
+    country: str = ""
+    published: str = ""
+    deadline: str = ""      # ISO date, YYYY-MM-DD, empty if unknown
+    value: str = ""
+    collected_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
+
+    def to_dict(self):
+        return asdict(self)
+RFP Agent, Step 3: Official portal collectors
+Each collector returns RfpItem records. API parameters and field names change over time, so confirm each one against the portal's current API documentation. Every collector keeps its own try block in the pipeline, so one failing portal does not stop the others.
+US federal: SAM.gov. Register for a free account at sam.gov, then generate an API key. The Get Opportunities API filters by posting date, title and notice type, and requires the date range in MM/DD/YYYY format.
+# rfp/sam_gov.py
+import time
+import requests
+from datetime import datetime, timedelta
+
+import config
+from rfp.rfp_models import RfpItem
+
+SAM_URL = "https://api.sam.gov/opportunities/v2/search"
+
+
+def collect_sam(days_back=14):
+    today = datetime.utcnow()
+    posted_from = (today - timedelta(days=days_back)).strftime("%m/%d/%Y")
+    posted_to = today.strftime("%m/%d/%Y")
+    items, seen = [], set()
+
+    for keyword in config.RFP_KEYWORDS:
+        params = {
+            "api_key": config.SAM_GOV_API_KEY,
+            "postedFrom": posted_from,
+            "postedTo": posted_to,
+            "title": keyword,
+            "ptype": "o,k,r",   # solicitation, combined synopsis/solicitation, sources sought
+            "limit": 50,
+        }
+        try:
+            r = requests.get(SAM_URL, params=params, timeout=40)
+            r.raise_for_status()
+            for opp in r.json().get("opportunitiesData", []):
+                nid = opp.get("noticeId")
+                if nid in seen:
+                    continue
+                seen.add(nid)
+                deadline = (opp.get("responseDeadLine") or "")[:10]
+                items.append(RfpItem(
+                    source="sam_gov",
+                    title=opp.get("title", ""),
+                    description=f"Type: {opp.get('type', '')}. Set-aside: {opp.get('typeOfSetAsideDescription', '')}. NAICS: {opp.get('naicsCode', '')}.",
+                    url=opp.get("uiLink", ""),
+                    buyer=opp.get("fullParentPathName", ""),
+                    country="United States",
+                    published=opp.get("postedDate", ""),
+                    deadline=deadline,
+                ))
+        except Exception as e:
+            print(f"[sam_gov] {keyword}: {e}")
+        time.sleep(1)
+
+    print(f"[sam_gov] collected {len(items)} items")
+    return items
+European Union: TED. TED publishes tenders from every EU country and has a free search API that takes an expert-search query. Check the field names in TED's API documentation, because they are specific to its notice schema.
+# rfp/ted_eu.py
+import requests
+from datetime import datetime, timedelta
+
+import config
+from rfp.rfp_models import RfpItem
+
+TED_URL = "https://api.ted.europa.eu/v3/notices/search"
+
+
+def collect_ted(days_back=14):
+    since = (datetime.utcnow() - timedelta(days=days_back)).strftime("%Y%m%d")
+    cpv = " OR ".join(f"classification-cpv={c}" for c in config.TED_CPV_CODES)
+    query = f"({cpv}) AND publication-date>={since}"
+    body = {
+        "query": query,
+        "fields": ["publication-number", "notice-title", "buyer-name", "deadline-receipt-tender-date-lot", "publication-date"],
+        "page": 1,
+        "limit": 100,
+    }
+    items = []
+    try:
+        r = requests.post(TED_URL, json=body, timeout=60)
+        r.raise_for_status()
+        for n in r.json().get("notices", []):
+            pub = n.get("publication-number", "")
+            title = n.get("notice-title", "")
+            if isinstance(title, dict):          # titles come as a dict keyed by language
+                title = next(iter(title.values()), "")
+            if isinstance(title, list):
+                title = " ".join(title)
+            deadline = n.get("deadline-receipt-tender-date-lot", "")
+            if isinstance(deadline, list):
+                deadline = deadline[0] if deadline else ""
+            items.append(RfpItem(
+                source="ted",
+                title=str(title),
+                description="EU tender, CPV-matched",
+                url=f"https://ted.europa.eu/en/notice/-/detail/{pub}",
+                buyer=str(n.get("buyer-name", "")),
+                country="European Union",
+                published=str(n.get("publication-date", "")),
+                deadline=str(deadline)[:10],
+            ))
+    except Exception as e:
+        print(f"[ted] {e}")
+    print(f"[ted] collected {len(items)} items")
+    return items
+United Kingdom: Contracts Finder and Find a Tender. Both publish open data in the OCDS format, so one parser covers both.
+# rfp/uk_tenders.py
+import requests
+from datetime import datetime, timedelta
+
+from rfp.rfp_models import RfpItem
+
+CONTRACTS_FINDER = "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search"
+FIND_A_TENDER = "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
+
+
+def _parse(packages, source):
+    items = []
+    for pkg in packages:
+        for rel in pkg.get("releases", []):
+            tender = rel.get("tender", {})
+            title = tender.get("title", "")
+            if not title:
+                continue
+            items.append(RfpItem(
+                source=source,
+                title=title,
+                description=(tender.get("description") or "")[:1500],
+                url=rel.get("id", "") if str(rel.get("id", "")).startswith("http") else "",
+                buyer=rel.get("buyer", {}).get("name", ""),
+                country="United Kingdom",
+                published=rel.get("date", ""),
+                deadline=(tender.get("tenderPeriod", {}).get("endDate") or "")[:10],
+                value=str(tender.get("value", {}).get("amount", "")),
+            ))
+    return items
+
+
+def collect_uk(days_back=7):
+    since = (datetime.utcnow() - timedelta(days=days_back)).strftime("%Y-%m-%dT00:00:00")
+    items = []
+    try:
+        r = requests.get(CONTRACTS_FINDER, params={"publishedFrom": since, "stages": "tender", "limit": 100}, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        items += _parse([data] if "releases" in data else data.get("results", []), "uk_contracts")
+    except Exception as e:
+        print(f"[uk_contracts] {e}")
+    try:
+        r = requests.get(FIND_A_TENDER, params={"updatedFrom": since, "stages": "tender", "limit": 100}, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        items += _parse([data] if "releases" in data else data.get("results", []), "find_a_tender")
+    except Exception as e:
+        print(f"[find_a_tender] {e}")
+    print(f"[uk] collected {len(items)} items")
+    return items
+The UK and TED collectors pull every tender in the matching category, so keyword filtering happens in the scorer in Step 5. The UK items may lack a clickable URL; if so, use the notice ID to build the link shown on the portal.
+RFP Agent, Step 4: Other countries and global search
+For countries without a simple open API, use three methods together.
+Method A: Google search through SerpAPI. This finds RFP pages from any country, including private-sector ones. It reuses serp_search from Agent 1's collectors/community_search.py.
+# rfp/search_rfps.py
+import time
+
+from collectors.community_search import serp_search
+from rfp.rfp_models import RfpItem
+
+TOPICS = ["Salesforce", "HubSpot", "CRM implementation", "website redesign", "web design services"]
+TERMS = ["request for proposal", "RFP", "invitation to tender", "expression of interest", "call for proposals"]
+
+# Country-specific portals and domains worth searching directly
+PORTAL_SITES = {
+    "India": ["gem.gov.in", "eprocure.gov.in", "tenderdetail.com"],
+    "UAE": ["dubaipulse.gov.ae", "esupply.dubai.gov.ae", "mof.gov.ae"],
+    "Australia": ["tenders.gov.au", "tenders.nsw.gov.au", "tenders.vic.gov.au"],
+    "Canada": ["canadabuys.canada.ca", "merx.com"],
+    "United Nations": ["ungm.org"],
+    "World Bank": ["projects.worldbank.org"],
+}
+
+
+def collect_search_rfps():
+    items, seen = [], set()
+
+    def add(results, source, country):
+        for res in results:
+            link = res.get("link", "")
+            if link in seen:
+                continue
+            seen.add(link)
+            items.append(RfpItem(
+                source=source,
+                title=res.get("title", ""),
+                description=res.get("snippet", ""),
+                url=link,
+                country=country,
+                published=res.get("date", ""),
+            ))
+
+    # Worldwide search
+    for topic in TOPICS:
+        for term in TERMS:
+            try:
+                add(serp_search(f'"{topic}" "{term}"', num=20, tbs="qdr:m"), "search", "")
+            except Exception as e:
+                print(f"[search] {topic} / {term}: {e}")
+            time.sleep(1)
+
+    # Country portals
+    for country, sites in PORTAL_SITES.items():
+        for site in sites:
+            for topic in ["Salesforce", "HubSpot", "CRM", "website design"]:
+                try:
+                    add(serp_search(f"site:{site} {topic} tender OR RFP", num=10, tbs="qdr:m"), f"search_{site}", country)
+                except Exception as e:
+                    print(f"[search] {site} / {topic}: {e}")
+                time.sleep(1)
+
+    print(f"[search] collected {len(items)} items")
+    return items
+Method B: portal email alerts. Most national portals let you save a search and email you new matches. Register on SAM.gov, CanadaBuys, GeM, UNGM, TED and the UK portals, save searches for the keywords in config.RFP_KEYWORDS, and send the alerts to one dedicated address. Then forward each alert into the pipeline either by pasting links into a manual_rfps.csv (columns: title, url, country, deadline) or by reading that mailbox with IMAP. The CSV importer is in Step 7.
+Method C: a paid tender aggregator. Services such as DgMarket, GlobalTenders and TendersOnTime cover many countries and some private-sector RFPs in one feed. If the aggregator offers an API or an RSS feed, add one more collector that returns RfpItem records. Check each aggregator's coverage of your target countries and its terms, and start with a trial.
+For private-sector RFPs, the realistic route is relationships. Salesforce and HubSpot partner directories, partner-program referral requests, and LinkedIn conversations with buyers are where most private RFPs reach vendors. The lead agent from Agent 1 supports those conversations.
+RFP Agent, Step 5: Live check and Claude scoring
+Three checks decide whether an RFP reaches your sheet. The code checks the deadline first, because a date is a fact and should not rest on a model's judgement. Claude then judges relevance, eligibility and fit.
+1.	Live check (code): drop any RFP whose deadline date has passed. If the deadline is unknown, keep it and let Claude look for one in the page text.
+2.	Relevance (Claude): is it really a Salesforce, HubSpot or web design project, and not a generic IT or printing tender that matched a keyword?
+3.	Eligibility and fit (Claude): does it require local registration, local presence or a certification you lack? Does the scope and size suit a consulting firm of your size?
+# rfp/rfp_scorer.py
+import json
+import re
+import requests
+import anthropic
+from datetime import datetime, date
+from bs4 import BeautifulSoup
+
+import config
+
+client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+
+SYSTEM_PROMPT = """You qualify RFPs and tenders for H&H Cloud, a Salesforce, HubSpot and AI consulting company based in India that also builds websites. It works remotely with clients worldwide.
+
+Relevant work types:
+- salesforce: Salesforce implementation, customisation, integration, migration, support, managed services
+- hubspot: HubSpot implementation, migration, integration, CRM and marketing automation
+- web_design: website design, redesign, development, CMS, UX
+- other_crm: general CRM selection or implementation where Salesforce or HubSpot would be a fit
+- not_relevant: anything else
+
+From the text, extract and judge:
+- deadline: the proposal submission deadline as YYYY-MM-DD, or empty if the text does not say
+- eligibility_risk: "low", "medium" or "high". High if it requires local registration, local presence, security clearance, a specific national certification, or the buyer's country only.
+- remote_ok: true, false or null if unclear
+- estimated_value: short text such as "USD 50k", or empty
+- summary: two sentences on what the buyer wants
+
+Score fit from 0 to 10, counting relevance, a realistic scope, and low eligibility risk.
+
+Return ONLY a JSON object with keys:
+work_type, fit_score (integer), deadline, eligibility_risk, remote_ok, estimated_value, summary, reason (one sentence)."""
+
+
+def fetch_page_text(url, max_chars=6000):
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (compatible; lead-agent/1.0)"}, timeout=25)
+        if r.status_code != 200:
+            return ""
+        soup = BeautifulSoup(r.text, "lxml")
+        for tag in soup(["script", "style", "nav", "footer"]):
+            tag.decompose()
+        return re.sub(r"\s+", " ", soup.get_text(" "))[:max_chars]
+    except Exception:
+        return ""
+
+
+def is_expired(deadline_str):
+    try:
+        return datetime.strptime(deadline_str[:10], "%Y-%m-%d").date() < date.today()
+    except Exception:
+        return False   # unknown or unparseable: keep
+
+
+def score_rfp(item):
+    text = item.description
+    if item.source.startswith("search") and len(text) < 400:
+        text = (text + " " + fetch_page_text(item.url)).strip()
+    user_content = (
+        f"Source: {item.source}\nTitle: {item.title}\nBuyer: {item.buyer}\n"
+        f"Country: {item.country}\nPublished: {item.published}\nDeadline: {item.deadline}\n"
+        f"Value: {item.value}\nToday's date: {date.today().isoformat()}\nText: {text[:5000]}"
+    )
+    try:
+        resp = client.messages.create(
+            model=config.CLAUDE_MODEL,
+            max_tokens=600,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": user_content}],
+        )
+        raw = resp.content[0].text.strip()
+        raw = raw[raw.find("{"): raw.rfind("}") + 1]
+        return json.loads(raw)
+    except Exception as e:
+        print(f"[rfp_scorer] failed on {item.url}: {e}")
+        return None
+
+
+def score_rfps(items):
+    live = [i for i in items if not is_expired(i.deadline)]
+    print(f"[rfp_scorer] {len(live)} of {len(items)} not expired")
+    results = []
+    for item in live:
+        r = score_rfp(item)
+        if not r or r.get("work_type") == "not_relevant":
+            continue
+        deadline = item.deadline or (r.get("deadline") or "")
+        if is_expired(deadline):      # re-check with the deadline Claude found in the text
+            continue
+        if int(r.get("fit_score", 0)) < config.RFP_MIN_SCORE:
+            continue
+        row = item.to_dict()
+        row.update({
+            "deadline": deadline,
+            "work_type": r.get("work_type", ""),
+            "fit_score": int(r.get("fit_score", 0)),
+            "eligibility_risk": r.get("eligibility_risk", ""),
+            "remote_ok": r.get("remote_ok"),
+            "estimated_value": r.get("estimated_value") or item.value,
+            "summary": r.get("summary", ""),
+            "reason": r.get("reason", ""),
+            "status": "new",
+        })
+        results.append(row)
+    results.sort(key=lambda x: (x["deadline"] or "9999", -x["fit_score"]))
+    print(f"[rfp_scorer] {len(results)} qualified RFPs")
+    return results
+The results are sorted by nearest deadline first, so the most urgent RFPs are at the top of your sheet. Open every high-scoring RFP link yourself before you spend time on a proposal, because the page is the source of truth for the deadline and the eligibility rules.
+RFP Agent, Step 6: Storage to CSV, Excel and Google Sheets
+RFPs go to their own files and their own Google Sheet tab named RFPs, so they never mix with leads. Create that tab by hand in the same Google Sheet.
+# rfp/rfp_storage.py
+import json
+import os
+import pandas as pd
+import gspread
+from google.oauth2.service_account import Credentials
+
+import config
+
+COLUMNS = [
+    "collected_at", "source", "work_type", "fit_score", "deadline", "title", "buyer",
+    "country", "estimated_value", "eligibility_risk", "remote_ok", "summary",
+    "reason", "url", "published", "status",
+]
+
+SEEN_PATH = os.path.join(config.DATA_DIR, "rfp_seen.json")
+CSV_PATH = os.path.join(config.DATA_DIR, "rfps.csv")
+XLSX_PATH = os.path.join(config.DATA_DIR, "rfps.xlsx")
+
+
+def load_seen():
+    if os.path.exists(SEEN_PATH):
+        with open(SEEN_PATH) as f:
+            return set(json.load(f))
+    return set()
+
+
+def save_seen(seen):
+    os.makedirs(config.DATA_DIR, exist_ok=True)
+    with open(SEEN_PATH, "w") as f:
+        json.dump(sorted(seen), f)
+
+
+def filter_new(items, seen):
+    fresh = []
+    for item in items:
+        key = item.url or item.title
+        if key and key not in seen:
+            fresh.append(item)
+            seen.add(key)
+    return fresh
+
+
+def save_all(rfps):
+    if not rfps:
+        print("[rfp_storage] nothing new to save")
+        return
+    os.makedirs(config.DATA_DIR, exist_ok=True)
+    new_df = pd.DataFrame(rfps).reindex(columns=COLUMNS).fillna("")
+    if os.path.exists(CSV_PATH):
+        df = pd.concat([pd.read_csv(CSV_PATH).fillna(""), new_df], ignore_index=True)
+    else:
+        df = new_df
+    df = df.drop_duplicates(subset="url", keep="first")
+    df.to_csv(CSV_PATH, index=False)
+    df.to_excel(XLSX_PATH, index=False)
+
+    try:
+        scopes = ["https://www.googleapis.com/auth/spreadsheets"]
+        creds = Credentials.from_service_account_file(config.GOOGLE_SERVICE_ACCOUNT_FILE, scopes=scopes)
+        sheet = gspread.authorize(creds).open_by_key(config.GOOGLE_SHEET_ID).worksheet("RFPs")
+        if not sheet.get_all_values():
+            sheet.append_row(COLUMNS)
+        sheet.append_rows([[str(r.get(c, "")) for c in COLUMNS] for r in rfps], value_input_option="USER_ENTERED")
+    except Exception as e:
+        print(f"[rfp_storage] Google Sheets failed, CSV and Excel were saved: {e}")
+    print(f"[rfp_storage] saved {len(rfps)} RFPs")
+A deadline passes while an RFP sits in your sheet. Add a conditional-format rule in Google Sheets that colours the deadline column red when the date is before today, and filter those rows out when you review.
+RFP Agent, Step 7: Main pipeline, manual imports and scheduling
+rfp_main.py runs every collector, adds anything you placed in manual_rfps.csv from portal email alerts, removes duplicates, scores, saves and prints the five nearest deadlines.
+# rfp/rfp_main.py
+import csv
+import os
+import schedule
+import time
+
+import config
+from rfp import rfp_storage
+from rfp.rfp_models import RfpItem
+from rfp.rfp_scorer import score_rfps
+from rfp.sam_gov import collect_sam
+from rfp.ted_eu import collect_ted
+from rfp.uk_tenders import collect_uk
+from rfp.search_rfps import collect_search_rfps
+
+MANUAL_CSV = os.path.join(config.DATA_DIR, "manual_rfps.csv")   # columns: title,url,country,deadline
+
+
+def collect_manual():
+    if not os.path.exists(MANUAL_CSV):
+        return []
+    items = []
+    with open(MANUAL_CSV, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            items.append(RfpItem(
+                source="search_manual",
+                title=row.get("title", ""),
+                description="",
+                url=row.get("url", ""),
+                country=row.get("country", ""),
+                deadline=row.get("deadline", ""),
+            ))
+    return items
+
+
+COLLECTORS = [
+    ("sam_gov", collect_sam),
+    ("ted", collect_ted),
+    ("uk", collect_uk),
+    ("search", collect_search_rfps),
+    ("manual", collect_manual),
+]
+
+
+def run_once():
+    all_items = []
+    for name, fn in COLLECTORS:
+        try:
+            all_items += fn()
+        except Exception as e:
+            print(f"[rfp_main] collector {name} failed: {e}")
+
+    seen = rfp_storage.load_seen()
+    fresh = rfp_storage.filter_new(all_items, seen)
+    print(f"[rfp_main] {len(all_items)} collected, {len(fresh)} new")
+
+    rfps = score_rfps(fresh)
+    rfp_storage.save_all(rfps)
+    rfp_storage.save_seen(seen)
+
+    for r in rfps[:5]:
+        print(f"  due {r['deadline'] or 'unknown'} | {r['fit_score']}/10 | {r['work_type']} | {r['title'][:70]} | {r['url']}")
+
+
+if __name__ == "__main__":
+    run_once()
+    schedule.every().day.at("08:30").do(run_once)
+    while True:
+        schedule.run_pending()
+        time.sleep(60)
+Run it from the project folder with python -m rfp.rfp_main. Schedule it the same way as Agent 1 (cron, Task Scheduler, GitHub Actions or n8n). To run both agents from one scheduler, call main.run_once() and rfp.rfp_main.run_once() one after the other.
+Add an __init__.py file (it can be empty) inside rfp/ and collectors/.
+Applying to RFPs: a working routine
+1.	Each morning, open the RFPs tab and sort by deadline.
+2.	Open the link and confirm the deadline, the eligibility rules and any mandatory registration.
+3.	Reject at once any RFP that needs local presence you do not have, unless you can partner with a local firm.
+4.	For the rest, set status to "bidding" and have Claude help draft the proposal from the RFP text: requirements matrix, approach, team, timeline and pricing.
+5.	Record the outcome (won, lost, no-bid) in the status column, and feed the reasons back into the system prompt in rfp_scorer.py.
+Compliance and honesty. Use official APIs and public pages only. Follow each portal's terms, and register where a portal requires it. Submit proposals through the buyer's official channel, and never state certifications or experience you d

@@ -1,0 +1,6 @@
+{
+  "name": "TenderScout — AI RFP & Tender Finder Agent",
+  "description": "Discover, filter, score, and export open Salesforce, HubSpot, CRM, web design, and IT consulting RFPs and tenders worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

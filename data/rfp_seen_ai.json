@@ -1,0 +1,841 @@
+{
+  "824382-2026": {
+    "hash": "976863c8e296724a",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 3,
+      "englishTitle": "Framework agreement for hiring ICT personnel and executing projects",
+      "buyerDemand": "The public agency is seeking a framework agreement for temporary IT staff augmentation and project execution across diverse lots like networks, development, security, and general packaged solutions. This is primarily a local staffing contract requiring physical resources rather than a direct remote agency software implementation.",
+      "deadline": "2027-01-19",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Primarily a local IT staff augmentation framework with high administrative barriers for remote agencies."
+    }
+  },
+  "862619-2026": {
+    "hash": "3fe0a384f74d65be",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 3,
+      "englishTitle": "Supply of Salesforce, Marketing Cloud, and AppExchange CRM licenses",
+      "buyerDemand": "The Port Authority of Barcelona is procuring enterprise software licenses specifically for Salesforce, Marketing Cloud, and AppExchange apps. This is a license procurement contract rather than a development or consulting project.",
+      "deadline": "2027-01-14",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 569k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Strictly software license reselling and supply, lacking implementation or consulting scope."
+    }
+  },
+  "891777-2026": {
+    "hash": "a48c155a6b3951a2",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 2,
+      "englishTitle": "Upgrade of Field Services applications from Salesforce to Geocall-NextGen",
+      "buyerDemand": "Autostrade per l'Italia is tendering an application upgrade project that explicitly migrates field services away from Salesforce over to the Geocall-NextGen platform. This represents a migration off Salesforce.",
+      "deadline": "2027-02-10",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "EUR 1800k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Project involves migrating away from Salesforce, which goes against H&H Cloud's focus."
+    }
+  },
+  "872318-2026": {
+    "hash": "afd790a64f6faf61",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 2,
+      "englishTitle": "Procurement of Salesforce Sales Cloud Enterprise licenses",
+      "buyerDemand": "Poolstok in Belgium is soliciting bids for the direct purchase of Salesforce Sales Cloud Enterprise licenses. No implementation, development, or consulting services are requested in this tender.",
+      "deadline": "2027-01-15",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Pure software license procurement with no consulting or development work."
+    }
+  },
+  "870826-2026": {
+    "hash": "976863c8e296724a",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 3,
+      "englishTitle": "Framework agreement for hiring ICT personnel and executing projects (Lot repeat)",
+      "buyerDemand": "This is a duplicate notice for hiring IT staff and running technical projects across various technology lots in Belgium. It focuses heavily on local talent placement rather than remote agency delivery.",
+      "deadline": "2027-01-19",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Duplicate IT staff-augmentation notice with high local presence barriers."
+    }
+  },
+  "852570-2026": {
+    "hash": "c065126699c2807d",
+    "version": "sf-hs-deep-lot-v3",
+    "scoredAt": "2026-12-29T13:15:38.206Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 8,
+      "englishTitle": "Integrated CRM and Customer Platform Procurement",
+      "buyerDemand": "The buyer seeks a cloud-based customer platform built around a common CRM to handle marketing, sales, customer service, and case management. The system will integrate with internal and external business systems, noting that HubSpot is currently used.",
+      "matchedServices": [
+        "HubSpot implementation and onboarding",
+        "HubSpot CRM development and customization"
+      ],
+      "requirementBullets": [
+        "Provision of a cloud-based SaaS CRM and customer platform for marketing, sales, and service",
+        "Support for customer journeys, automated processes, form handling, and comprehensive reporting",
+        "Compliance with GDPR and robust security requirements"
+      ],
+      "deadline": "2027-01-07",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "The procurement specifically references HubSpot as its current customer platform and requires comprehensive CRM capabilities matching HubSpot implementation scope."
+    }
+  },
+  "562793-2024": {
+    "hash": "e82bec06be35a575",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 4,
+      "englishTitle": "Dynamic Purchasing System for Analytics Consultants",
+      "buyerDemand": "Svenska Spel is establishing a dynamic purchasing system for consultants across various analytical roles, including CRM analysts and BI developers. This is a staffing pool framework rather than a software implementation project.",
+      "deadline": "2029-12-21",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "SEK 17000k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Consultant staff-placement framework rather than a dedicated CRM or web development project."
+    }
+  },
+  "260326-2026": {
+    "hash": "1066e3aebacf3b58",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 5,
+      "englishTitle": "Dynamic purchasing system for standard software and related services",
+      "buyerDemand": "SKI in Denmark is managing a broad dynamic purchasing system covering standard software, configuration, support, and consulting across functional areas including CRM. It acts as an overarching vendor catalog rather than a specific project.",
+      "deadline": "2051-08-17",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "DKK 95530000k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Broad framework catalog for standard software and CRM services requiring pre-qualification."
+    }
+  },
+  "893544-2026": {
+    "hash": "976863c8e296724a",
+    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 3,
+      "englishTitle": "Framework agreement for hiring ICT personnel and executing projects (Repeat)",
+      "buyerDemand": "Another publication of the Flemish employment agency framework for IT staff augmentation and project delivery. It centers on supplying local profiles rather than open remote consulting.",
+      "deadline": "2027-01-19",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Local staff augmentation framework unsuitable for remote development agencies."
+    }
+  },
+  "306584-2026": {
+    "hash": "1066e3aebacf3b58",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 5,
+      "englishTitle": "Danish Public Procurement Dynamic Purchasing System for Standard Software and CRM",
+      "buyerDemand": "The buyer is establishing a broad dynamic purchasing system for standard software, COTS, CRM applications, implementation, and support services. This is a multi-vendor framework agreement rather than a specific end-client project, making initial participation bureaucratic.",
+      "deadline": "2051-08-17",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "DKK 95530000k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "It is a massive framework agreement spanning multiple software categories in Denmark, requiring formal supplier onboarding."
+    }
+  },
+  "540341-2026": {
+    "hash": "1066e3aebacf3b58",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 5,
+      "englishTitle": "Danish Public Procurement Dynamic Purchasing System for Standard Software and CRM (Renewal)",
+      "buyerDemand": "The buyer is establishing a broad dynamic purchasing system for standard software, COTS, CRM applications, implementation, and support services. This is a multi-vendor framework agreement rather than a specific end-client project, making initial participation bureaucratic.",
+      "deadline": "2051-08-17",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "DKK 95530000k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "It is a massive framework agreement spanning multiple software categories in Denmark, requiring formal supplier onboarding."
+    }
+  },
+  "904690-2026": {
+    "hash": "aefb1a79cdac8c6e",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T05:34:16.095Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 7,
+      "englishTitle": "Salesforce MOCA Application Third-Party Maintenance and Support Services",
+      "buyerDemand": "The buyer requires third-party application maintenance (TMA) for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+      "matchedServices": [
+        "Salesforce maintenance and support",
+        "Salesforce development and administration"
+      ],
+      "requirementBullets": [
+        "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce-based MOCA application",
+        "Perform specific custom developments as requested by the buyer",
+        "Contract duration is for forty-eight (48) months",
+        "Economic evaluation based on total cost of services and linear GRAMP financial scoring formula"
+      ],
+      "deadline": "2027-02-17",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "The tender explicitly requests Salesforce maintenance and custom development services for the MOCA application within an open lot, matching Salesforce maintenance and support."
+    }
+  },
+  "834347-2026": {
+    "hash": "2eed86de4a2d5611",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 8,
+      "englishTitle": "Goethe-Institut Global Customer Relationship Management System Implementation",
+      "buyerDemand": "The buyer wants to procure and implement a CRM solution to support personalized student communications, marketing automation, lead management, and upselling across multiple international regions. This is a full CRM implementation and rollout project.",
+      "deadline": "2026-12-30",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "EUR 334k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Clear international CRM implementation and marketing automation project with a well-defined budget."
+    }
+  },
+  "765016-2026": {
+    "hash": "ed61d9ebcd3fa8d1",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 6,
+      "englishTitle": "University College Dublin Dynamic Purchasing System for Web Design and Services",
+      "buyerDemand": "The buyer wants to set up a dynamic purchasing system in two lots covering web design and development in TerminalFour, alongside SEO and accessibility consulting. This involves ongoing design and development task orders over multiple years.",
+      "deadline": "2036-12-07",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "EUR 1500k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Real web design and development demand, though structured as an institutional framework with specific CMS requirements."
+    }
+  },
+  "849914-2026": {
+    "hash": "c273b5e17a294981",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 4,
+      "englishTitle": "North Sea Resort Carolinensiel-Harlesiel Business Intelligence Dashboard Procurement",
+      "buyerDemand": "The buyer is procuring a Business Intelligence dashboard platform to aggregate and visualize destination tourism data and KPIs using algorithms and AI. While it includes data platform components, it is primarily a BI and analytics dashboard rather than core CRM or web development work.",
+      "deadline": "2027-01-13",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Focuses on regional business intelligence dashboards rather than standard CRM or web agency services."
+    }
+  },
+  "864541-2026": {
+    "hash": "992485578d2c2907",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 9,
+      "englishTitle": "Agri-Food Regulator Website Design, Development, Implementation and Support",
+      "buyerDemand": "The buyer needs a qualified web development supplier to design, build, implement, maintain, and support a brand new website and content management system. This is a standard end-to-end web design and engineering project.",
+      "deadline": "2027-01-15",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "EUR 100k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Ideal web design and development tender with clear agency scope and English-language submission."
+    }
+  },
+  "863370-2026": {
+    "hash": "aaf8bd8313cf59d4",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 6,
+      "englishTitle": "Unioncamere Specialist Assistance and Support Services for Chamber System CRM",
+      "buyerDemand": "The buyer requires specialized assistance and ongoing support services for managing the CRM system of the Italian Chambers of Commerce system. This is a large-scale operational support and maintenance contract.",
+      "deadline": "2027-01-21",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "EUR 2533k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Substantial CRM support contract, but restricted by Italian public procurement rules and likely local presence requirements."
+    }
+  },
+  "866812-2026": {
+    "hash": "5031830d4892b6b9",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 8,
+      "englishTitle": "Audencia Multichannel Marketing Solution Implementation and Application Maintenance",
+      "buyerDemand": "The buyer is looking to replace their current marketing solution with a SaaS multichannel marketing platform, requiring initial implementation, migration, and ongoing application maintenance support (TMA). This aligns well with marketing automation platforms like HubSpot.",
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "EUR 296k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Solid marketing automation implementation and maintenance contract, highly relevant for a HubSpot partner."
+    }
+  },
+  "824734-2026": {
+    "hash": "dfcf6f341d259c1e",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Luxembourg Institute of Health Website Development, Maintenance and Support",
+      "buyerDemand": "The buyer requires ongoing website development, fixed-scope projects, preventive and corrective maintenance for their existing web portfolio, and strategic advice. This is a clear agency engagement covering continuous web support and new builds.",
+      "deadline": "2027-01-04",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Strong ongoing web development and maintenance scope well-suited for a remote agency."
+    }
+  },
+  "883448-2026": {
+    "hash": "33def4943017abed",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 5,
+      "englishTitle": "ERP and Customer Billing System Implementation for Stadtwerke Schwerte",
+      "buyerDemand": "Stadtwerke Schwerte seeks an integrated ERP and billing system consisting of a core financial module and a utility billing/CRM module. The scope includes implementation, data migration, and ongoing maintenance.",
+      "deadline": "2027-01-18",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Primarily a heavy municipal utility ERP and billing core procurement rather than standard CRM consulting or web agency work."
+    }
+  },
+  "889780-2026": {
+    "hash": "30e7f5894593c481",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 6,
+      "englishTitle": "Data Center Operation Support Services Including SharePoint and Microsoft Dynamics CRM",
+      "buyerDemand": "The Federal Network Agency of Germany requires operational support services for central data center infrastructure across two lots. Lot 2 specifically includes Microsoft SharePoint and Microsoft Dynamics CRM administration and support.",
+      "deadline": "2027-01-26",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Includes Microsoft Dynamics CRM support, but German public sector procurement rules make it a moderate eligibility risk for foreign agencies."
+    }
+  },
+  "866964-2026": {
+    "hash": "57792f88737fb781",
+    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 6,
+      "englishTitle": "Bank Gospodarstwa Krajowego CRM Maintenance, Development Services and License Delivery",
+      "buyerDemand": "The buyer requires 24 months of maintenance and support for an existing CRM system, alongside 500 man-days of development work and optional license delivery and additional development days. This is a technical CRM enhancement and support contract.",
+      "deadline": "2026-12-31",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Substantial CRM development and support demand, though issued by a Polish national bank with Polish documentation."
+    }
+  },
+  "873101-2026": {
+    "hash": "16b11681c7d142d9",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 6,
+      "englishTitle": "Business Partner Compliance Software and Data Integration Services",
+      "buyerDemand": "Stadtwerke München seeks software and external data feeds for business partner compliance, risk assessment, and supply chain due diligence. The scope includes setup, integration with SAP and Combit CRM, testing, configuration, and ongoing maintenance.",
+      "deadline": "2027-01-18",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Involves integration with existing CRM systems and technical support, but German language requirement and public utility context present moderate eligibility hurdles."
+    }
+  },
+  "891762-2026": {
+    "hash": "50f3ff60b154a35c",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 7,
+      "englishTitle": "Senior CRM and System Development Project Manager",
+      "buyerDemand": "Sveriges Allmännytta is moving forward with a CRM implementation project following a preliminary study and seeks a senior project manager for system development and business process integration. The engagement covers a long-term advisory and project leadership role.",
+      "deadline": "2027-01-20",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "SEK 3000k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Real CRM implementation leadership demand, though Swedish language preference and local execution norms require verification."
+    }
+  },
+  "893975-2026": {
+    "hash": "a2b050ff0395151e",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 5,
+      "englishTitle": "Martech Platform Transformation and Customer Engagement",
+      "buyerDemand": "Svenska Spel is procuring a comprehensive Martech platform to transform its customer engagement and responsible gaming communication capabilities. The project covers software supply and platform configuration for regulated gaming operations.",
+      "deadline": "2027-01-29",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "SEK 120000k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Massive enterprise gaming platform procurement better suited for tier-1 software vendors rather than a specialized remote consulting agency."
+    }
+  },
+  "895649-2026": {
+    "hash": "df2de640e4e15e59",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 7,
+      "englishTitle": "Citizen Service Platform Implementation, Migration and Support for Tenerife",
+      "buyerDemand": "The Island Council of Tenerife seeks end-to-end implementation, data migration, SaaS hosting, and support for a citizen engagement, appointment management, and 360 CRM platform. The work includes custom integrations with Microsoft Fabric and web portals.",
+      "deadline": "2027-01-25",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 296k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Clear implementation and CRM integration scope with solid budget, but Spanish language requirements create moderate qualification risks."
+    }
+  },
+  "897957-2026": {
+    "hash": "85cd18844415bb3e",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 5,
+      "englishTitle": "Proactive Citizen Communication Project Implementation",
+      "buyerDemand": "The City Council of Santa Cruz de Tenerife is procuring IT software licenses and technical assistance services to implement a proactive citizen communication project. The contract combines software supply and deployment services.",
+      "deadline": "2027-01-21",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 1138k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Primarily a mixed public software supply contract with heavy local assistance components, less suited for remote IT consulting."
+    }
+  },
+  "898493-2026": {
+    "hash": "c273b5e17a294981",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 6,
+      "englishTitle": "Tourism Destination Dashboard and CRM Platform Procurement for Carolinensiel",
+      "buyerDemand": "Nordseebad Carolinensiel-Harlesiel seeks digital platform development across three lots, including a Business Intelligence dashboard (Lot 1) and a dedicated tourism CRM (Lot 2) funded by regional European development funds.",
+      "deadline": "2027-01-13",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Contains relevant CRM and web dashboard building components, but requires navigating German public documentation and local funding compliance."
+    }
+  },
+  "900743-2026": {
+    "hash": "5031830d4892b6b9",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 8,
+      "englishTitle": "Multichannel Marketing Solution Implementation and Managed Services for Audencia",
+      "buyerDemand": "Audencia EESC seeks to replace its current marketing automation system with a multichannel SaaS marketing platform. The scope includes initial implementation, integration, and ongoing application maintenance services (TMA).",
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 296k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Ideal HubSpot or marketing automation implementation and maintenance scope, though French language documentation and proposal submission apply."
+    }
+  },
+  "902698-2026": {
+    "hash": "84740ea5bec03551",
+    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 7,
+      "englishTitle": "CRM Maintenance, Development Services and License Supply for Bank Gospodarstwa Krajowego",
+      "buyerDemand": "Bank Gospodarstwa Krajowego requires a 24-month maintenance agreement and 500 man-days of development work for its existing CRM system, with optional additions for up to 1,000 new user licenses and further development hours.",
+      "deadline": "2027-01-08",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Strong ongoing CRM development and maintenance demand in the banking sector, but Polish language tender rules and local banking compliance apply."
+    }
+  },
+  "903851-2026": {
+    "hash": "e30f616f210d0971",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 1,
+      "englishTitle": "Energy and Water Utility Billing System Procurement (On-Premises)",
+      "buyerDemand": "The buyer is procuring an on-premises energy and water utility billing system and associated services. Cloud-based solutions are explicitly not permitted for the core system.",
+      "deadline": "2027-02-01",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is an on-premises utility billing system procurement in Germany that strictly prohibits cloud solutions, making it irrelevant for H&H Cloud."
+    }
+  },
+  "BOAMP-26-124224": {
+    "hash": "0dffa2b311bdc224",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T05:32:19.551Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 9,
+      "englishTitle": "Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France",
+      "buyerDemand": "The buyer requires third-party application maintenance (TMA) for their Salesforce CRM, covering corrective, preventive, adaptative, and evolutionary maintenance. Additionally, the selected vendor must provide administrator assistance, documentation management, service steering, and skills transfer.",
+      "matchedServices": [
+        "Salesforce maintenance and support",
+        "Salesforce development and administration"
+      ],
+      "requirementBullets": [
+        "Provide 24 months of application maintenance and support for the Salesforce CRM.",
+        "Execute corrective, preventive, adaptative, and evolutionary maintenance tasks.",
+        "Deliver administrator assistance and ensure proper transfer of technical competencies."
+      ],
+      "deadline": "2027-01-22",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Explicitly requests Salesforce CRM third-party application maintenance and administrative support as detailed in the technical specifications."
+    }
+  },
+  "BOAMP-26-125041": {
+    "hash": "4c1b741af2cab04c",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 5,
+      "englishTitle": "Customer Relationship Management Tool for DSR",
+      "buyerDemand": "The buyer is procuring a Customer Relationship Management (CRM) tool for the DSR (Direction de la Sécurité Routière). The notice is standard eForms setup without detailed implementation scope immediately visible.",
+      "deadline": "2027-02-15",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Public CRM tender from France with high-level scope; requires reviewing full documentation to determine platform fit and remote capability."
+    }
+  },
+  "BOAMP-26-122785": {
+    "hash": "a21825a85d878540",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 6,
+      "englishTitle": "Supply, Deployment and Implementation of a B2C Marketing CRM Solution",
+      "buyerDemand": "The buyer is looking for a supplier to provide, deploy, and implement a B2C Marketing CRM solution. The project involves system setup and marketing automation capabilities.",
+      "deadline": "2027-01-22",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Good marketing CRM implementation opportunity, but French public sector procurement carries medium eligibility and language risks."
+    }
+  },
+  "BOAMP-26-116321": {
+    "hash": "51d3e2322a570464",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 4,
+      "englishTitle": "AMO Consulting for Ticketing and CRM System Renewal at Opéra de Lyon",
+      "buyerDemand": "The buyer is seeking Owner's Assistance (AMO) consulting services to help acquire and deploy a new ticketing and CRM information system. The budget is capped at EUR 30,000.",
+      "deadline": "2027-01-06",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 30k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Low budget advisory role (AMO) rather than direct technical implementation, coupled with strict French public sector context."
+    }
+  },
+  "UKCF-f18b1587-68e6-48b6-9c24-113073c5e97c": {
+    "hash": "6170496a91d83bf1",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 9,
+      "englishTitle": "Customer Relationship Management Platform Design, Implementation and Support",
+      "buyerDemand": "Bedford College Group is appointing an experienced supplier and implementation partner to design, implement, and support an enterprise CRM platform featuring marketing automation, customer service, and AI capabilities. Implementation partners working alongside software vendors are explicitly invited.",
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "GBP 800k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "High-value enterprise CRM implementation and support project with clear willingness to work with implementation partners and remote delivery."
+    }
+  },
+  "UKFTS-ocds-h6vhtk-0777dd": {
+    "hash": "3aaef1468b1112e8",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "other_crm",
+      "fitScore": 8,
+      "englishTitle": "Regional Employability and Employer Relationship Management CRM and MIS Solution",
+      "buyerDemand": "Capital City Partnership is seeking a supplier to provide, implement, host, support, and develop a regional SaaS CRM and Management Information System across multiple public authorities and organizations.",
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "GBP 1250k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Large-scale public sector CRM implementation and support tender with open international supplier participation and high-value scope."
+    }
+  },
+  "CB-MX-243101018440": {
+    "hash": "140275ba54ee00e5",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 6,
+      "englishTitle": "Collaborative Digital Design and Prototyping Platform for Business Development Bank of Canada",
+      "buyerDemand": "The Business Development Bank of Canada is seeking a collaborative digital design and prototyping platform to support its internal UX/UI team. The procurement manages software access via MERX.",
+      "deadline": "2027-01-13",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Primarily a software licensing and tooling procurement for UX/UI teams rather than active web design or custom agency development work."
+    }
+  },
+  "CB-cb-752-79369895": {
+    "hash": "d7eb73c130ab5ab5",
+    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 3,
+      "englishTitle": "Hosting, Support and Maintenance of Health Canada Drupal Recalls System",
+      "buyerDemand": "Health Canada requires ongoing hosting, maintenance, support, design, and technical development for its Drupal-based Recalls and Safety Alerts system. This requirement is restricted exclusively to pre-qualified supply arrangement holders.",
+      "deadline": "2027-01-08",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Restricted strictly to pre-selected Canadian supply arrangement holders (such as Accenture, IBM, Deloitte, etc.), making it inaccessible for independent global agencies."
+    }
+  },
+  "UKFTS-ocds-h6vhtk-07c2ba": {
+    "hash": "d73c79e1222d648e",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T05:32:19.551Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Telemetry Engineering Support Services Framework",
+      "buyerDemand": "Scottish Water is appointing suppliers to a framework agreement for the survey, supply, installation, commissioning, decommissioning, and documentation of Remote Telemetry Units (RTUs). The scope also includes reactive telemetry support for Electrical and Mechanical teams.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Survey, supply, install, commission, and decommission Remote Telemetry Units (RTUs).",
+        "Provide reactive telemetry support and documentation for water and wastewater assets."
+      ],
+      "deadline": "2027-01-20",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "GBP 13000k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a telemetry engineering support and physical infrastructure contract; Salesforce is only mentioned in the portal URL."
+    }
+  },
+  "UKFTS-ocds-h6vhtk-07c044": {
+    "hash": "b6b5be3cd78713c9",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-30T05:32:19.551Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Third Party Wastewater Transport Service",
+      "buyerDemand": "Scottish Water Horizons is seeking contractors to provide transport of non-hazardous liquid wastewater services, including landfill leachate and septic waste, using articulated tankers across Scotland.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Provide transport services for non-hazardous liquid wastewater and landfill leachate.",
+        "Deploy articulated and rigid tankers to service industrial and commercial clients."
+      ],
+      "deadline": "2027-01-12",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "GBP 2800k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a wastewater transportation tender; Salesforce is only mentioned in the portal URL."
+    }
+  },
+  "SERP-aHR0cHM6Ly95": {
+    "hash": "e03c98e3748ec839",
+    "version": "sf-hs-deep-lot-v4",
+    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 9,
+      "englishTitle": "Salesforce Support and Customization for National Young Farmers Coalition",
+      "buyerDemand": "The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for their Development and National Organizing teams. The project includes ongoing system maintenance, report building, Quorum integration, QuickBooks integration, and acknowledgment letter automation.",
+      "matchedServices": [
+        "Salesforce maintenance and support",
+        "Salesforce integrations and APIs",
+        "Salesforce automation and AI solutions"
+      ],
+      "requirementBullets": [
+        "Ongoing Salesforce maintenance covering system notifications, release updates, security alerts, and contact deduplication.",
+        "Troubleshooting broken reports, dashboards, and automations as needed by staff.",
+        "Building and maintaining integrations for Quorum, QuickBooks, and automated acknowledgment letter templates."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "USD 10k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Explicit Salesforce support, maintenance, and integration requirements are detailed in the procurement documents from youngfarmers.org, making this a strong match for Salesforce maintenance and integration services."
+    }
+  },
+  "SERP-aHR0cHM6Ly9w": {
+    "hash": "8cbcf215fb63fa5a",
+    "version": "sf-hs-deep-lot-v4",
+    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 8,
+      "englishTitle": "Salesforce Support RFP Template & Partner Evaluation Scorecard",
+      "buyerDemand": "Prudentia Technologies provides a template and scorecard framework for organizations issuing requests for proposals for Salesforce managed services. The framework defines requirements for SLAs, scopes of service, team credentials, commercial models, and governance.",
+      "matchedServices": [
+        "Salesforce maintenance and support"
+      ],
+      "requirementBullets": [
+        "Define explicit scopes of service including administration, support tickets, enhancements, and reporting.",
+        "Establish rigorous SLA requirements with target response and resolution times.",
+        "Evaluate responder team qualifications, named resources, and commercial transparency."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "The document provides standard guidelines and templates explicitly focused on structuring Salesforce support and managed services contracts."
+    }
+  },
+  "SERP-aHR0cHM6Ly90": {
+    "hash": "ba29ca2c1fc438fc",
+    "version": "sf-hs-deep-lot-v4",
+    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "result": {
+      "workType": "salesforce",
+      "fitScore": 3,
+      "englishTitle": "Hunley Group AI RFP Response Software for Salesforce",
+      "buyerDemand": "Hunley Group offers an AI-driven software product that integrates with Salesforce to automate RFP intake, requirement extraction, and proposal generation. The tool automatically populates standard Opportunity records with bid details and requirements.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Automated extraction of RFP requirements directly into Salesforce Opportunity records.",
+        "AI-driven fit assessment and requirement categorization."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a software product marketing page for AI RFP tools rather than a direct request for Salesforce consulting or implementation services."
+    }
+  },
+  "SERP-aHR0cHM6Ly93": {
+    "hash": "3443d324852fce41",
+    "version": "sf-hs-deep-lot-v4",
+    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 3,
+      "englishTitle": "HubSpot Services for Public Sector by Campaign Creators",
+      "buyerDemand": "Campaign Creators provides digital marketing, website development, onboarding, and retainer services for HubSpot users in the public sector and related industries. The agency highlights its status as a HubSpot Elite Solutions Partner.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "HubSpot onboarding, migration, and integration development.",
+        "Website growth, conversion rate optimization, and HubSpot support enablement."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a marketing landing page promoting an agency's own HubSpot services rather than an open public tender or RFP."
+    }
+  },
+  "SERP-aHR0cHM6Ly9y": {
+    "hash": "60e9599a79cb8863",
+    "version": "sf-hs-deep-lot-v4",
+    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 3,
+      "englishTitle": "Rohirrim HubSpot CRM Integration and Proposal Software",
+      "buyerDemand": "Rohirrim provides AI-powered proposal writing software featuring a direct integration with HubSpot Sales Hub. The platform helps teams bring CRM context and deal history from HubSpot into proposal drafting workflows.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Connect HubSpot Sales Hub opportunities and deal context into proposal generation tools.",
+        "Verify data synchronization and record mapping between HubSpot accounts and the control center."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a software vendor feature page describing their HubSpot integration capabilities rather than an open consulting RFP."
+    }
+  },
+  "SERP-aHR0cHM6Ly94": {
+    "hash": "9ed173ba99744d2d",
+    "version": "sf-hs-deep-lot-v4",
+    "scoredAt": "2026-12-30T05:14:18.815Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 3,
+      "englishTitle": "XTM Translation Management System HubSpot Integration RFP Template",
+      "buyerDemand": "XTM provides translation management platform templates and integrations, including a HubSpot connector for multilingual marketing campaigns. The platform facilitates automated content localization across enterprise tools.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "HubSpot integration for multilingual marketing campaigns and content synchronization.",
+        "TMS request for proposal evaluation templates for enterprise software."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a translation management system (TMS) software platform page referencing a HubSpot connector, not an open HubSpot implementation or consulting tender."
+    }
+  }
+}

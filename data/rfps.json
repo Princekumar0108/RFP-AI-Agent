@@ -1,0 +1,176 @@
+[
+  {
+    "id": "BOAMP-26-124224",
+    "firstSeenAt": "2026-12-29 13:17 UTC",
+    "lastSeenAt": "2026-12-30 05:33 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-124224",
+    "documentUrls": [
+      "https://www.marches-publics.gouv.fr/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&id=3126112&orgAcronyme=l2m"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-22",
+    "issuingOrganisation": "CCI de région Hauts-de-France (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "Salesforce",
+    "serviceScope": "Salesforce maintenance and support · Salesforce development and administration",
+    "matchedServices": [
+      "Salesforce maintenance and support",
+      "Salesforce development and administration"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-22] Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France — The buyer requires third-party application maintenance (TMA) for their Salesforce CRM, covering corrective, preventive, adaptative, and evolutionary maintenance. Additionally, the selected vendor must provide administrator assistance, documentation management, service steering, and skills transfer.",
+    "requirementBullets": [
+      "Provide 24 months of application maintenance and support for the Salesforce CRM.",
+      "Execute corrective, preventive, adaptative, and evolutionary maintenance tasks.",
+      "Deliver administrator assistance and ensure proper transfer of technical competencies."
+    ],
+    "matchedLotDeadline": "2027-01-22",
+    "lotStatus": "unknown",
+    "matchedEvidence": [
+      "[Notice Title] \"TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE\"",
+      "[Full Notice & Technical Specs] \"…onne exécution. 2027-01-22T12:00:00 Consulaire TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE 72267100 La présente procédure a pour objet la tierce maintenance applicative du CRM Salesforce de la CCI Hauts-d…\"",
+      "[Procedure Specs] \"…onne exécution. 2027-01-22T12:00:00 Consulaire TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE 72267100 La présente procédure a pour objet la tierce maintenance applicative du CRM Salesforce de la CCI Hauts-d…\"",
+      "[Document: marches-publics.gouv.fr doc 1] \"…PA Services 22 Déc. 2026 CCIR-DIRCOM-2026-71 | TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE Objet : La présente procédure a pour objet la tierce maintenance applicative du CRM Salesforce de la CCI Hauts-de…\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Full Notice & Technical Specs",
+      "Procedure Specs",
+      "Technical Specifications",
+      "Document: marches-publics.gouv.fr doc 1"
+    ],
+    "documentsScanned": 1,
+    "documentScanNote": "Scanned 1 complete public tender document(s) + lots & specs.",
+    "title": "Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France",
+    "originalTitle": "TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE",
+    "deadline": "2027-01-22",
+    "isOpen": true,
+    "englishTitle": "Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France",
+    "buyerDemand": "The buyer requires third-party application maintenance (TMA) for their Salesforce CRM, covering corrective, preventive, adaptative, and evolutionary maintenance. Additionally, the selected vendor must provide administrator assistance, documentation management, service steering, and skills transfer.",
+    "workType": "salesforce",
+    "fitScore": 9,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Explicitly requests Salesforce CRM third-party application maintenance and administrative support as detailed in the technical specifications."
+  },
+  {
+    "id": "904690-2026",
+    "firstSeenAt": "2026-12-29 13:17 UTC",
+    "lastSeenAt": "2026-12-30 05:33 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/904690-2026",
+    "documentUrls": [
+      "https://afpa.e-marchespublics.com/pack/annonce_marche_public_17700_1200048.html",
+      "http://afpa.e-marchespublics.com",
+      "https://ted.europa.eu/en/notice/904690-2026/pdf",
+      "https://ted.europa.eu/fr/notice/904690-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-28",
+    "issuingOrganisation": "AFPA (FRA)",
+    "issuerType": "Public Law Body",
+    "crmPlatform": "Salesforce",
+    "serviceScope": "Salesforce maintenance and support · Salesforce development and administration",
+    "matchedServices": [
+      "Salesforce maintenance and support",
+      "Salesforce development and administration"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-02-17] Salesforce MOCA Application Third-Party Maintenance and Support Services — The buyer requires third-party application maintenance (TMA) for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+    "requirementBullets": [
+      "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce-based MOCA application",
+      "Perform specific custom developments as requested by the buyer",
+      "Contract duration is for forty-eight (48) months",
+      "Economic evaluation based on total cost of services and linear GRAMP financial scoring formula"
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
+    "matchedLotDeadline": "2027-02-17",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (1) Title] \"Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)\"",
+      "[Notice Title] \"Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce) France – Software maintenance and repair services – Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)\"",
+      "[Notice Title] \"Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)\"",
+      "[Document: annonce_marche_public_17700_1200048.html] \"AFPA - Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce) - E-marchespublics Accueil Détails de l'avis | 30 Décembre 2026 | Aide Accéder au site: https://www.afpa.fr/ CONNEXION ACHETEUR SE CONNECT…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (1) Title",
+      "Lot LOT-0001 (1) Specs",
+      "Notice Title",
+      "Procedure Specs",
+      "Lot LOT-0001 (1): Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
+      "Technical Specifications",
+      "Document: annonce_marche_public_17700_1200048.html"
+    ],
+    "documentsScanned": 2,
+    "documentScanNote": "Scanned 2 public doc(s); 2 portal link(s) blocked/login-gated.",
+    "title": "Salesforce MOCA Application Third-Party Maintenance and Support Services",
+    "originalTitle": "Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
+    "deadline": "2027-02-17",
+    "isOpen": true,
+    "englishTitle": "Salesforce MOCA Application Third-Party Maintenance and Support Services",
+    "buyerDemand": "The buyer requires third-party application maintenance (TMA) for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+    "workType": "salesforce",
+    "fitScore": 7,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "The tender explicitly requests Salesforce maintenance and custom development services for the MOCA application within an open lot, matching Salesforce maintenance and support."
+  },
+  {
+    "id": "SERP-aHR0cHM6Ly95",
+    "firstSeenAt": "2026-12-30 05:13 UTC",
+    "lastSeenAt": "2026-12-30 05:13 UTC",
+    "source": "SerpAPI Global Search",
+    "url": "https://youngfarmers.org/2026/12/salesforce-rfp/",
+    "documentUrls": [
+      "https://youngfarmers.org/2026/12/salesforce-rfp/"
+    ],
+    "portalVerified": false,
+    "publishedDate": "",
+    "issuingOrganisation": "youngfarmers.org (Global)",
+    "issuerType": "Portal / Web RFP Search Result",
+    "crmPlatform": "Salesforce",
+    "serviceScope": "Salesforce maintenance and support · Salesforce integrations and APIs",
+    "matchedServices": [
+      "Salesforce maintenance and support",
+      "Salesforce integrations and APIs",
+      "Salesforce automation and AI solutions"
+    ],
+    "requirementSummary": "[OPEN · Check Portal] Salesforce Support and Customization for National Young Farmers Coalition — The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for their Development and National Organizing teams. The project includes ongoing system maintenance, report building, Quorum integration, QuickBooks integration, and acknowledgment letter automation.",
+    "requirementBullets": [
+      "Ongoing Salesforce maintenance covering system notifications, release updates, security alerts, and contact deduplication.",
+      "Troubleshooting broken reports, dashboards, and automations as needed by staff.",
+      "Building and maintaining integrations for Quorum, QuickBooks, and automated acknowledgment letter templates."
+    ],
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Notice Title] \"Request for Proposals: Salesforce Support for the National ...\"",
+      "[Procedure Specs] \"…our proposal as one PDF to donorsupport@youngfarmers.org with the subject line “2027 Salesforce Support RFP – [Your Name].”.\"",
+      "[Document: salesforce-rfp] \"Request for Proposals: Salesforce Support for the National Young Farmers Coalition (2027) – National Young Farmers Coalition Skip to content Help us raise $10,000 by Decembe…\"",
+      "[Document: salesforce-rfp] \"…e: Your Salesforce certifications and your experience with Nonprofit Success Pack or Nonprofit Cloud, QuickBooks integrations, Campaign Monitor, and advocacy tools such as Quorum. Approach: How you would handle each of the seven priorities,…\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Procedure Specs",
+      "Document: salesforce-rfp"
+    ],
+    "documentsScanned": 1,
+    "documentScanNote": "Scanned 1 complete public tender document(s) + lots & specs.",
+    "title": "Salesforce Support and Customization for National Young Farmers Coalition",
+    "originalTitle": "Request for Proposals: Salesforce Support for the National ...",
+    "deadline": "",
+    "isOpen": true,
+    "englishTitle": "Salesforce Support and Customization for National Young Farmers Coalition",
+    "buyerDemand": "The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for their Development and National Organizing teams. The project includes ongoing system maintenance, report building, Quorum integration, QuickBooks integration, and acknowledgment letter automation.",
+    "workType": "salesforce",
+    "fitScore": 9,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "USD 10k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Explicit Salesforce support, maintenance, and integration requirements are detailed in the procurement documents from youngfarmers.org, making this a strong match for Salesforce maintenance and integration services."
+  }
+]
