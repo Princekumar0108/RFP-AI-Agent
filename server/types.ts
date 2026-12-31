@@ -10,7 +10,11 @@ export type SearchKeyword =
   | 'Salesforce'
   | 'HubSpot'
   | 'CRM implementation'
-  | 'CRM platform';
+  | 'CRM platform'
+  | 'website design'
+  | 'website redesign'
+  | 'website development'
+  | 'web design services';
 export type WorkType =
   | 'salesforce'
   | 'hubspot'
@@ -24,6 +28,10 @@ export const RFP_KEYWORDS: readonly SearchKeyword[] = [
   'HubSpot',
   'CRM implementation',
   'CRM platform',
+  'website design',
+  'website redesign',
+  'website development',
+  'web design services',
 ] as const;
 
 export const ALLOWED_SALESFORCE_SERVICES = [

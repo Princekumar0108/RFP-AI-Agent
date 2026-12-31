@@ -2,7 +2,7 @@
   {
     "id": "BOAMP-26-124224",
     "firstSeenAt": "2026-12-29 13:17 UTC",
-    "lastSeenAt": "2026-12-30 07:37 UTC",
+    "lastSeenAt": "2026-12-31 10:40 UTC",
     "source": "BOAMP France Open API",
     "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-124224",
     "documentUrls": [
@@ -58,7 +58,7 @@
   {
     "id": "904690-2026",
     "firstSeenAt": "2026-12-29 13:17 UTC",
-    "lastSeenAt": "2026-12-30 07:37 UTC",
+    "lastSeenAt": "2026-12-31 10:40 UTC",
     "source": "TED EU Official API v3",
     "url": "https://ted.europa.eu/en/notice/-/detail/904690-2026",
     "documentUrls": [
@@ -77,12 +77,11 @@
       "Salesforce maintenance and support",
       "Salesforce development and administration"
     ],
-    "requirementSummary": "[OPEN · Due 2027-02-17] Salesforce MOCA Application Third-Party Application Maintenance (TMA) — The buyer requires third-party application maintenance (TMA) services for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific developments over a 48-month period.",
+    "requirementSummary": "[OPEN · Due 2027-02-17] Salesforce MOCA Application Maintenance and Support (TMA) — The buyer wants application maintenance and support services for the MOCA Salesforce application. This includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
     "requirementBullets": [
-      "Perform corrective, adaptive, and evolutionary maintenance for the MOCA Salesforce application",
-      "Deliver specific custom developments and enhancements as requested",
-      "Execute services over a contract duration of forty-eight (48) months",
-      "Submit financial offers evaluated based on AFPA's financial simulation models"
+      "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce MOCA application",
+      "Perform specific custom developments as part of the application support",
+      "Execute services under a 48-month framework agreement based on financial simulations and linear GRAMP scoring"
     ],
     "matchedLotId": "LOT-0001 (1)",
     "matchedLotTitle": "Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
@@ -92,7 +91,7 @@
       "[Lot LOT-0001 (1) Title] \"Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)\"",
       "[Notice Title] \"Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce) France – Software maintenance and repair services – Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)\"",
       "[Notice Title] \"Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)\"",
-      "[Document: annonce_marche_public_17700_1200048.html] \"AFPA - Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce) - E-marchespublics Accueil Détails de l'avis | 30 Décembre 2026 | Aide Accéder au site: https://www.afpa.fr/ CONNEXION ACHETEUR SE CONNECT…\""
+      "[Document: annonce_marche_public_17700_1200048.html] \"AFPA - Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce) - E-marchespublics Accueil Détails de l'avis | 31 Décembre 2026 | Aide Accéder au site: https://www.afpa.fr/ CONNEXION ACHETEUR SE CONNECT…\""
     ],
     "evidenceSources": [
       "Lot LOT-0001 (1) Title",
@@ -105,31 +104,31 @@
     ],
     "documentsScanned": 2,
     "documentScanNote": "Scanned 2 public doc(s); 2 portal link(s) blocked/login-gated.",
-    "title": "Salesforce MOCA Application Third-Party Application Maintenance (TMA)",
+    "title": "Salesforce MOCA Application Maintenance and Support (TMA)",
     "originalTitle": "Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
     "deadline": "2027-02-17",
     "isOpen": true,
-    "englishTitle": "Salesforce MOCA Application Third-Party Application Maintenance (TMA)",
-    "buyerDemand": "The buyer requires third-party application maintenance (TMA) services for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific developments over a 48-month period.",
+    "englishTitle": "Salesforce MOCA Application Maintenance and Support (TMA)",
+    "buyerDemand": "The buyer wants application maintenance and support services for the MOCA Salesforce application. This includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
     "workType": "salesforce",
     "fitScore": 9,
     "eligibilityRisk": "medium",
-    "remoteOk": null,
+    "remoteOk": true,
     "estimatedValue": "",
     "bidVerdict": "Recommended Bid",
-    "qualificationReason": "Matched via Lot LOT-0001 specs explicitly requiring Salesforce application maintenance and custom developments."
+    "qualificationReason": "Lot LOT-0001 details an open public tender for Salesforce maintenance and support (TMA) for the MOCA application."
   },
   {
     "id": "SERP-aHR0cHM6Ly95",
     "firstSeenAt": "2026-12-30 05:13 UTC",
-    "lastSeenAt": "2026-12-30 07:37 UTC",
+    "lastSeenAt": "2026-12-31 10:40 UTC",
     "source": "SerpAPI Global Search",
     "url": "https://youngfarmers.org/2026/12/salesforce-rfp/",
     "documentUrls": [
       "https://youngfarmers.org/2026/12/salesforce-rfp/"
     ],
     "portalVerified": false,
-    "publishedDate": "",
+    "publishedDate": "2026-12-22",
     "issuingOrganisation": "youngfarmers.org (Global)",
     "issuerType": "Portal / Web RFP Search Result",
     "crmPlatform": "Salesforce",

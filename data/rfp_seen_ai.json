@@ -186,30 +186,29 @@
     }
   },
   "904690-2026": {
-    "hash": "d643e4074647ada4",
+    "hash": "42bf9fbe08547fd3",
     "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:30:48.775Z",
+    "scoredAt": "2026-12-31T10:29:19.189Z",
     "result": {
       "workType": "salesforce",
       "fitScore": 9,
-      "englishTitle": "Salesforce MOCA Application Third-Party Application Maintenance (TMA)",
-      "buyerDemand": "The buyer requires third-party application maintenance (TMA) services for the MOCA application built on Salesforce. The scope includes corrective, adaptive, and evolutionary maintenance as well as specific developments over a 48-month period.",
+      "englishTitle": "Salesforce MOCA Application Maintenance and Support (TMA)",
+      "buyerDemand": "The buyer wants application maintenance and support services for the MOCA Salesforce application. This includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
       "matchedServices": [
         "Salesforce maintenance and support",
         "Salesforce development and administration"
       ],
       "requirementBullets": [
-        "Perform corrective, adaptive, and evolutionary maintenance for the MOCA Salesforce application",
-        "Deliver specific custom developments and enhancements as requested",
-        "Execute services over a contract duration of forty-eight (48) months",
-        "Submit financial offers evaluated based on AFPA's financial simulation models"
+        "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce MOCA application",
+        "Perform specific custom developments as part of the application support",
+        "Execute services under a 48-month framework agreement based on financial simulations and linear GRAMP scoring"
       ],
       "deadline": "2027-02-17",
       "eligibilityRisk": "medium",
-      "remoteOk": null,
+      "remoteOk": true,
       "estimatedValue": "",
       "bidVerdict": "Recommended Bid",
-      "reason": "Matched via Lot LOT-0001 specs explicitly requiring Salesforce application maintenance and custom developments."
+      "reason": "Lot LOT-0001 details an open public tender for Salesforce maintenance and support (TMA) for the MOCA application."
     }
   },
   "834347-2026": {
@@ -768,25 +767,25 @@
     }
   },
   "SERP-aHR0cHM6Ly93": {
-    "hash": "8e4952c38bc92824",
+    "hash": "a88c96d8dbb57124",
     "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:30:48.775Z",
+    "scoredAt": "2026-12-31T10:41:10.586Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
-      "englishTitle": "Custom Analytics Vendor RFP Submission Page",
-      "buyerDemand": "The vendor invites prospective clients to submit RFPs for Salesforce and Microsoft Dynamics services. This is a vendor's marketing and intake page rather than a buyer's RFP.",
+      "englishTitle": "Custom Analytics Vendor Profile Page",
+      "buyerDemand": "This is a vendor service profile and marketing page where Custom Analytics offers its own consulting services rather than an actual buyer solicitation looking to hire a CRM agency.",
       "matchedServices": [],
       "requirementBullets": [
-        "Vendor intake page inviting third-party RFPs for consulting services",
-        "Lists service offerings including Salesforce implementation and managed services"
+        "Vendor advertisement page for Custom Analytics LLC",
+        "List of services offered by the vendor including Salesforce and Microsoft Dynamics"
       ],
       "deadline": "",
-      "eligibilityRisk": "low",
+      "eligibilityRisk": "high",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "Rejected because this is a consulting agency's intake page for receiving RFPs rather than an actual buyer solicitation."
+      "reason": "This is a vendor marketing page rather than a genuine open solicitation from a buyer."
     }
   },
   "SERP-aHR0cHM6Ly9y": {
@@ -853,6 +852,28 @@
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
       "reason": "Rejected as this is an industry news article discussing upcoming agency interest rather than an active RFP solicitation."
+    }
+  },
+  "SERP-aHR0cHM6Ly9h": {
+    "hash": "ee0892479d4d6c0a",
+    "version": "sf-hs-deep-lot-v5",
+    "scoredAt": "2026-12-31T10:41:10.586Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "AutoRFP.ai Sitemap Page",
+      "buyerDemand": "This is a website sitemap page for AutoRFP.ai listing platform links, product features, and customer case studies rather than a public tender or buyer RFP.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Sitemap navigation page for software product website",
+        "Lists various software integration features and customer stories"
+      ],
+      "deadline": "",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a software product sitemap page rather than a genuine tender or buyer solicitation."
     }
   }
 }
