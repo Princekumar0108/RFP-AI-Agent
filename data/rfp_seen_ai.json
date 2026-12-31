@@ -122,19 +122,30 @@
     }
   },
   "260326-2026": {
-    "hash": "1066e3aebacf3b58",
-    "scoredAt": "2026-12-29T11:46:30.380Z",
+    "hash": "6ff5b08bb64f694c",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
     "result": {
-      "workType": "other_crm",
-      "fitScore": 5,
-      "englishTitle": "Dynamic purchasing system for standard software and related services",
-      "buyerDemand": "SKI in Denmark is managing a broad dynamic purchasing system covering standard software, configuration, support, and consulting across functional areas including CRM. It acts as an overarching vendor catalog rather than a specific project.",
+      "workType": "crm_implementation",
+      "fitScore": 7,
+      "englishTitle": "Dynamic Purchasing System for Standard Software and Related Services (02.06)",
+      "buyerDemand": "The buyer has established a dynamic purchasing system to acquire commercial off-the-shelf standard software and related services including CRM implementation, support, and configuration. Public bodies and municipal IT service organisations can procure CRM and application solutions through this framework.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Procurement system covers Customer Experience and Relationship Management (CRM) applications.",
+        "Scope includes support, maintenance agreements, installation, implementation, configuration, and consulting services.",
+        "Split into Category 1 for specified standard purchases and Category 2 for complex, customized vendor solutions."
+      ],
       "deadline": "2051-08-17",
       "eligibilityRisk": "medium",
       "remoteOk": null,
       "estimatedValue": "DKK 95530000k",
       "bidVerdict": "Check Eligibility",
-      "reason": "Broad framework catalog for standard software and CRM services requiring pre-qualification."
+      "reason": "This matches our CRM implementation focus as Procedure Specs explicitly list Customer Experience and Relationship Management (CRM) as an in-scope functional software area."
     }
   },
   "893544-2026": {
@@ -186,29 +197,29 @@
     }
   },
   "904690-2026": {
-    "hash": "42bf9fbe08547fd3",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-31T10:29:19.189Z",
+    "hash": "c0ed8e9736ba1ceb",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "salesforce",
       "fitScore": 9,
-      "englishTitle": "Salesforce MOCA Application Maintenance and Support (TMA)",
-      "buyerDemand": "The buyer wants application maintenance and support services for the MOCA Salesforce application. This includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+      "englishTitle": "Application Maintenance Services for MOCA Salesforce Application",
+      "buyerDemand": "AFPA is seeking third-party application maintenance (TMA) services for its MOCA application built on Salesforce, including corrective, adaptive, and evolutionary maintenance along with specific developments.",
       "matchedServices": [
         "Salesforce maintenance and support",
         "Salesforce development and administration"
       ],
       "requirementBullets": [
-        "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce MOCA application",
-        "Perform specific custom developments as part of the application support",
-        "Execute services under a 48-month framework agreement based on financial simulations and linear GRAMP scoring"
+        "Provide corrective, adaptive, and evolutionary maintenance for the MOCA Salesforce application.",
+        "Perform specific developments and enhancements over a 48-month contract duration.",
+        "Submit proposals evaluated on global cost and financial simulations."
       ],
       "deadline": "2027-02-17",
       "eligibilityRisk": "medium",
       "remoteOk": true,
       "estimatedValue": "",
       "bidVerdict": "Recommended Bid",
-      "reason": "Lot LOT-0001 details an open public tender for Salesforce maintenance and support (TMA) for the MOCA application."
+      "reason": "Official TED tender explicitly for Salesforce application maintenance and development services."
     }
   },
   "834347-2026": {
@@ -260,19 +271,30 @@
     }
   },
   "864541-2026": {
-    "hash": "992485578d2c2907",
-    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "hash": "6618b494ba9401a9",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
     "result": {
       "workType": "web_design",
       "fitScore": 9,
-      "englishTitle": "Agri-Food Regulator Website Design, Development, Implementation and Support",
-      "buyerDemand": "The buyer needs a qualified web development supplier to design, build, implement, maintain, and support a brand new website and content management system. This is a standard end-to-end web design and engineering project.",
+      "englishTitle": "Design, Development, Implementation, Maintenance and Support of Website and CMS",
+      "buyerDemand": "The buyer requires a suitably qualified website development supplier to design, develop, implement, maintain, and support a new website and Content Management System for the organisation. The supplier will manage the end-to-end technical delivery and ongoing maintenance services.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Design and develop a brand new organisational website",
+        "Implement and configure an accompanying Content Management System (CMS)",
+        "Provide ongoing maintenance and technical support services"
+      ],
       "deadline": "2027-01-15",
       "eligibilityRisk": "low",
       "remoteOk": true,
       "estimatedValue": "EUR 100k",
       "bidVerdict": "Recommended Bid",
-      "reason": "Ideal web design and development tender with clear agency scope and English-language submission."
+      "reason": "Lot LOT-0001 explicitly requires website design, development, implementation, and maintenance services, making it a strong fit for our web design agency."
     }
   },
   "863370-2026": {
@@ -308,35 +330,57 @@
     }
   },
   "824734-2026": {
-    "hash": "dfcf6f341d259c1e",
-    "scoredAt": "2026-12-29T11:46:35.642Z",
+    "hash": "64199b202fd9e2a5",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:10:48.175Z",
     "result": {
       "workType": "web_design",
-      "fitScore": 8,
-      "englishTitle": "Luxembourg Institute of Health Website Development, Maintenance and Support",
-      "buyerDemand": "The buyer requires ongoing website development, fixed-scope projects, preventive and corrective maintenance for their existing web portfolio, and strategic advice. This is a clear agency engagement covering continuous web support and new builds.",
+      "fitScore": 9,
+      "englishTitle": "Development, Maintenance, and Support of LIH Websites",
+      "buyerDemand": "The Luxembourg Institute of Health requires website development for fixed-scope projects, future developments, ongoing maintenance, and support services across multiple lots.",
+      "matchedServices": [
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Website development for fixed-scope projects and future developments",
+        "Ongoing maintenance and support of LIH web assets",
+        "Submission via the Luxembourg public procurement portal PMP"
+      ],
       "deadline": "2027-01-04",
-      "eligibilityRisk": "medium",
+      "eligibilityRisk": "low",
       "remoteOk": true,
       "estimatedValue": "",
       "bidVerdict": "Recommended Bid",
-      "reason": "Strong ongoing web development and maintenance scope well-suited for a remote agency."
+      "reason": "Matched Lot LOT-0001 explicitly calls for website development, maintenance, and support services for public institutional websites."
     }
   },
   "883448-2026": {
-    "hash": "33def4943017abed",
-    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "hash": "0adfa1f6c8a08f72",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
     "result": {
-      "workType": "other_crm",
-      "fitScore": 5,
-      "englishTitle": "ERP and Customer Billing System Implementation for Stadtwerke Schwerte",
-      "buyerDemand": "Stadtwerke Schwerte seeks an integrated ERP and billing system consisting of a core financial module and a utility billing/CRM module. The scope includes implementation, data migration, and ongoing maintenance.",
+      "workType": "crm_implementation",
+      "fitScore": 7,
+      "englishTitle": "ERP System Procurement, Implementation, and Operation including CRM for Stadtwerke Schwerte",
+      "buyerDemand": "The buyer is seeking to procure, implement, and operate an integrated ERP system that includes a core system and a billing system, featuring third-party or integrated modules such as CRM, DMS, EDM, and a customer portal. The project also covers data migration, interface implementation, system testing, maintenance, and support.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM integrations and APIs"
+      ],
+      "requirementBullets": [
+        "Provide an integrated ERP and billing system with dedicated CRM module or third-party integration as stated in Lot LOT-0001 Specs.",
+        "Execute data migration from legacy kVASy system including test migrations, validation, and cut-over planning.",
+        "Conceive target processes, parameterization, and customization of the platform.",
+        "Ensure SaaS hosting within Germany or the EU with ongoing maintenance and regulatory updates."
+      ],
       "deadline": "2027-01-18",
       "eligibilityRisk": "medium",
       "remoteOk": null,
       "estimatedValue": "",
-      "bidVerdict": "Low Demand / Skip",
-      "reason": "Primarily a heavy municipal utility ERP and billing core procurement rather than standard CRM consulting or web agency work."
+      "bidVerdict": "Check Eligibility",
+      "reason": "Lot LOT-0001 Specs explicitly requires CRM module integration and implementation as part of the new utility ERP and billing platform."
     }
   },
   "889780-2026": {
@@ -388,19 +432,30 @@
     }
   },
   "891762-2026": {
-    "hash": "50f3ff60b154a35c",
-    "scoredAt": "2026-12-29T11:47:01.397Z",
+    "hash": "50f69f386946bb61",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
     "result": {
-      "workType": "other_crm",
-      "fitScore": 7,
-      "englishTitle": "Senior CRM and System Development Project Manager",
-      "buyerDemand": "Sveriges Allmännytta is moving forward with a CRM implementation project following a preliminary study and seeks a senior project manager for system development and business process integration. The engagement covers a long-term advisory and project leadership role.",
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "Senior Project Manager for Business and CRM System Development",
+      "buyerDemand": "The buyer has conducted a preliminary study focusing on CRM and its connections to other systems, and is now seeking a senior project manager for an implementation project to create effective system support and efficient working methods.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Provide a senior project manager for business processes and system development centered around CRM as stated in Lot LOT-0001.",
+        "Lead the implementation project following the pre-study on CRM and system integrations.",
+        "Drive effective system support and streamline organizational workflows."
+      ],
       "deadline": "2027-01-20",
       "eligibilityRisk": "medium",
       "remoteOk": null,
       "estimatedValue": "SEK 3000k",
-      "bidVerdict": "Check Eligibility",
-      "reason": "Real CRM implementation leadership demand, though Swedish language preference and local execution norms require verification."
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0001 specifically focuses on CRM system implementation project management and workflow integration."
     }
   },
   "893975-2026": {
@@ -500,45 +555,51 @@
     }
   },
   "903851-2026": {
-    "hash": "e30f616f210d0971",
-    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "hash": "c6f3262a789f9fef",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
     "result": {
       "workType": "not_relevant",
-      "fitScore": 1,
-      "englishTitle": "Energy and Water Utility Billing System Procurement (On-Premises)",
-      "buyerDemand": "The buyer is procuring an on-premises energy and water utility billing system and associated services. Cloud-based solutions are explicitly not permitted for the core system.",
+      "fitScore": 0,
+      "englishTitle": "Energy and Water Utility IT System On-Premises Procurement",
+      "buyerDemand": "The buyer requires an on-premises energy and water utility IT system including customer management and online portals.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Implement an on-premises energy and water management IT system",
+        "Provide customer management and online portal functionality"
+      ],
       "deadline": "2027-02-01",
       "eligibilityRisk": "high",
       "remoteOk": false,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is an on-premises utility billing system procurement in Germany that strictly prohibits cloud solutions, making it irrelevant for H&H Cloud."
+      "reason": "This is an on-premises utility billing and IT system procurement explicitly excluding cloud solutions, making it irrelevant for our remote SaaS consulting focus."
     }
   },
   "BOAMP-26-124224": {
-    "hash": "0dffa2b311bdc224",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T05:32:19.551Z",
+    "hash": "50c733c79dcd4120",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "salesforce",
       "fitScore": 9,
-      "englishTitle": "Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France",
-      "buyerDemand": "The buyer requires third-party application maintenance (TMA) for their Salesforce CRM, covering corrective, preventive, adaptative, and evolutionary maintenance. Additionally, the selected vendor must provide administrator assistance, documentation management, service steering, and skills transfer.",
+      "englishTitle": "Salesforce CRM Application Maintenance for CCI Hauts-de-France",
+      "buyerDemand": "The Regional Chamber of Commerce and Industry Hauts-de-France is seeking third-party application maintenance (TMA) for its Salesforce CRM. The selected vendor will handle corrective, preventive, adaptive, and evolutionary maintenance, administrator assistance, documentation, and service management.",
       "matchedServices": [
         "Salesforce maintenance and support",
         "Salesforce development and administration"
       ],
       "requirementBullets": [
-        "Provide 24 months of application maintenance and support for the Salesforce CRM.",
-        "Execute corrective, preventive, adaptative, and evolutionary maintenance tasks.",
-        "Deliver administrator assistance and ensure proper transfer of technical competencies."
+        "Provide third-party application maintenance for the Salesforce CRM instance over a 24-month period.",
+        "Execute corrective, preventive, adaptive, and evolutionary maintenance alongside administrator support.",
+        "Demonstrate at least 3 significant references in CRM application maintenance with certificates of good execution."
       ],
       "deadline": "2027-01-22",
       "eligibilityRisk": "medium",
       "remoteOk": true,
       "estimatedValue": "",
       "bidVerdict": "Recommended Bid",
-      "reason": "Explicitly requests Salesforce CRM third-party application maintenance and administrative support as detailed in the technical specifications."
+      "reason": "Explicit Salesforce CRM maintenance contract matching our Salesforce support and administration service category."
     }
   },
   "BOAMP-26-125041": {
@@ -558,67 +619,109 @@
     }
   },
   "BOAMP-26-122785": {
-    "hash": "a21825a85d878540",
-    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "hash": "bcc298e4ebddea41",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
     "result": {
-      "workType": "hubspot",
-      "fitScore": 6,
-      "englishTitle": "Supply, Deployment and Implementation of a B2C Marketing CRM Solution",
-      "buyerDemand": "The buyer is looking for a supplier to provide, deploy, and implement a B2C Marketing CRM solution. The project involves system setup and marketing automation capabilities.",
+      "workType": "crm_implementation",
+      "fitScore": 9,
+      "englishTitle": "Supply, Deployment, and Implementation of a B2C Marketing CRM Solution",
+      "buyerDemand": "The buyer is looking to procure, deploy, and implement a B2C Marketing CRM solution. The scope includes technical setup, project understanding, and leveraging company references on similar CRM projects.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment"
+      ],
+      "requirementBullets": [
+        "Supply, deploy, and implement a B2C Marketing CRM software solution.",
+        "Demonstrate company references and technical capabilities on similar projects.",
+        "Provide intention and project comprehension notes as per technical specifications."
+      ],
       "deadline": "2027-01-22",
       "eligibilityRisk": "medium",
       "remoteOk": null,
       "estimatedValue": "",
-      "bidVerdict": "Check Eligibility",
-      "reason": "Good marketing CRM implementation opportunity, but French public sector procurement carries medium eligibility and language risks."
+      "bidVerdict": "Recommended Bid",
+      "reason": "The entire notice and technical specifications focus directly on the supply, deployment, and implementation of a B2C Marketing CRM solution."
     }
   },
   "BOAMP-26-116321": {
-    "hash": "51d3e2322a570464",
-    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "hash": "a1ff1abc5b53bd1a",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
-      "workType": "other_crm",
-      "fitScore": 4,
-      "englishTitle": "AMO Consulting for Ticketing and CRM System Renewal at Opéra de Lyon",
-      "buyerDemand": "The buyer is seeking Owner's Assistance (AMO) consulting services to help acquire and deploy a new ticketing and CRM information system. The budget is capped at EUR 30,000.",
+      "workType": "crm_implementation",
+      "fitScore": 7,
+      "englishTitle": "Project Management Assistance for CRM and Ticketing SI Renewal",
+      "buyerDemand": "The buyer seeks project management assistance (AMO) to support the acquisition and deployment of a new ticketing, customer relationship management (CRM), and analysis information system.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment"
+      ],
+      "requirementBullets": [
+        "Provide assistance to master the project (AMO) for renewing the CRM and ticketing information system.",
+        "Support the Opéra de Lyon through the acquisition and deployment phases over an estimated 13-month period.",
+        "Comply with a maximum estimated contract value of EUR 30,000 excluding tax."
+      ],
       "deadline": "2027-01-06",
       "eligibilityRisk": "medium",
       "remoteOk": null,
       "estimatedValue": "EUR 30k",
-      "bidVerdict": "Low Demand / Skip",
-      "reason": "Low budget advisory role (AMO) rather than direct technical implementation, coupled with strict French public sector context."
+      "bidVerdict": "Check Eligibility",
+      "reason": "The single-lot notice specifies project management assistance for CRM system acquisition and deployment, fitting our CRM implementation scope."
     }
   },
   "UKCF-f18b1587-68e6-48b6-9c24-113073c5e97c": {
-    "hash": "6170496a91d83bf1",
-    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "hash": "139ba7004dc01c09",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
-      "workType": "other_crm",
-      "fitScore": 9,
-      "englishTitle": "Customer Relationship Management Platform Design, Implementation and Support",
-      "buyerDemand": "Bedford College Group is appointing an experienced supplier and implementation partner to design, implement, and support an enterprise CRM platform featuring marketing automation, customer service, and AI capabilities. Implementation partners working alongside software vendors are explicitly invited.",
+      "workType": "crm_implementation",
+      "fitScore": 10,
+      "englishTitle": "Customer Relationship Management Platform (CRM) Design and Implementation",
+      "buyerDemand": "The Bedford College Group seeks a suitably experienced supplier to design, implement, and support an enterprise Customer Relationship Management (CRM) platform. The solution must streamline marketing, admissions, stakeholder management, employer onboarding, and learner journey management.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Design, implement, and support a unified CRM platform for external engagement and learner journeys",
+        "Deliver marketing automation, customer service functionality, and enterprise workflow automation",
+        "Provide data migration, user training, and ongoing technical support"
+      ],
       "deadline": "2027-01-11",
       "eligibilityRisk": "low",
       "remoteOk": true,
       "estimatedValue": "GBP 800k",
       "bidVerdict": "Recommended Bid",
-      "reason": "High-value enterprise CRM implementation and support project with clear willingness to work with implementation partners and remote delivery."
+      "reason": "The tender is an explicit CRM platform design, implementation, and support RFP matching our CRM implementation and platform focus."
     }
   },
   "UKFTS-ocds-h6vhtk-0777dd": {
-    "hash": "3aaef1468b1112e8",
-    "scoredAt": "2026-12-29T11:47:16.879Z",
+    "hash": "2ac82071fa7281cb",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
-      "workType": "other_crm",
-      "fitScore": 8,
-      "englishTitle": "Regional Employability and Employer Relationship Management CRM and MIS Solution",
-      "buyerDemand": "Capital City Partnership is seeking a supplier to provide, implement, host, support, and develop a regional SaaS CRM and Management Information System across multiple public authorities and organizations.",
+      "workType": "crm_implementation",
+      "fitScore": 9,
+      "englishTitle": "Regional CRM and Management Information System for Employability and Skills",
+      "buyerDemand": "Capital City Partnership seeks to provide, implement, host, support, maintain, and develop a regional SaaS Customer Relationship Management and Management Information System. The platform supports employability, case management, participant tracking, and employer engagement across multiple organisations.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Provide and implement a mature, cloud-hosted SaaS CRM and Management Information System",
+        "Support participant and case management, referrals, and employer engagement workflows",
+        "Perform data migration, user training, go-live support, and ongoing maintenance"
+      ],
       "deadline": "2027-01-11",
       "eligibilityRisk": "low",
       "remoteOk": true,
       "estimatedValue": "GBP 1250k",
       "bidVerdict": "Recommended Bid",
-      "reason": "Large-scale public sector CRM implementation and support tender with open international supplier participation and high-value scope."
+      "reason": "The tender explicitly requests a SaaS Customer Relationship Management platform implementation and support contract matching our CRM focus."
     }
   },
   "CB-MX-243101018440": {
@@ -654,160 +757,156 @@
     }
   },
   "UKFTS-ocds-h6vhtk-07c2ba": {
-    "hash": "d73c79e1222d648e",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T05:32:19.551Z",
+    "hash": "22a5003d6fd17a1e",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
       "englishTitle": "Telemetry Engineering Support Services Framework",
-      "buyerDemand": "Scottish Water is appointing suppliers to a framework agreement for the survey, supply, installation, commissioning, decommissioning, and documentation of Remote Telemetry Units (RTUs). The scope also includes reactive telemetry support for Electrical and Mechanical teams.",
+      "buyerDemand": "Scottish Water is establishing a framework agreement for telemetry engineering support services across water and wastewater assets.",
       "matchedServices": [],
       "requirementBullets": [
         "Survey, supply, install, commission, and decommission Remote Telemetry Units (RTUs).",
-        "Provide reactive telemetry support and documentation for water and wastewater assets."
+        "Provide reactive telemetry support to Electrical and Mechanical teams across Scotland."
       ],
       "deadline": "2027-01-20",
       "eligibilityRisk": "high",
       "remoteOk": false,
       "estimatedValue": "GBP 13000k",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is a telemetry engineering support and physical infrastructure contract; Salesforce is only mentioned in the portal URL."
+      "reason": "This tender focuses on telemetry engineering and hardware installation rather than our software or web consulting services."
     }
   },
   "UKFTS-ocds-h6vhtk-07c044": {
-    "hash": "b6b5be3cd78713c9",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T05:32:19.551Z",
+    "hash": "b2bf3de6091e17d4",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.974Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
-      "englishTitle": "Third Party Wastewater Transport Service",
-      "buyerDemand": "Scottish Water Horizons is seeking contractors to provide transport of non-hazardous liquid wastewater services, including landfill leachate and septic waste, using articulated tankers across Scotland.",
+      "englishTitle": "SW Horizons Third Party Wastewater Transport Service",
+      "buyerDemand": "Scottish Water Horizons is seeking contractors to provide transport of wastewater services across Scotland.",
       "matchedServices": [],
       "requirementBullets": [
-        "Provide transport services for non-hazardous liquid wastewater and landfill leachate.",
-        "Deploy articulated and rigid tankers to service industrial and commercial clients."
+        "Provide transport of non-hazardous liquid wastewater across Scotland.",
+        "Utilize articulated and rigid tankers suitable for carrying landfill leachate."
       ],
       "deadline": "2027-01-12",
       "eligibilityRisk": "high",
       "remoteOk": false,
       "estimatedValue": "GBP 2800k",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is a wastewater transportation tender; Salesforce is only mentioned in the portal URL."
+      "reason": "This tender is for wastewater transport services and does not involve Salesforce, HubSpot, CRM, or web design."
     }
   },
   "SERP-aHR0cHM6Ly95": {
-    "hash": "66ae7fee91289349",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:30:48.775Z",
+    "hash": "8b6e4f579961453d",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "salesforce",
       "fitScore": 9,
-      "englishTitle": "Salesforce Support Services for National Young Farmers Coalition",
-      "buyerDemand": "The buyer seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for Development and National Organizing teams. The work involves ongoing maintenance, troubleshooting reports/automations, and completing Quorum and QuickBooks integrations.",
+      "englishTitle": "Salesforce Support and Customization for National Young Farmers Coalition",
+      "buyerDemand": "The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend its Salesforce instance for Development and National Organizing teams, including QuickBooks and Quorum integrations and automation builds.",
       "matchedServices": [
         "Salesforce maintenance and support",
         "Salesforce integrations and APIs",
         "Salesforce automation and AI solutions"
       ],
       "requirementBullets": [
-        "Provide ongoing Salesforce maintenance including monthly contact deduplication, bulk uploads, and layout management",
-        "Troubleshoot and fix broken reports, dashboards, and automations",
-        "Integrate Quorum engagement data and build QuickBooks payment and invoice syncing workflows",
-        "Create automated processes for generating acknowledgment letters from opportunity stage changes"
+        "Perform ongoing Salesforce maintenance including monthly contact deduplication, bulk uploads, and layout cleanups.",
+        "Execute a one-time QuickBooks and Salesforce integration to sync payments, invoices, and financial fields.",
+        "Build automated acknowledgment letter generation triggered by opportunity stage changes and file copies to Dropbox."
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": true,
       "estimatedValue": "USD 10k",
       "bidVerdict": "Recommended Bid",
-      "reason": "Matched via notice and RFP documentation requesting ongoing Salesforce support, maintenance, and integrations."
+      "reason": "Direct RFP for ongoing Salesforce maintenance, troubleshooting, and integration builds."
     }
   },
   "SERP-aHR0cHM6Ly9w": {
-    "hash": "2c71d0f5a8340647",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:31:07.984Z",
+    "hash": "ce39793e20c5f370",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
-      "englishTitle": "Best AI Tools for Sales Proposals & RFP Responses in 2027",
-      "buyerDemand": "This is a blog post and vendor comparison guide discussing AI-powered proposal and RFP response tools, not a public solicitation or procurement tender from an actual buyer seeking to hire a consulting agency.",
+      "englishTitle": "Best AI Tools for Sales Proposals and RFP Responses in 2027",
+      "buyerDemand": "The publication reviews AI-based proposal writing and CRM integration tools.",
       "matchedServices": [],
       "requirementBullets": [],
       "deadline": "",
-      "eligibilityRisk": "high",
-      "remoteOk": null,
+      "eligibilityRisk": "low",
+      "remoteOk": true,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "This is an informative blog article and software review page rather than a genuine tender solicitation from a buyer seeking CRM consulting or implementation services."
+      "reason": "This is a blog post and industry review article rather than an active vendor solicitation."
     }
   },
   "SERP-aHR0cHM6Ly90": {
-    "hash": "5c8cb2312ff69c9c",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:30:48.775Z",
+    "hash": "f1417362424b2987",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
-      "englishTitle": "RFP Intake Software for Salesforce by Hunley Group",
-      "buyerDemand": "The buyer offers a software product that automates RFP intake and parses solicitations into Salesforce records. This is a SaaS product offering rather than a consulting RFP.",
+      "englishTitle": "RFP Intake Software Solution by Hunley Group",
+      "buyerDemand": "Hunley Group is advertising an AI-driven software product that automates RFP intake and parses solicitations into Salesforce opportunities.",
       "matchedServices": [],
       "requirementBullets": [
-        "Software product advertisement for automated RFP ingestion into Salesforce",
-        "Vendor offering license-based tools for proposal teams"
+        "Upload solicitation documents to Salesforce opportunities for automated requirement extraction.",
+        "Utilize AI to categorize requirements, check eligibility, and generate fit scores."
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "Rejected because it is a SaaS software product page rather than a genuine solicitation seeking to hire a consulting vendor."
+      "reason": "This is a commercial SaaS product marketing page rather than an open RFP or tender seeking consulting services."
     }
   },
   "SERP-aHR0cHM6Ly93": {
-    "hash": "a88c96d8dbb57124",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-31T10:41:10.586Z",
+    "hash": "dae3e5f8569079bf",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:10:48.175Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
-      "englishTitle": "Custom Analytics Vendor Profile Page",
-      "buyerDemand": "This is a vendor service profile and marketing page where Custom Analytics offers its own consulting services rather than an actual buyer solicitation looking to hire a CRM agency.",
+      "englishTitle": "Website Redesign RFP Guide Article by Operatio Marketing",
+      "buyerDemand": "This is an informational blog post providing guidance on what to include in a website redesign request for proposal rather than a live procurement solicitation.",
       "matchedServices": [],
       "requirementBullets": [
-        "Vendor advertisement page for Custom Analytics LLC",
-        "List of services offered by the vendor including Salesforce and Microsoft Dynamics"
-      ],
-      "deadline": "",
-      "eligibilityRisk": "high",
-      "remoteOk": null,
-      "estimatedValue": "",
-      "bidVerdict": "Low Demand / Skip",
-      "reason": "This is a vendor marketing page rather than a genuine open solicitation from a buyer."
-    }
-  },
-  "SERP-aHR0cHM6Ly9y": {
-    "hash": "c6024ba7ef5c562c",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:30:48.775Z",
-    "result": {
-      "workType": "hubspot",
-      "fitScore": 0,
-      "englishTitle": "Rohirrim HubSpot CRM Integration and Proposal Feature",
-      "buyerDemand": "The notice highlights software capabilities for integrating HubSpot Sales Hub with proposal generation tools. This is a software feature description rather than an open client tender.",
-      "matchedServices": [],
-      "requirementBullets": [
-        "Software feature overview for connecting HubSpot CRM data to proposal writing tools",
-        "Demonstration of syncing deal records and discovery notes"
+        "Article outlines website redesign RFP best practices",
+        "No actual buyer solicitation or active procurement project"
       ],
       "deadline": "",
       "eligibilityRisk": "low",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "Rejected as this is a software platform feature description rather than a live procurement solicitation."
+      "reason": "Rejected because this is an educational blog post rather than a genuine open procurement RFP."
+    }
+  },
+  "SERP-aHR0cHM6Ly9y": {
+    "hash": "2d2a723f0b7eb4cd",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 0,
+      "englishTitle": "HubSpot AI Sales Proposal Tool",
+      "buyerDemand": "The buyer provides software content and documentation for HubSpot sales opportunities and proposal generation.",
+      "matchedServices": [],
+      "requirementBullets": [],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a software/content article page rather than a genuine open tender or RFP for consulting services."
     }
   },
   "SERP-aHR0cHM6Ly94": {
@@ -833,25 +932,25 @@
     }
   },
   "SERP-aHR0cHM6Ly9v": {
-    "hash": "1779c23aa41ec77e",
-    "version": "sf-hs-deep-lot-v5",
-    "scoredAt": "2026-12-30T07:30:48.775Z",
+    "hash": "934de0c6c4e8653c",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
     "result": {
       "workType": "not_relevant",
       "fitScore": 0,
-      "englishTitle": "VA Enterprise Solicitation and Salesforce Agentforce Inquiry",
-      "buyerDemand": "The buyer reports on upcoming government solicitations and market research regarding Salesforce Agentforce and Einstein AI. No direct open RFP is being tendered for vendor response.",
+      "englishTitle": "AI RFP Response Workflow Solution by Offstage Labs",
+      "buyerDemand": "Offstage Labs is promoting a commercial AI agent workflow product that automates RFP response drafting using past proposals and CRM integrations.",
       "matchedServices": [],
       "requirementBullets": [
-        "Market research news article regarding VA GSA MAS and Salesforce Agentforce",
-        "Mentions potential upcoming federal opportunities"
+        "Read RFPs to build compliance matrices and extract requirements.",
+        "Connect with Salesforce or HubSpot and document repositories via official APIs."
       ],
       "deadline": "",
-      "eligibilityRisk": "high",
+      "eligibilityRisk": "low",
       "remoteOk": null,
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
-      "reason": "Rejected as this is an industry news article discussing upcoming agency interest rather than an active RFP solicitation."
+      "reason": "This is a software vendor's marketing page for an AI product workflow, not a solicitation to hire an agency."
     }
   },
   "SERP-aHR0cHM6Ly9h": {
@@ -874,6 +973,1144 @@
       "estimatedValue": "",
       "bidVerdict": "Low Demand / Skip",
       "reason": "This is a software product sitemap page rather than a genuine tender or buyer solicitation."
+    }
+  },
+  "184567-2026": {
+    "hash": "97b1c1553bb8065a",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Qualification System for Telecoms Infrastructure Design, Build and Maintenance",
+      "buyerDemand": "The buyer is establishing a qualification system for telecoms infrastructure design, GIS asset management, and fibre network maintenance.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Deploy and configure an ArcGIS Enterprise Telecommunication environment",
+        "Provide continuous asset data management and GIS support"
+      ],
+      "deadline": "2036-03-17",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a GIS and telecoms infrastructure design tender where a brief mention of CRM optimisation workshops is secondary to geographic information systems."
+    }
+  },
+  "226752-2026": {
+    "hash": "71e3f8694d714efa",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Dynamic Purchasing System for Temporary Deployment of External Professionals",
+      "buyerDemand": "The buyer is setting up a dynamic purchasing system for temporary deployment of external consultants across various technical domains.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Provide temporary external technical professionals and consultants",
+        "Cover specialized domains including agri-food, energy, and critical raw materials"
+      ],
+      "deadline": "2030-04-30",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 14000k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a generic technical consulting and temporary staffing framework where 'CRM' refers to Critical Raw Materials in a manufacturing context."
+    }
+  },
+  "798052-2026": {
+    "hash": "1f8249abff751d87",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Support to Ukraine Ministry of Economy and Environment on Critical Raw Materials",
+      "buyerDemand": "The project aims to support the Government of Ukraine in aligning its legal, regulatory, and technical framework for the Critical Raw Materials sector with the EU acquis.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Align legal and regulatory frameworks for Critical Raw Materials with EU legislation.",
+        "Mobilize investment and innovation in the industrial value chain."
+      ],
+      "deadline": "2027-01-28",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "EUR 3000k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "The abbreviation 'CRM' here stands for Critical Raw Materials, which is unrelated to Customer Relationship Management or our core services."
+    }
+  },
+  "825371-2026": {
+    "hash": "0105f7d883fc61b3",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Platform-based SaaS ERP Application Landscape with Integrated PSA/ERP Core System",
+      "buyerDemand": "PD - Berater der öffentlichen Hand GmbH is procuring an integrated cloud-based SaaS ERP application landscape to replace its legacy infrastructure, including modules for ERP, PSA, CRM, HR, and BI.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Procure a comprehensive cloud-based SaaS ERP application landscape",
+        "Include integrated modules for ERP core, PSA, GRC, CRM, HR, and Business Intelligence"
+      ],
+      "deadline": "2027-01-15",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "The procurement is for an enterprise-wide SaaS ERP system where CRM is merely an embedded sub-module, falling outside our standalone CRM/Salesforce/HubSpot focus."
+    }
+  },
+  "832176-2026": {
+    "hash": "37bed87f155e5721",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Full Facility Management Services for Sanary La Gorguette",
+      "buyerDemand": "The buyer seeks a single facility management provider covering multi-technical maintenance, security, cleaning, and green spaces.",
+      "matchedServices": [],
+      "requirementBullets": [],
+      "deadline": "2027-01-04",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Lot LOT-0001 covers physical facility management and building maintenance services with no digital, website, or CRM scope."
+    }
+  },
+  "836756-2026": {
+    "hash": "a9d60e9d162fde99",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "Framework Agreement for IT, Data, and Digital Managed Services - CRM Lot",
+      "buyerDemand": "The buyer seeks service providers to perform fixed-price projects and managed services for digital, CRM, and automation departments, specifically covering member relationship management under Lot 2.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM maintenance and support",
+        "CRM integrations and APIs"
+      ],
+      "requirementBullets": [
+        "Deliver fixed-price projects and managed maintenance services for digital and CRM initiatives under Lot 2.",
+        "Assume responsibility for design, delivery, quality, production deployment, and service continuity.",
+        "Participate in a multi-lot framework agreement covering CRM and member relations."
+      ],
+      "deadline": "2027-01-07",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0002 specifically targets CRM & Member Relations managed services and project delivery."
+    }
+  },
+  "840778-2026": {
+    "hash": "d2f7b6148c3f9476",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Procurement and Implementation of an Omnichannel CCaaS Solution",
+      "buyerDemand": "N-ERGIE Aktiengesellschaft is procuring an omnichannel Contact Center as a Service (CCaaS) platform with integrations into existing business systems including CRM.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Provide cloud-hosted omnichannel contact center software as a service",
+        "Integrate CCaaS solution with existing CRM, SSO, telephony, and data warehouse systems"
+      ],
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "EUR 2300k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "The primary scope is procuring and implementing a Contact Center as a Service (CCaaS) platform rather than our core CRM, Salesforce, HubSpot, or web design focus."
+    }
+  },
+  "849476-2026": {
+    "hash": "f18b706c55471955",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "Agile Consulting Support for Microsoft Dynamics CRM",
+      "buyerDemand": "The buyer is procuring agile consulting support for Microsoft Dynamics CRM to handle development, further development, and maintenance of the existing system environment. The assignment includes providing an agile team comprising a system architect, developers, Scrum Master, and test leads.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM maintenance and support",
+        "CRM integrations and APIs"
+      ],
+      "requirementBullets": [
+        "Provide an agile consulting team consisting of a system architect, developers, Scrum Master, and testers for Microsoft Dynamics CRM.",
+        "Perform development, further development, and maintenance of the existing CRM system environment.",
+        "Collaborate closely with Skolinspektionen to ensure quality-assured and sustainable system development."
+      ],
+      "deadline": "2027-01-23",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "SEK 54000k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0001 explicitly requests agile consulting, development, and maintenance services for Microsoft Dynamics CRM."
+    }
+  },
+  "869304-2026": {
+    "hash": "d6e762d744fc9cfe",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Concession for Design and Operation of E-Commerce Site rungismarket.com",
+      "buyerDemand": "The buyer is selecting a concessionaire with commercial and digital expertise to handle the design and operation of the rungismarket.com e-commerce platform, including front and back-office applications, user experience, and merchant onboarding.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Conceive a responsive e-commerce website and provide technical ecosystem tools as stated in Lot LOT-0001 Specs.",
+        "Ensure proper functioning, availability, and high conversion rate of front and back-office applications.",
+        "Implement maintenance and an evolution roadmap to meet customer needs."
+      ],
+      "deadline": "2027-01-29",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0001 specs explicitly require designing, operating, maintaining, and evolving the e-commerce platform rungismarket.com."
+    }
+  },
+  "869978-2026": {
+    "hash": "a5de29091786146c",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "Framework Agreement for CRM Support Services",
+      "buyerDemand": "The buyer seeks consulting, development, and support services for its existing SuiteCRM-based CRM system and extensions. The contractor will handle ongoing development, role-based access control, and integrations with identity management and enterprise systems.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM maintenance and support",
+        "CRM integrations and APIs"
+      ],
+      "requirementBullets": [
+        "Provide consulting, development, and support for the existing SuiteCRM system over a multi-year framework.",
+        "Manage role-based access control (RBAC) and integrate additional subsystems and identity management components.",
+        "Deliver approximately 300 person-days of adjustment and support services across project manager, technical consultant, and developer roles."
+      ],
+      "deadline": "2027-01-06",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0001 (2026-0055) explicitly seeks ongoing CRM customization, development, and support services for an open-source CRM platform."
+    }
+  },
+  "873101-2026-LOT-0001": {
+    "hash": "327ca6558f673bce",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Software and Data for Business Partner Compliance - Lot 1 Basic Risk Assessment",
+      "buyerDemand": "Stadtwerke München is procuring software and data solutions for business partner compliance, including basic risk assessments and integrations into existing SAP and Combit CRM systems.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Provide software solutions for basic business partner risk assessments and supply chain due diligence",
+        "Integrate compliance software with existing identity management, SAP systems, and Combit CRM"
+      ],
+      "deadline": "2027-01-18",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "The tender is for business partner compliance software and data rather than CRM implementation, Salesforce, HubSpot, or web design services."
+    }
+  },
+  "889111-2026": {
+    "hash": "0dfc2eb6e3fc8202",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Computer Equipment and Software Framework Agreement - Lot 2 Software",
+      "buyerDemand": "The buyer is acquiring operating and office software licenses for Senate personnel.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Acquire office and operating software licenses",
+        "Provide high performance and environmental quality for software"
+      ],
+      "deadline": "2027-02-02",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a pure software license supply tender with no implementation, configuration, or consultancy services."
+    }
+  },
+  "892166-2026": {
+    "hash": "5f502ef0ee3d8cb0",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 7,
+      "englishTitle": "Ticketing and CRM System for Oslo Nye Teater",
+      "buyerDemand": "The buyer wants a cloud-based ticketing system with integrated CRM functionality to collect, analyze, and use customer data strategically.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment"
+      ],
+      "requirementBullets": [
+        "Deliver and operate a cloud-based system for ticket sales and CRM",
+        "Implement integrated CRM functions or seamless third-party integrations"
+      ],
+      "deadline": "2027-02-05",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "NOK 3500k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "This is a genuine cloud CRM and ticketing platform implementation tender with an open international deadline and clear remote capability."
+    }
+  },
+  "894285-2026": {
+    "hash": "dc1cedafcd7208bb",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 7,
+      "englishTitle": "Framework Agreement for IT, Data, and Digital Managed Services - Lot 2 CRM & Member Relations",
+      "buyerDemand": "Partena-Mutualité Libre is establishing a multi-lot framework agreement for digital projects and managed services. Lot 2 specifically covers CRM and Member Relations projects, implementation, and maintenance.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Deliver fixed-price CRM projects and managed maintenance services under Lot 2",
+        "Handle conception, delivery, production quality, and continuity for member relations platforms"
+      ],
+      "deadline": "2027-01-14",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Lot 2 of the framework agreement explicitly targets CRM and member relations projects, aligning with our CRM implementation focus."
+    }
+  },
+  "897201-2026": {
+    "hash": "49bc0150d8263682",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Public Service Contract for Regional Rail Passenger Transport Services South Lot",
+      "buyerDemand": "The buyer is tendering for the operation of regional rail passenger transport services on the South Lot, including train operations, traffic supervision, and rolling stock maintenance.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Operate regional rail passenger transport services across specified routes.",
+        "Manage maintenance of rolling stock and rail facilities."
+      ],
+      "deadline": "2027-02-01",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "EUR 966000k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This tender is strictly for regional railway transportation operations and passenger services, with no relevance to CRM or web design."
+    }
+  },
+  "905174-2026": {
+    "hash": "9aa5da3705123fc2",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "Customer Relationship Management (CRM) Tool and Marketing Automation for DSR",
+      "buyerDemand": "The buyer is procuring a technological Customer Relationship Management (CRM) solution featuring marketing automation capabilities.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment"
+      ],
+      "requirementBullets": [
+        "Provide a technological CRM solution for customer relationship management",
+        "Include built-in marketing automation features"
+      ],
+      "deadline": "2027-02-15",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "This tender explicitly solicits a CRM technology solution with marketing automation, matching our core CRM platform implementation focus."
+    }
+  },
+  "765016-2026-LOT-0001": {
+    "hash": "b6ecb009d2c5d50f",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.682Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 10,
+      "englishTitle": "Dynamic Purchasing System for Web Design and TerminalFour Development",
+      "buyerDemand": "The buyer is establishing a dynamic purchasing system (DPS) where Lot 1 covers specialized web design and development services specifically utilizing the TerminalFour content management system.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website development and CMS build",
+        "Web design services and accessibility"
+      ],
+      "requirementBullets": [
+        "Participate in the Dynamic Purchasing System (DPS) for web design and development.",
+        "Deliver professional website creation, design, and maintenance work within TerminalFour.",
+        "Comply with public sector tender requirements and standard applicant response documents."
+      ],
+      "deadline": "2036-12-07",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "EUR 1500k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Matched via Lot LOT-0001 explicitly requiring web design and development services in TerminalFour."
+    }
+  },
+  "834276-2026": {
+    "hash": "33369f5ab3dc2694",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Web Application Design, Integration, Migration, and Maintenance for Paris Opera",
+      "buyerDemand": "The buyer is soliciting web agency services for the design, construction, integration, migration, hosting, operation, and maintenance of web applications including operadeparis.fr, the POP platform, and visit web apps. The contract encompasses fixed build obligations and variable evolutionary maintenance.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website redesign and modernization",
+        "Website development and CMS build"
+      ],
+      "requirementBullets": [
+        "Perform initial design, realization, integration, and migration of web applications and digital platforms.",
+        "Provide ongoing preventive, corrective, adaptive, and evolutionary maintenance for operadeparis.fr and related properties.",
+        "Execute a framework contract spanning an initial fixed term with provision for order-based enhancements up to 7 million euros."
+      ],
+      "deadline": "2027-01-08",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 7m",
+      "bidVerdict": "Recommended Bid",
+      "reason": "This matches our website design and development focus as Lot LOT-0000 title explicitly requests web application design, realization, integration, migration, and maintenance."
+    }
+  },
+  "875161-2026": {
+    "hash": "fcdf28f8776cd525",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 6,
+      "englishTitle": "Management Plans and Public Information Services for Natura 2000 Protected Areas",
+      "buyerDemand": "The buyer requires environmental management consulting services that include drafting management plans, carrying out ecological studies, and creating a dedicated website for the targeted Natura 2000 sites. The digital component is a minor awareness-raising requirement within a broader environmental contract.",
+      "matchedServices": [
+        "Website development and CMS build"
+      ],
+      "requirementBullets": [
+        "Develop a dedicated website for the Natura 2000 sites targeted in the project under activity A.2.3.2.",
+        "Conduct ecological field studies, GIS mapping, and strategic environmental assessments.",
+        "Organize public consultation meetings and educational seminars for local communities and schools."
+      ],
+      "deadline": "2027-01-08",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "RON 18072k",
+      "bidVerdict": "Check Eligibility",
+      "reason": "This partially matches our website development focus as Procedure Specs include the creation of a website for Natura 2000 sites, though the main tender scope is environmental management planning."
+    }
+  },
+  "879129-2026": {
+    "hash": "51e89dab5ad3eea6",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Communication Services Framework Including Website Redesign and Intranet Creation",
+      "buyerDemand": "The buyer is soliciting communication and digital services across multiple lots, where Lot 1 specifically covers the complete redesign of the public internet site and the creation of a secure intranet for elected officials and service heads.",
+      "matchedServices": [
+        "Website redesign and modernization",
+        "Website development and CMS build"
+      ],
+      "requirementBullets": [
+        "Redesign the official website for the community of communes",
+        "Design and build a dedicated intranet platform for elected officials and heads of service",
+        "Provide associated digital communication and technical execution services"
+      ],
+      "deadline": "2027-01-22",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0001 specifically requires website redesign and intranet creation, perfectly fitting our web design and development services."
+    }
+  },
+  "901132-2026": {
+    "hash": "ea2358a213ed30e0",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 9,
+      "englishTitle": "Digital Agency Services - Web Development, Web Design and Operations",
+      "buyerDemand": "The buyer seeks strategic design, programming, ongoing development, and web hosting services across 25 websites built on the TYPO3 content management system. The selected agency will provide continuous digital agency support, graphic design, and technical maintenance.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Provide strategic conception, design, programming, and further development for 25 websites.",
+        "Deliver ongoing web hosting and technical operations based on the TYPO3 content management system.",
+        "Ensure robust digital agency services and maintenance support according to project specifications."
+      ],
+      "deadline": "2027-01-22",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Matched via Lot LOT-1066 explicitly covering web development, web design, and digital agency services on TYPO3."
+    }
+  },
+  "912052-2026": {
+    "hash": "48395d26511495c9",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Management Plans and Public Information Services for Protected Natural Areas",
+      "buyerDemand": "The buyer is procuring environmental management plans, specialized ecological studies, GIS mapping, and public awareness campaigns for Natura 2000 protected areas. The project includes minor communication activities and a basic informational website as a small sub-component.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Develop management plans and specialized ecological studies for protected natural areas",
+        "Execute GIS mapping and assessments for environmental habitats and species",
+        "Deliver public consultations, awareness campaigns, and minor project information web presence"
+      ],
+      "deadline": "2027-01-15",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "RON 18072k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a massive environmental and ecological management tender where website creation is only an incidental sub-task rather than core web design services."
+    }
+  },
+  "665833-2026": {
+    "hash": "79c44c85a1797763",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Technical Web Partner for Swiss Federal Nuclear Safety Inspectorate ENSI",
+      "buyerDemand": "The buyer is searching for a technical web partner to manage secure operations, maintenance, and development of its multilingual WordPress multisite web infrastructure. The project includes migrating existing sites, implementing a crisis darksite, and providing ongoing technical support.",
+      "matchedServices": [
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Manage secure operation, maintenance, and development of ENSI WordPress multisite web platforms.",
+        "Migrate existing sites to a suitable hosting partner and build an autonomous emergency darksite.",
+        "Ensure multi-language support (German, French, Italian, English) complying with federal visual identity guidelines."
+      ],
+      "deadline": "2027-01-12",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "This matches our website development and maintenance focus as Lot specs explicitly seek a technical web partner for WordPress multisite management, development, and darksite implementation."
+    }
+  },
+  "753298-2026": {
+    "hash": "d17fa66f035ad9f3",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Application Maintenance Services Framework for PREV'Air Portal",
+      "buyerDemand": "The buyer is establishing a framework agreement for application maintenance services for the PREV'Air web portal. The scope includes an initialization phase, corrective, preventive, adaptive, and evolutive maintenance, governance, and a reversibility phase.",
+      "matchedServices": [
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Perform third-party application maintenance for the PREV'Air web portal",
+        "Execute corrective, preventive, adaptive, and evolutive maintenance tasks",
+        "Manage initialization, project governance, and technical reversibility phases"
+      ],
+      "deadline": "2027-01-19",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 260k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Lot LOT-0001 specifically targets ongoing web application maintenance and support services for an established public portal."
+    }
+  },
+  "815524-2026": {
+    "hash": "a7d4dad0c29396b9",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Framework Agreement for Restaurant Voucher Supply for ESAD TPM",
+      "buyerDemand": "The buyer is procuring a framework agreement for the management, issuance, and distribution of paper and digital restaurant vouchers for its staff, including supporting management tools and dedicated applications.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Issue and distribute paper and digital restaurant vouchers for establishment agents.",
+        "Provide management tools including a dedicated secure website and mobile application for beneficiaries.",
+        "Handle customer support, order processing, and automatic balance roll-overs."
+      ],
+      "deadline": "2027-01-08",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "EUR 147k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is rejected because the primary procurement objective is the supply and management of restaurant vouchers rather than core CRM or agency web design services."
+    }
+  },
+  "817156-2026": {
+    "hash": "286911845268bf56",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 6,
+      "englishTitle": "Hosting Services for CMS-based Public Website and Authentication Portals",
+      "buyerDemand": "The buyer is seeking specialized web hosting services for the public pages of the net-entreprises.fr website developed in a CMS. Additionally, the contract covers the exposure and hosting of user registration and login forms.",
+      "matchedServices": [
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Provide secure web hosting for public CMS-based web pages",
+        "Expose and maintain secure user registration and login connection forms",
+        "Meet specified technical service levels, governance, and hosting setup procedures"
+      ],
+      "deadline": "2027-01-15",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 0.00",
+      "bidVerdict": "Check Eligibility",
+      "reason": "Lot LOT-0001 focuses on hosting infrastructure and maintenance for an existing CMS website rather than active web design or development."
+    }
+  },
+  "826157-2026": {
+    "hash": "49ffda550b1328c5",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Maintenance, Evolution, and Redesign of SIAAP Website and Digital Subscriptions",
+      "buyerDemand": "The buyer seeks a digital partner to maintain existing websites, build new ones if needed, and execute website redesign options for siaap.fr and inneauvation.fr. The contractor will also supply digital tool subscriptions as required.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website redesign and modernization",
+        "Website development and CMS build"
+      ],
+      "requirementBullets": [
+        "Ensure maintenance and evolution of currently active SIAAP websites.",
+        "Execute optional redesign tranches for siaap.fr and inneauvation.fr websites.",
+        "Provide digital tool subscriptions and create new websites as specified in the technical requirements."
+      ],
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "EUR 650k",
+      "bidVerdict": "Recommended Bid",
+      "reason": "This matches our website redesign and development focus as Lot specs explicitly state the requirement to maintain websites, create new ones, and perform site redesign tranches."
+    }
+  },
+  "BOAMP-26-120976": {
+    "hash": "ec60cf7255dd00c8",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Public Service Delegation for TXIK TXAK Mobility Services",
+      "buyerDemand": "The buyer is delegating the operation of public passenger transport services, bike rentals, and customer service management.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Operate public passenger transport and bike rental services",
+        "Manage customer relations, reservations, and complaints"
+      ],
+      "deadline": "2027-03-22",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a public transport operations and mobility concession, not a digital CRM or web development project."
+    }
+  },
+  "BOAMP-26-125499": {
+    "hash": "908ddf3af710c396",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:10:48.175Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Acquisition of Rural Tanker Fire Trucks for SDIS Isère",
+      "buyerDemand": "The departmental fire and rescue service of Isère seeks a framework agreement for the supply and maintenance of rural water tanker fire trucks.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Acquisition of specialized rural fire-fighting vehicles",
+        "Framework agreement with periodic renewals up to four years"
+      ],
+      "deadline": "2027-03-02",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Rejected because this is a physical vehicle supply and procurement contract for fire trucks."
+    }
+  },
+  "BOAMP-26-125211": {
+    "hash": "87f624e830b1d816",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:10:48.175Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Communication Strategy Project Assistance for Reunion Express 2027-2028",
+      "buyerDemand": "The buyer seeks general institutional communication advisory services, public relations consulting, and graphic production support across three lots.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Institutional and public communication strategy advisory",
+        "Digital communication strategy and graphic production support",
+        "Mandatory social insertion clause applicable to the contract"
+      ],
+      "deadline": "2027-02-08",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Rejected because the scope focuses on broad communications advisory and graphic production rather than dedicated web design, Salesforce, HubSpot, or CRM implementation."
+    }
+  },
+  "BOAMP-26-124744": {
+    "hash": "84523bede030babf",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 9,
+      "englishTitle": "Redesign of aveyron.fr Website and Creation of actualites.aveyron.fr Website",
+      "buyerDemand": "The buyer requires the complete redesign and development of the aveyron.fr website alongside the creation of a new actualites.aveyron.fr news portal. The awarded supplier will handle design, integration, development, hosting setup, maintenance, and support over a two-year framework.",
+      "matchedServices": [
+        "Website redesign and modernization",
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Conceive, integrate, and develop the redesigned aveyron.fr portal and new actualites website",
+        "Set up secure hosting infrastructure and ensure functional launch dates",
+        "Provide ongoing maintenance, assistance, and support via purchase orders over a 2-year period"
+      ],
+      "deadline": "2027-01-18",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "The notice explicitly specifies the complete redesign, development, and maintenance of public institutional websites, matching our core web design offerings."
+    }
+  },
+  "BOAMP-26-124019": {
+    "hash": "369fb4c3eb044180",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Maintenance, Hosting, and Targeted Website Modernization for Var Habitat",
+      "buyerDemand": "The buyer requires corrective and preventive maintenance, secure hosting, backups, and targeted graphical and ergonomic modernization of their existing website. The project preserves the current CMS and general architecture while enabling custom functional updates.",
+      "matchedServices": [
+        "Website redesign and modernization",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Perform ongoing corrective and preventive website maintenance, hosting, and data backups.",
+        "Execute targeted graphical and ergonomic modernization without a full platform redesign.",
+        "Provide continuous team assistance and occasional custom feature evolutions."
+      ],
+      "deadline": "2027-01-25",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Matched via notice and technical specifications seeking website maintenance, hosting, and targeted modernization."
+    }
+  },
+  "BOAMP-26-119239": {
+    "hash": "828cbbf330e06827",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 9,
+      "englishTitle": "Multi-Site Departmental Web Platform and Redesign of Creuse and Esprit Creuse Websites",
+      "buyerDemand": "The buyer seeks comprehensive professional services to redesign an ecosystem of approximately 10 departmental websites, including the institutional site Creuse.fr and Esprit-creuse.fr. The scope encompasses platform setup, web design, SEO, staff training, and five years of ongoing maintenance.",
+      "matchedServices": [
+        "Website redesign and modernization",
+        "Website development and CMS build",
+        "Website maintenance and support"
+      ],
+      "requirementBullets": [
+        "Design and deploy a departmental multi-site web platform for around 10 sites",
+        "Redesign institutional websites Creuse.fr and Esprit-creuse.fr with target launch dates",
+        "Provide ongoing maintenance, SEO optimization, and administrative staff training for 5 years"
+      ],
+      "deadline": "2027-01-21",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "The notice explicitly mandates website redesign, multi-site platform development, and long-term maintenance services, directly aligning with our web design scope."
+    }
+  },
+  "BOAMP-26-118373": {
+    "hash": "be0cd918e98ec705",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 9,
+      "englishTitle": "Redesign of the Institutional Website and Creation of a Linked Mobile App",
+      "buyerDemand": "The buyer is procuring a complete graphic and structural redesign of their institutional website with CMS administration access. Additionally, the project includes ongoing website maintenance, staff training, and the creation of a linked mobile application.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website redesign and modernization",
+        "Website development and CMS build"
+      ],
+      "requirementBullets": [
+        "Execute a complete graphical and structural redesign of the institutional website.",
+        "Provide CMS access for content management along with staff training and ongoing maintenance.",
+        "Develop a dedicated mobile application connected directly to the municipal website."
+      ],
+      "deadline": "2027-01-26",
+      "eligibilityRisk": "medium",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "Matched via Lot LOT-1 specifying complete website redesign, CMS setup, maintenance, and training."
+    }
+  },
+  "WB-OP00483671": {
+    "hash": "0d612161a97f2574",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Procurement of a Meter Data Management System",
+      "buyerDemand": "The buyer is seeking the design, supply, and installation of a utility-grade Meter Data Management System (MDMS) to support its Advanced Metering Infrastructure programme.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Procurement, implementation, and commissioning of a Meter Data Management System.",
+        "Collection, validation, estimation, storage, and analysis of metering data from smart meters."
+      ],
+      "deadline": "2027-01-27",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Tender is for a Meter Data Management System (MDMS) for electric utilities, not involving Salesforce, HubSpot, CRM platforms, or web design."
+    }
+  },
+  "CB-cb-121-49993732": {
+    "hash": "c8b2d300ec92e868",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 7,
+      "englishTitle": "CRM Programmer and Software Developer Professional Services",
+      "buyerDemand": "The buyer seeks a programmer and software developer resource to support the implementation, development, and maintenance of customer relationship management solutions built on Microsoft Dynamics 365 and the Power Platform.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Provide professional services for analysis, development, and maintenance of Microsoft Dynamics 365 and Power Platform solutions.",
+        "Help bring the organization's first CRM solutions into production and migrate existing services.",
+        "Work alongside internal staff, providing mentoring and knowledge transfer for independent maintenance."
+      ],
+      "deadline": "2027-01-07",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "The notice targets pre-qualified supply arrangement holders for Microsoft Dynamics 365 CRM implementation and developer support services."
+    }
+  },
+  "CB-cb-695-35239620": {
+    "hash": "b638bd9eac88ae7f",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "TBIPS - MS Dynamics CRM and Power Platform Professional Services",
+      "buyerDemand": "Natural Resources Canada requires professional services to support MS Dynamics CRM and Power Platform implementations, application development, and ongoing operational maintenance. The contractor will provide specialized resources including programmers, business analysts, and project managers on an as-and-when-required basis.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM maintenance and support"
+      ],
+      "requirementBullets": [
+        "Provide Level 3 Programmer/Analysts for Power Platform",
+        "Provide Level 3 Business Analysts for Dynamics 365 Solutions",
+        "Provide Level 3 Project Managers/SCRUM Masters",
+        "Support grants, contributions, certifications, stakeholder engagement, and marketing initiatives"
+      ],
+      "deadline": "2027-01-07",
+      "eligibilityRisk": "medium",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Check Eligibility",
+      "reason": "The notice explicitly seeks MS Dynamics CRM and Power Platform professional services under TBIPS supply arrangements, matching our CRM implementation and platform focus."
+    }
+  },
+  "CB-cb-162-5816685": {
+    "hash": "ee53be734870a398",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "TBIPS - Oracle Siebel CRM Technology Architects",
+      "buyerDemand": "Immigration, Refugees and Citizenship Canada requires specialized professional resources in Oracle Siebel CRM at the Technology Architect Level 3 designation. The role supports Global Case Management System deployments and maintenance.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Provide Oracle Siebel CRM Technology Architect Level 3 resources",
+        "Support deployments and stable operations of the Global Case Management System"
+      ],
+      "deadline": "2027-01-11",
+      "eligibilityRisk": "high",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "The tender specifies Oracle Siebel CRM architecture support rather than Salesforce, HubSpot, general CRM platform implementation, or web design."
+    }
+  },
+  "SERP-aHR0cHM6Ly9i": {
+    "hash": "055eb30efdc73f58",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:10:48.175Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "10 Website Redesign RFP Questions Article by Big Sea",
+      "buyerDemand": "This is an agency marketing blog post discussing essential questions to include in a website redesign RFP to evaluate vendor proposals.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Blog post providing advice on drafting website redesign RFPs",
+        "No active buyer solicitation or tender opportunity"
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": null,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Rejected because this is an agency thought-leadership article rather than an active vendor procurement RFP."
+    }
+  },
+  "SERP-aHR0cHM6Ly9r": {
+    "hash": "8461f3cc6cab9452",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "crm_implementation",
+      "fitScore": 8,
+      "englishTitle": "ERP/CRM Implementation Services - KPMG International",
+      "buyerDemand": "The buyer seeks implementation and transformation services to unify core business processes on a Microsoft Dynamics 365 ERP and CRM platform. The engagement covers solution architecture, implementation, data migration, testing, user adoption, and continuous improvement.",
+      "matchedServices": [
+        "CRM implementation and customization",
+        "CRM platform configuration and deployment",
+        "CRM migration and modernization"
+      ],
+      "requirementBullets": [
+        "Unify core processes on one intelligent Microsoft ERP and CRM platform.",
+        "Support the entire transformation journey from strategy and solution architecture to data migration and adoption.",
+        "Resolve fragmented processes and manual handovers caused by disconnected ERP and CRM systems."
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "This matches our CRM implementation focus as quoted evidence from erp-crm-implementation.html explicitly details Microsoft Dynamics 365 CRM implementation and business transformation services."
+    }
+  },
+  "SERP-aHR0cHM6Ly9o": {
+    "hash": "e24417f7e791e606",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:10.975Z",
+    "result": {
+      "workType": "hubspot",
+      "fitScore": 0,
+      "englishTitle": "HubSpot Breeze AI Consulting Directory Listing",
+      "buyerDemand": "The directory page lists HubSpot Breeze AI capabilities for marketing, sales, and customer service automation.",
+      "matchedServices": [],
+      "requirementBullets": [],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a vendor directory listing page rather than a direct client RFP or open tender."
+    }
+  },
+  "SERP-aHR0cHM6Ly9m": {
+    "hash": "35558e1ee493f199",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.682Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Runway 2C-20C and Taxiway Sierra Reconstruction Project",
+      "buyerDemand": "The buyer is seeking civil engineering and construction contractors for the complete reconstruction of airport runways, taxiways, pavements, and electrical infrastructure at Nashville International Airport.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Complete reconstruction of Runway 2C/20C and Taxiway Sierra",
+        "Replacement of all pavements within project limits with FAA-Specification Portland Cement Concrete",
+        "Replacement of all lighting and electrical infrastructure with LEDs"
+      ],
+      "deadline": "2027-01-12",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is an airport runway and taxiway construction tender rather than a Salesforce, HubSpot, CRM, or web design project."
+    }
+  },
+  "SERP-aHR0cHM6Ly9u": {
+    "hash": "a9fb55079f3d3463",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:06:07.263Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Website Redesign, Development, Hosting and Support RFP",
+      "buyerDemand": "Lund, a Vermont nonprofit, wanted a firm to rebuild, host, and support lundvt.org with a focus on search, navigation, content structure, SEO, and generative engine optimization. However, this opportunity closed on January 4, 2027.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Rebuild and redesign the organization website lundvt.org",
+        "Improve search, navigation, content structure, SEO, and generative engine optimization",
+        "Provide ongoing website hosting and support services"
+      ],
+      "deadline": "2027-01-04",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "USD 20k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "The document nonprofit-jobs.org doc 1 confirms that this opportunity closed on January 4, 2027, which is prior to today's date of December 31, 2026."
+    }
+  },
+  "SERP-aHR0cHM6Ly9t": {
+    "hash": "11848d1ecc661389",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:06:07.263Z",
+    "result": {
+      "workType": "web_design",
+      "fitScore": 8,
+      "englishTitle": "Missouri Public Transit Association Website Redesign and Development",
+      "buyerDemand": "The Missouri Public Transit Association (MPTA) is seeking proposals from qualified website design and development firms to redesign and enhance its existing website. The goal is to develop a modern, user-friendly, and visually engaging site that strengthens the online presence and improves communication with members and stakeholders.",
+      "matchedServices": [
+        "Website design and UX/UI",
+        "Website redesign and modernization",
+        "Website development and CMS build"
+      ],
+      "requirementBullets": [
+        "Redesign and enhance the existing website www.mopublictransit.org",
+        "Develop a modern, user-friendly, and visually engaging online presence",
+        "Improve communication and provide easier access to information and resources for members"
+      ],
+      "deadline": "",
+      "eligibilityRisk": "low",
+      "remoteOk": true,
+      "estimatedValue": "",
+      "bidVerdict": "Recommended Bid",
+      "reason": "The notice in document mopublictransit.org doc 1 explicitly requests website design and development services for an open digital project."
+    }
+  },
+  "BOAMP-25-128826": {
+    "hash": "af14084cc6a30710",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:19.455Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Dynamic Acquisition System for New and Used Vehicles",
+      "buyerDemand": "The buyer is establishing a dynamic purchasing system to acquire new and used motor vehicles for municipal services.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Set up a dynamic acquisition system for motor vehicles",
+        "Deliver vehicles to the Municipal Resource Center (CRM)"
+      ],
+      "deadline": "2027-12-31",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "EUR 220k",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This is a vehicle procurement tender where 'CRM' stands for Centre de Ressources Municipales, completely unrelated to customer relationship management."
+    }
+  },
+  "BOAMP-26-122293": {
+    "hash": "c61b514ba80b299d",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:08:36.681Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "Supply of Medical and Technical Gases for Hainaut Cambrésis Hospitals",
+      "buyerDemand": "The buyer is soliciting bids across multiple lots for the procurement, supply, and logistics of medical and technical gases for hospital facilities. No IT, CRM, or web design services are requested.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Supply and deliver medical and technical gases across hospital facility lots",
+        "Comply with environmental performance and sustainability contract conditions"
+      ],
+      "deadline": "2027-01-20",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "This tender is strictly for the supply of medical and technical gases to hospitals and has no relation to our digital agency services."
+    }
+  },
+  "BOAMP-26-124009": {
+    "hash": "7dcf118a50c96c0c",
+    "version": "rfp-8kw-open-v6",
+    "scoredAt": "2026-12-31T11:10:48.175Z",
+    "result": {
+      "workType": "not_relevant",
+      "fitScore": 0,
+      "englishTitle": "School Transport Operations Framework for Saint-Denis - Lot K",
+      "buyerDemand": "The intercommunal authority seeks transport operators to provide school bus services for students residing within the CINOR territory.",
+      "matchedServices": [],
+      "requirementBullets": [
+        "Bus transport operations for school pupils",
+        "Multi-year framework contract running through 2034"
+      ],
+      "deadline": "2027-02-12",
+      "eligibilityRisk": "high",
+      "remoteOk": false,
+      "estimatedValue": "",
+      "bidVerdict": "Low Demand / Skip",
+      "reason": "Rejected because this is a public school bus transport operations tender with no relation to IT, CRM, or web services."
     }
   }
 }

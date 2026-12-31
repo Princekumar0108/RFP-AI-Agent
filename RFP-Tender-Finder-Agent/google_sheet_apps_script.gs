@@ -1,39 +1,45 @@
 /**
- * Salesforce & HubSpot Automated RFP Agent — Google Sheets Apps Script (Code.gs)
+ * TenderScout Automated RFP Agent — Google Sheets Apps Script (Code.gs)
  *
- * Uses 5 FREE, NO-KEY official APIs:
- *   1. TED EU Official Search API v3   (Europe)
- *   2. World Bank Procurement API v2   (Global)
- *   3. UK Contracts Finder OCDS API    (United Kingdom)
- *   4. UK Find a Tender OCDS API       (UK High-Value)
- *   5. AusTender OCDS API              (Australia)
+ * Focuses strictly on 8 topics:
+ *   Salesforce · HubSpot · CRM implementation · CRM platform ·
+ *   website design · website redesign · website development · web design services
+ * (Ignores generic "digital transformation" and rejects contract awards / closed tenders.)
+ *
+ * Uses FREE, NO-KEY official APIs:
+ *   1. TED EU Official Search API v3   (Europe · Multilingual)
+ *   2. BOAMP France Open Data API      (France · French)
+ *   3. World Bank Procurement API v2   (Global)
+ *   4. UK Contracts Finder API         (United Kingdom)
+ *   5. UK Find a Tender OCDS API       (UK High-Value)
+ *   6. NYC City Record Open Data API   (United States NYC)
  *
  * Zero repeated sign-in! Two ways to run automatically every 1 hour:
  *   A) Pure Google Sheet Mode:
  *      Run `fetchRfpsFromFreeApis` once, then run `enableHourlyAutoRun` once.
- *      Google will automatically fetch all 5 APIs every 1 hour and append new rows
- *      below previous ones — even when your laptop and web app are closed!
- *   B) Web App Webhook Mode (optional):
+ *   B) Web App Webhook Mode:
  *      Click Deploy -> New deployment -> Web app -> Execute as: Me -> Who has access: Anyone,
- *      then paste the `/exec` URL into the web app so the server pushes rows here every hour.
+ *      then paste the `/exec` URL into the web app so the server pushes translated AI-scored rows here.
  */
 
 var SHEET_TAB_NAME = 'Salesforce & HubSpot RFPs';
 var LOG_TAB_NAME = 'Run Log';
 var LOOKBACK_DAYS = 180;
 
+// Preserves all 11 original field names and adds Fit Score as a separate 12th column (Col L)
 var HEADERS = [
   'RFP ID',
-  'Fit Score',
-  'Bid Verdict',
-  'CRM Platform',
-  'Open Deadline',
-  'English Title & Buyer Demand',
-  'Issuing Organisation',
+  'First Seen At',
+  'Last Seen At',
   'Source',
   'Source URL',
   'Published Date',
-  'Matched Services',
+  'Issuing Organisation',
+  'Issuer Type',
+  'CRM Platform',
+  'Service Scope',
+  'Requirement Summary',
+  'Fit Score',
 ];
 
 var BUYER_LEGAL_TYPE_MAP = {
@@ -73,7 +79,7 @@ function enableHourlyAutoRun() {
     .create();
   try {
     SpreadsheetApp.getActiveSpreadsheet().toast(
-      'Hourly auto-run enabled! New RFPs will append every 1 hour automatically.',
+      'Hourly auto-run enabled! New open RFPs will sync every 1 hour automatically.',
       'RFP Agent',
       6
     );
@@ -115,7 +121,7 @@ function doGet() {
     sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl() || '';
   } catch (e) {}
   return ContentService.createTextOutput(
-    JSON.stringify({ ok: true, agent: 'Salesforce & HubSpot RFP Agent', sheetUrl: sheetUrl })
+    JSON.stringify({ ok: true, agent: 'TenderScout Open RFP Agent', sheetUrl: sheetUrl })
   ).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -125,7 +131,9 @@ function doPost(e) {
     var incomingRows = Array.isArray(payload.rows) ? payload.rows : [];
     var removeClosed = Boolean(payload.removeClosed);
     var clearAll = Boolean(payload.clearAll || payload.replaceAll);
-    var result = upsertPreparedRows_(incomingRows, removeClosed, clearAll);
+    var customHeaders =
+      Array.isArray(payload.headers) && payload.headers.length >= 11 ? payload.headers : null;
+    var result = upsertPreparedRows_(incomingRows, removeClosed, clearAll, customHeaders);
     var sheetUrl = '';
     try {
       sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl() || '';
@@ -211,15 +219,16 @@ function writeRunLog_(triggerLabel, checkedCount, appendedCount, updatedCount, t
   }
 }
 
-function getOrCreateTargetSheet_() {
+function getOrCreateTargetSheet_(activeHeaders) {
+  var hdrs = activeHeaders || HEADERS;
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_TAB_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_TAB_NAME);
   }
   if (sheet.getLastRow() === 0) {
-    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+    sheet.getRange(1, 1, 1, hdrs.length).setValues([hdrs]);
+    var headerRange = sheet.getRange(1, 1, 1, hdrs.length);
     headerRange.setFontWeight('bold');
     headerRange.setBackground('#0f172a');
     headerRange.setFontColor('#ffffff');
@@ -229,7 +238,7 @@ function getOrCreateTargetSheet_() {
 }
 
 function isRowClosed_(row, todayIso) {
-  var summary = String(row[5] || row[10] || '');
+  var summary = String(row[10] || row[5] || '');
   if (/^\[\s*Closed\b/i.test(summary) || /\bClosed\s*[·\-]/i.test(summary.slice(0, 40))) {
     return true;
   }
@@ -237,16 +246,11 @@ function isRowClosed_(row, todayIso) {
   if (dueMatch && dueMatch[1] < todayIso) {
     return true;
   }
-  var col4Deadline = String(row[4] || '');
-  var m4 = /\b(\d{4}-\d{2}-\d{2})\b/.exec(col4Deadline);
-  if (m4 && m4[1] < todayIso) {
-    return true;
-  }
   return false;
 }
 
 function removeClosedRfps() {
-  var res = upsertPreparedRows_([], true, false);
+  var res = upsertPreparedRows_([], true, false, null);
   writeRunLog_(
     'Remove Closed RFPs',
     0,
@@ -266,21 +270,32 @@ function removeClosedRfps() {
   }
 }
 
-function upsertPreparedRows_(preparedRows, removeClosed, clearAll) {
-  var sheet = getOrCreateTargetSheet_();
+function normalizeRowToWidth_(row, colCount) {
+  var out = [];
+  for (var i = 0; i < colCount; i++) {
+    out.push(row[i] !== undefined && row[i] !== null ? row[i] : '');
+  }
+  return out;
+}
+
+function upsertPreparedRows_(preparedRows, removeClosed, clearAll, customHeaders) {
+  var activeHeaders = (Array.isArray(customHeaders) && customHeaders.length > 0) ? customHeaders : HEADERS;
+  var colCount = activeHeaders.length;
+  var sheet = getOrCreateTargetSheet_(activeHeaders);
   var lastRow = sheet.getLastRow();
   var todayIso = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
 
-  // Keep Row 1 aligned with latest 11 headers (Fit Score in Col B)
-  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-  var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+  // Keep Row 1 aligned with the 12 headers (11 original fields + Fit Score in Col L)
+  sheet.getRange(1, 1, 1, colCount).setValues([activeHeaders]);
+  var headerRange = sheet.getRange(1, 1, 1, colCount);
   headerRange.setFontWeight('bold');
   headerRange.setBackground('#0f172a');
   headerRange.setFontColor('#ffffff');
   sheet.setFrozenRows(1);
 
   if (clearAll && lastRow > 1) {
-    sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn() || HEADERS.length).clearContent();
+    var clearCols = Math.max(sheet.getLastColumn() || colCount, colCount);
+    sheet.getRange(2, 1, lastRow - 1, clearCols).clearContent();
     lastRow = 1;
   }
 
@@ -291,7 +306,7 @@ function upsertPreparedRows_(preparedRows, removeClosed, clearAll) {
   var removedClosed = 0;
 
   if (lastRow > 1) {
-    var rawGrid = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+    var rawGrid = sheet.getRange(2, 1, lastRow - 1, colCount).getValues();
     for (var i = 0; i < rawGrid.length; i++) {
       var existingId = String(rawGrid[i][0] || '').trim();
       if (!existingId) {
@@ -305,7 +320,7 @@ function upsertPreparedRows_(preparedRows, removeClosed, clearAll) {
       }
       if (existingIndexById[existingId] === undefined) {
         existingIndexById[existingId] = existingGrid.length;
-        existingGrid.push(rawGrid[i]);
+        existingGrid.push(normalizeRowToWidth_(rawGrid[i], colCount));
       } else {
         hasBlankGaps = true;
       }
@@ -316,27 +331,18 @@ function upsertPreparedRows_(preparedRows, removeClosed, clearAll) {
   var updated = 0;
 
   for (var j = 0; j < preparedRows.length; j++) {
-    var r = preparedRows[j];
-    if (!r || !r.length) continue;
+    var rawR = preparedRows[j];
+    if (!rawR || !rawR.length) continue;
+    var r = normalizeRowToWidth_(rawR, colCount);
     var id = String(r[0] || '').trim();
     if (!id) continue;
     if (removeClosed && isRowClosed_(r, todayIso)) continue;
 
     if (existingIndexById[id] !== undefined) {
       var idx = existingIndexById[id];
-      existingGrid[idx] = [
-        id,
-        r[1], // Dedicated Fit Score
-        r[2], // Bid Verdict
-        r[3], // CRM Platform
-        r[4], // Open Deadline
-        r[5], // English Title & Buyer Demand
-        r[6], // Issuing Organisation
-        r[7], // Source
-        r[8], // Source URL
-        r[9], // Published Date
-        r[10], // Matched Services
-      ];
+      var merged = normalizeRowToWidth_(r, colCount);
+      merged[1] = existingGrid[idx][1] || r[1]; // Preserve First Seen At
+      existingGrid[idx] = merged;
       updated++;
     } else if (!seenNewIds[id]) {
       seenNewIds[id] = true;
@@ -347,18 +353,18 @@ function upsertPreparedRows_(preparedRows, removeClosed, clearAll) {
   if (hasBlankGaps) {
     var finalGrid = existingGrid.concat(newRows);
     if (lastRow > 1) {
-      sheet.getRange(2, 1, lastRow - 1, HEADERS.length).clearContent();
+      sheet.getRange(2, 1, lastRow - 1, colCount).clearContent();
     }
     if (finalGrid.length > 0) {
-      sheet.getRange(2, 1, finalGrid.length, HEADERS.length).setValues(finalGrid);
+      sheet.getRange(2, 1, finalGrid.length, colCount).setValues(finalGrid);
     }
   } else {
     if (updated > 0 && existingGrid.length > 0) {
-      sheet.getRange(2, 1, existingGrid.length, HEADERS.length).setValues(existingGrid);
+      sheet.getRange(2, 1, existingGrid.length, colCount).setValues(existingGrid);
     }
     if (newRows.length > 0) {
       var appendStart = existingGrid.length + 2;
-      sheet.getRange(appendStart, 1, newRows.length, HEADERS.length).setValues(newRows);
+      sheet.getRange(appendStart, 1, newRows.length, colCount).setValues(newRows);
     }
   }
 
@@ -385,7 +391,6 @@ function fetchRfpsFromFreeApis() {
     candidates = candidates.concat(collectUkContractsFinder_(now));
     candidates = candidates.concat(collectUkFindTender_(now));
     candidates = candidates.concat(collectNycCityRecord_(now));
-    candidates = candidates.concat(collectAusTender_(now));
 
     var seenInBatch = {};
     var prepared = [];
@@ -411,12 +416,13 @@ function fetchRfpsFromFreeApis() {
         c.platform,
         insights.serviceScope,
         insights.requirementSummary,
+        insights.fitScoreLabel,
       ]);
     }
 
-    var res = upsertPreparedRows_(prepared, true);
+    var res = upsertPreparedRows_(prepared, true, false, HEADERS);
     writeRunLog_(
-      '5 Free APIs Auto-Run',
+      'Free Official APIs Auto-Run',
       prepared.length,
       res.appended,
       res.updated,
@@ -425,36 +431,43 @@ function fetchRfpsFromFreeApis() {
     );
     try {
       SpreadsheetApp.getActiveSpreadsheet().toast(
-        'Appended ' + res.appended + ' new RFP(s) below existing rows. Total rows: ' + res.totalRows,
+        'Appended ' + res.appended + ' new open RFP(s). Total rows: ' + res.totalRows,
         'RFP Agent',
         6
       );
     } catch (e) {
-      Logger.log('Appended ' + res.appended + ' new RFP(s). Total rows: ' + res.totalRows);
+      Logger.log('Appended ' + res.appended + ' new open RFP(s). Total rows: ' + res.totalRows);
     }
   } catch (err) {
-    writeRunLog_('5 Free APIs Auto-Run', 0, 0, 0, 0, 'Error: ' + String(err));
+    writeRunLog_('Free Official APIs Auto-Run', 0, 0, 0, 0, 'Error: ' + String(err));
     throw err;
   }
 }
 
-// 1. TED EU Official Search API v3
+// 1. TED EU Official Search API v3 (Multilingual + CPV 72413000)
 function collectTedEu_(now) {
   var todayIso = Utilities.formatDate(now, 'UTC', 'yyyy-MM-dd');
   var todayNoDash = Utilities.formatDate(now, 'UTC', 'yyyyMMdd');
-  var keywords = ['Salesforce', 'HubSpot'];
+  var deadlineClause = '(deadline-receipt-tender-date-lot>=' + todayNoDash + ' OR deadline-receipt-request-date-lot>=' + todayNoDash + ')';
+  var queries = [
+    { q: 'FT ~ "Salesforce" AND ' + deadlineClause, kw: 'Salesforce', pages: 2 },
+    { q: 'FT ~ "HubSpot" AND ' + deadlineClause, kw: 'HubSpot', pages: 2 },
+    { q: '(FT ~ "CRM" OR FT ~ "customer relationship management" OR FT ~ "relation client") AND ' + deadlineClause, kw: 'CRM', pages: 1 },
+    { q: '(classification-cpv=72413000) AND ' + deadlineClause, kw: 'Web Design', pages: 1 },
+    { q: '(FT ~ "website design" OR FT ~ "website redesign" OR FT ~ "website development" OR FT ~ "web design" OR FT ~ "site internet" OR FT ~ "site web" OR FT ~ "Webdesign" OR FT ~ "diseño web") AND ' + deadlineClause, kw: 'Web Design', pages: 1 },
+  ];
   var byId = {};
 
-  for (var k = 0; k < keywords.length; k++) {
-    var kw = keywords[k];
+  for (var k = 0; k < queries.length; k++) {
+    var spec = queries[k];
     try {
-      for (var page = 1; page <= 5; page++) {
+      for (var page = 1; page <= spec.pages; page++) {
         var resp = UrlFetchApp.fetch('https://api.ted.europa.eu/v3/notices/search', {
           method: 'post',
           contentType: 'application/json',
           muteHttpExceptions: true,
           payload: JSON.stringify({
-            query: 'FT ~ "' + kw + '" AND (deadline-receipt-tender-date-lot>=' + todayNoDash + ' OR deadline-receipt-request-date-lot>=' + todayNoDash + ')',
+            query: spec.q,
             fields: [
               'publication-number',
               'notice-title',
@@ -479,21 +492,19 @@ function collectTedEu_(now) {
         for (var i = 0; i < notices.length; i++) {
           var n = notices[i];
           var nType = flattenTed_(n['notice-type'], false).toLowerCase();
-          if (nType.indexOf('can') === 0 || nType === 'veat') continue;
+          if (nType.indexOf('can') === 0 || nType === 'veat' || nType.indexOf('pin') === 0) continue;
           var id = flattenTed_(n['publication-number'], false);
           var title = flattenTed_(n['title-proc'], true) || flattenTed_(n['notice-title'], true);
           if (!id || !title) continue;
           var descProc = flattenTed_(n['description-proc'], true);
           var descLot = flattenTed_(n['description-lot'], true);
-          if (!isGenuineCrmMatch_(title, descProc + ' ' + descLot, kw)) continue;
+          var platformTag = matchPlatformForTopic_(title, descProc + ' ' + descLot, spec.kw);
+          if (!platformTag) continue;
           var rawDl = n['deadline-receipt-tender-date-lot'] || n['deadline-receipt-request-date-lot'];
           if (Array.isArray(rawDl)) rawDl = rawDl[0] || '';
           var deadline = flattenTed_(rawDl, false).slice(0, 10);
           if (!deadline || deadline < todayIso) continue;
-          if (byId[id]) {
-            if (byId[id].platform.indexOf(kw) === -1) byId[id].platform = 'Salesforce & HubSpot';
-            continue;
-          }
+          if (byId[id]) continue;
           var buyer = flattenTed_(n['buyer-name'], true);
           var country = flattenTed_(n['buyer-country'], false) || 'EU';
           var legalRaw = flattenTed_(n['buyer-legal-type'], false).toLowerCase();
@@ -505,7 +516,7 @@ function collectTedEu_(now) {
             deadline: deadline,
             issuingOrganisation: buyer ? buyer + ' (' + country + ')' : 'Public Authority (' + country + ')',
             issuerType: BUYER_LEGAL_TYPE_MAP[legalRaw] || 'Public Sector Organisation',
-            platform: kw,
+            platform: platformTag,
             title: title,
             descProc: descProc,
             descLot: descLot,
@@ -524,12 +535,20 @@ function collectTedEu_(now) {
 // 1b. BOAMP France Official Open Data API
 function collectBoampFrance_(now) {
   var todayIso = Utilities.formatDate(now, 'UTC', 'yyyy-MM-dd');
-  var keywords = ['Salesforce', 'HubSpot'];
+  var queries = [
+    { term: 'Salesforce', kw: 'Salesforce' },
+    { term: 'HubSpot', kw: 'HubSpot' },
+    { term: 'CRM', kw: 'CRM' },
+    { term: 'relation client', kw: 'CRM' },
+    { term: 'site web', kw: 'Web Design' },
+    { term: 'site internet', kw: 'Web Design' },
+    { term: 'refonte', kw: 'Web Design' },
+  ];
   var byId = {};
-  for (var k = 0; k < keywords.length; k++) {
-    var kw = keywords[k];
+  for (var k = 0; k < queries.length; k++) {
+    var spec = queries[k];
     try {
-      var whereClause = 'search(donnees, "' + kw + '") OR search(objet, "' + kw + '")';
+      var whereClause = 'search(donnees, "' + spec.term + '") OR search(objet, "' + spec.term + '")';
       var url = 'https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?where=' +
         encodeURIComponent(whereClause) + '&order_by=dateparution%20desc&limit=50';
       var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
@@ -540,16 +559,19 @@ function collectBoampFrance_(now) {
         var r = rows[i];
         var idweb = String(r.idweb || '').trim();
         if (!idweb) continue;
+        var famille = String(r.famille || '').toLowerCase();
+        var typeAvis = String(r.type_avis || '').toLowerCase();
+        if (famille.indexOf('attrib') !== -1 || /\b6\b/.test(typeAvis) || String(r.nature || '').toLowerCase().indexOf('attribution') !== -1) {
+          continue;
+        }
         var deadline = parseDateYmd_(r.datelimitereponse);
         if (!deadline || deadline < todayIso) continue;
         var title = stripHtml_(String(r.objet || ''));
-        var desc = typeof r.donnees === 'string' ? stripHtml_(r.donnees).slice(0, 1200) : '';
-        if (!title || !isGenuineCrmMatch_(title, desc, kw)) continue;
+        var desc = typeof r.donnees === 'string' ? stripHtml_(r.donnees).slice(0, 1800) : '';
+        var platformTag = matchPlatformForTopic_(title, desc, spec.kw);
+        if (!title || !platformTag) continue;
         var id = 'BOAMP-' + idweb;
-        if (byId[id]) {
-          if (byId[id].platform.indexOf(kw) === -1) byId[id].platform = 'Salesforce & HubSpot';
-          continue;
-        }
+        if (byId[id]) continue;
         var buyer = stripHtml_(String(r.nomacheteur || 'French Public Authority'));
         byId[id] = {
           id: id,
@@ -559,7 +581,7 @@ function collectBoampFrance_(now) {
           deadline: deadline,
           issuingOrganisation: buyer + ' (FRA)',
           issuerType: 'French Public Contracting Authority',
-          platform: kw,
+          platform: platformTag,
           title: title,
           descProc: desc,
           descLot: '',
@@ -576,14 +598,21 @@ function collectBoampFrance_(now) {
 // 2. World Bank Procurement Notices API v2
 function collectWorldBank_() {
   var todayIso = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
-  var keywords = ['Salesforce', 'HubSpot'];
+  var queries = [
+    { term: 'Salesforce', kw: 'Salesforce' },
+    { term: 'HubSpot', kw: 'HubSpot' },
+    { term: 'CRM', kw: 'CRM' },
+    { term: 'website design', kw: 'Web Design' },
+    { term: 'website development', kw: 'Web Design' },
+    { term: 'web portal', kw: 'Web Design' },
+  ];
   var byId = {};
 
-  for (var k = 0; k < keywords.length; k++) {
-    var kw = keywords[k];
+  for (var k = 0; k < queries.length; k++) {
+    var spec = queries[k];
     try {
       var resp = UrlFetchApp.fetch(
-        'https://search.worldbank.org/api/v2/procnotices?format=json&rows=100&qterm=' + encodeURIComponent(kw),
+        'https://search.worldbank.org/api/v2/procnotices?format=json&rows=60&qterm=' + encodeURIComponent(spec.term),
         { muteHttpExceptions: true }
       );
       if (resp.getResponseCode() !== 200) continue;
@@ -594,16 +623,14 @@ function collectWorldBank_() {
         var n = procMap[keys[i]];
         var rawId = String(n.id || '').trim();
         if (!rawId) continue;
-        var id = 'WB-' + rawId;
-        var title = stripHtml_(String(n.bid_description || n.project_name || ''));
-        var desc = stripHtml_(String(n.notice_text || ''));
-        if (!isGenuineCrmMatch_(title, String(n.project_name || '') + ' ' + desc, kw)) continue;
         var deadline = parseDateYmd_(n.submission_deadline_date || n.submission_date);
         if (!deadline || deadline < todayIso) continue;
-        if (byId[id]) {
-          if (byId[id].platform.indexOf(kw) === -1) byId[id].platform = 'Salesforce & HubSpot';
-          continue;
-        }
+        var title = stripHtml_(String(n.bid_description || n.project_name || ''));
+        var desc = stripHtml_(String(n.notice_text || ''));
+        var platformTag = matchPlatformForTopic_(title, String(n.project_name || '') + ' ' + desc, spec.kw);
+        if (!platformTag) continue;
+        var id = 'WB-' + rawId;
+        if (byId[id]) continue;
         var org = stripHtml_(String(n.contact_organization || n.project_name || 'World Bank Project'));
         var ctry = stripHtml_(String(n.project_ctry_name || n.contact_ctry_name || 'Global'));
         byId[id] = {
@@ -614,7 +641,7 @@ function collectWorldBank_() {
           deadline: deadline,
           issuingOrganisation: org + ' (' + ctry + ')',
           issuerType: 'Multilateral Development Bank / Public Project',
-          platform: kw,
+          platform: platformTag,
           title: title || rawId,
           descProc: desc,
           descLot: stripHtml_(String(n.project_name || '')),
@@ -633,19 +660,28 @@ function collectUkContractsFinder_(now) {
   var todayIso = Utilities.formatDate(now, 'UTC', 'yyyy-MM-dd');
   var fromDate = Utilities.formatDate(new Date(now.getTime() - LOOKBACK_DAYS * 86400 * 1000), 'UTC', 'yyyy-MM-dd');
   var fromIso = fromDate + 'T00:00:00Z';
-  var keywords = ['Salesforce', 'HubSpot'];
+  var queries = [
+    { term: 'Salesforce', kw: 'Salesforce' },
+    { term: 'HubSpot', kw: 'HubSpot' },
+    { term: 'CRM implementation', kw: 'CRM' },
+    { term: 'CRM platform', kw: 'CRM' },
+    { term: 'website design', kw: 'Web Design' },
+    { term: 'website redesign', kw: 'Web Design' },
+    { term: 'website development', kw: 'Web Design' },
+    { term: 'web design', kw: 'Web Design' },
+  ];
   var byId = {};
 
   try {
-    for (var k = 0; k < keywords.length; k++) {
-      var kw = keywords[k];
+    for (var k = 0; k < queries.length; k++) {
+      var spec = queries[k];
       var resp = UrlFetchApp.fetch('https://www.contractsfinder.service.gov.uk/api/rest/2/search_notices/json', {
         method: 'post',
         contentType: 'application/json',
         muteHttpExceptions: true,
         payload: JSON.stringify({
           searchCriteria: {
-            keyword: kw,
+            keyword: spec.term,
             publishedFrom: fromIso,
             statuses: ['Open'],
           },
@@ -660,23 +696,16 @@ function collectUkContractsFinder_(now) {
         if (!item) continue;
         var uuid = String(item.id || item.noticeIdentifier || '').trim();
         if (!uuid) continue;
+        var deadline = parseDateYmd_(item.deadlineDate);
+        if (deadline && deadline < todayIso) continue;
         var title = stripHtml_(String(item.title || ''));
         var desc = stripHtml_(String(item.description || ''));
         var cpv = stripHtml_(String(item.cpvDescription || '') + ' ' + String(item.cpvDescriptionExpanded || ''));
-        if (!isGenuineCrmMatch_(title, desc + ' ' + cpv, kw)) continue;
-        var deadline = parseDateYmd_(item.deadlineDate);
-        if (deadline && deadline < todayIso) continue;
+        var platformTag = matchPlatformForTopic_(title, desc + ' ' + cpv, spec.kw);
+        if (!platformTag) continue;
         var pub = parseDateYmd_(item.publishedDate);
         var id = 'UKCF-' + uuid;
-        var tag = kw === 'CRM' ? 'CRM Platform' : kw;
-        if (byId[id]) {
-          if (byId[id].platform === 'CRM Platform' && tag !== 'CRM Platform') {
-            byId[id].platform = tag;
-          } else if (tag !== 'CRM Platform' && byId[id].platform.indexOf(tag) === -1) {
-            byId[id].platform = 'Salesforce & HubSpot';
-          }
-          continue;
-        }
+        if (byId[id]) continue;
         var org = stripHtml_(String(item.organisationName || 'UK Public Authority'));
         byId[id] = {
           id: id,
@@ -686,7 +715,7 @@ function collectUkContractsFinder_(now) {
           deadline: deadline,
           issuingOrganisation: org + ' (GBR)',
           issuerType: 'UK Public Contracting Authority',
-          platform: tag,
+          platform: platformTag,
           title: title || uuid,
           descProc: desc || cpv,
           descLot: cpv,
@@ -721,7 +750,7 @@ function collectUkFindTender_(now) {
   );
 }
 
-// 6. NYC City Record Open Data API
+// 5. NYC City Record Open Data API
 function collectNycCityRecord_(now) {
   var todayIso = Utilities.formatDate(now, 'UTC', 'yyyy-MM-dd');
   var byId = {};
@@ -736,13 +765,13 @@ function collectNycCityRecord_(now) {
       var r = rows[i];
       var reqId = String(r.request_id || '').trim();
       if (!reqId) continue;
+      if (String(r.type_of_notice_description || '').toLowerCase().indexOf('award') !== -1) continue;
       var deadline = parseDateYmd_(r.due_date || r.end_date);
       if (!deadline || deadline < todayIso) continue;
       var title = stripHtml_(String(r.short_title || ''));
       var desc = stripHtml_(String(r.additional_description_1 || '') + ' ' + String(r.additional_description_2 || ''));
-      var hasSf = isGenuineCrmMatch_(title, desc, 'Salesforce');
-      var hasHs = isGenuineCrmMatch_(title, desc, 'HubSpot');
-      if (!title || (!hasSf && !hasHs)) continue;
+      var platformTag = matchAnyFocusPlatform_(title, desc);
+      if (!title || !platformTag) continue;
       var id = 'NYCCR-' + reqId;
       var buyer = stripHtml_(String(r.agency_name || 'NYC Government Agency'));
       byId[id] = {
@@ -753,7 +782,7 @@ function collectNycCityRecord_(now) {
         deadline: deadline,
         issuingOrganisation: buyer + ' (USA)',
         issuerType: 'US Municipal Government Agency (NYC)',
-        platform: hasSf && hasHs ? 'Salesforce & HubSpot' : (hasSf ? 'Salesforce' : 'HubSpot'),
+        platform: platformTag,
         title: title,
         descProc: desc,
         descLot: '',
@@ -764,20 +793,6 @@ function collectNycCityRecord_(now) {
     Logger.log('NYC error: ' + e);
   }
   return Object.keys(byId).map(function (key) { return byId[key]; });
-}
-
-// 5. AusTender OCDS API
-function collectAusTender_(now) {
-  var startIso = Utilities.formatDate(new Date(now.getTime() - 90 * 86400 * 1000), 'UTC', "yyyy-MM-dd'T'HH:mm:ss'Z'");
-  var endIso = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss'Z'");
-  return collectOcdsPages_(
-    'https://api.tenders.gov.au/ocds/findByDates/contractPublished/' + startIso + '/' + endIso,
-    'AusTender OCDS API',
-    'AUS',
-    'Australian Federal Government Agency',
-    'AUS',
-    function (ocid) { return 'https://www.tenders.gov.au/Cn/Show/' + encodeURIComponent(ocid); }
-  );
 }
 
 function collectOcdsPages_(startUrl, sourceLabel, prefix, issuerType, country, urlFn) {
@@ -805,10 +820,8 @@ function collectOcdsPages_(startUrl, sourceLabel, prefix, issuerType, country, u
           }
           itemTexts = parts.join(' ');
         }
-        var combined = title + ' ' + desc + ' ' + itemTexts;
-        var hasSf = isGenuineCrmMatch_(title, desc + ' ' + itemTexts, 'Salesforce');
-        var hasHs = isGenuineCrmMatch_(title, desc + ' ' + itemTexts, 'HubSpot');
-        if (!ocid || (!hasSf && !hasHs)) continue;
+        var platformTag = matchAnyFocusPlatform_(title, desc + ' ' + itemTexts);
+        if (!ocid || !platformTag) continue;
         var buyer = stripHtml_(String((rel.buyer || {}).name || 'Public Authority'));
         out.push({
           id: prefix + '-' + ocid,
@@ -818,7 +831,7 @@ function collectOcdsPages_(startUrl, sourceLabel, prefix, issuerType, country, u
           deadline: parseDateYmd_((tender.tenderPeriod || {}).endDate),
           issuingOrganisation: buyer + ' (' + country + ')',
           issuerType: issuerType,
-          platform: hasSf && hasHs ? 'Salesforce & HubSpot' : (hasSf ? 'Salesforce' : 'HubSpot'),
+          platform: platformTag,
           title: title || ocid,
           descProc: desc || itemTexts,
           descLot: itemTexts,
@@ -834,24 +847,65 @@ function collectOcdsPages_(startUrl, sourceLabel, prefix, issuerType, country, u
   return out;
 }
 
+function matchAnyFocusPlatform_(title, desc) {
+  var hasSf = isGenuineCrmMatch_(title, desc, 'Salesforce');
+  var hasHs = isGenuineCrmMatch_(title, desc, 'HubSpot');
+  if (hasSf && hasHs) return 'Salesforce & HubSpot';
+  if (hasSf) return 'Salesforce';
+  if (hasHs) return 'HubSpot';
+  if (isGenuineCrmMatch_(title, desc, 'CRM')) return 'CRM Platform';
+  if (isGenuineCrmMatch_(title, desc, 'Web Design')) return 'Web Design';
+  return '';
+}
+
+function matchPlatformForTopic_(title, desc, kw) {
+  var hasSf = isGenuineCrmMatch_(title, desc, 'Salesforce');
+  var hasHs = isGenuineCrmMatch_(title, desc, 'HubSpot');
+  if (hasSf && hasHs) return 'Salesforce & HubSpot';
+  if (hasSf) return 'Salesforce';
+  if (hasHs) return 'HubSpot';
+  if (kw === 'CRM' && isGenuineCrmMatch_(title, desc, 'CRM')) return 'CRM Platform';
+  if (kw === 'Web Design' && isGenuineCrmMatch_(title, desc, 'Web Design')) return 'Web Design';
+  return '';
+}
+
 function isGenuineCrmMatch_(title, desc, kw) {
-  var combined = String(title || '') + ' ' + String(desc || '');
-  if (kw === 'CRM') {
-    if (!/\b(crm|customer relationship|kundenmanagement|relation client|klantcontact|relaci[oó]n con clientes|gesti[oó]n.*client|marknadsföringskampanjer)\b/i.test(combined)) {
-      return false;
-    }
-    if (/\b(certified reference material|crew resource management|cultural resource management|clinical research management|credit risk management|ticketing system)\b/i.test(combined)) {
-      return false;
-    }
-    if (!/\b(salesforce|hubspot)\b/i.test(combined) && /\b(dynamics 365|microsoft dynamics|ms dynamics|adobe experience manager|sap crm|odoo|zoho|oracle siebel|pipedrive|sugarcrm)\b/i.test(combined)) {
-      return false;
-    }
-    return /\b(software|platform|system|syst[èe]me|sistema|systemu|outil|solution|consult|konsult|implement|implantaci[oó]n|integrat|licen[cs]|mi[gɡ]rat|maint|serwis|support|cloud|saas|digital|portal|package|campaign|marketing)\b/i.test(combined);
+  var t = String(title || '');
+  var d = String(desc || '');
+  var combined = t + ' ' + d;
+
+  // Never match contract award notices
+  if (/\b(contract award|award notice|awarded|attribution de march[eé]|avis d'attribution|adjudicaci[oó]n|adjudicado|gegunde opdracht|contrat attribu[eé]|concluded contract|notice of award)\b/i.test(t)) {
+    return false;
   }
+
+  // Ignore generic digital transformation notices unless one of the 8 target topics is explicitly present
+  if (/\bdigital transformation\b|\btransformation num[eé]rique\b|\btransformaci[oó]n digital\b/i.test(t)) {
+    var hasExplicitTarget =
+      /\b(salesforce|mulesoft|agentforce|hubspot)\b/i.test(combined) ||
+      /\b(crm\s+implementation|crm\s+platform|crm\s+solution|website\s+(?:design|redesign|development)|web\s+design\s+services?|refonte\s+(?:de\s+|du\s+)?site\s+(?:web|internet)|cr[eé]ation\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet))\b/i.test(combined);
+    if (!hasExplicitTarget) return false;
+  }
+
+  if (kw === 'Web Design') {
+    var webRe = /\b(web\s*site\s+(design|redesign|re-design|development|build|rebuild|moderni[sz]ation|refresh|overhaul|revamp|cms)|web\s+design\s+services?|web\s+design|web\s+redesign|web\s+development|corporate\s+website|public\s+website|new\s+website|web\s+portal\s+(design|redesign|development)|refonte\s+(?:de\s+|du\s+)?site\s+(?:web|internet)|cr[eé]ation\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet)|conception\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet)|d[eé]veloppement\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet)|site\s+internet|site\s+web|dise[ñn]o\s+(?:de\s+)?(?:sitio|p[aá]gina)?\s*web|redise[ñn]o\s+(?:de\s+)?(?:sitio|p[aá]gina)?\s*web|desarrollo\s+(?:de\s+)?(?:sitio|p[aá]gina)?\s*web|webdesign|website[- ]relaunch)\b/i;
+    return webRe.test(combined);
+  }
+
+  if (kw === 'CRM') {
+    if (!/\b(crm|customer relationship management|kundenmanagement|relation client|klantcontact|relaci[oó]n con clientes|sistema crm)\b/i.test(combined)) {
+      return false;
+    }
+    if (/\b(certified reference material|crew resource management|cultural resource management|clinical research management|credit risk management|cockpit resource management)\b/i.test(combined)) {
+      return false;
+    }
+    return /\b(software|platform|system|syst[èe]me|sistema|outil|solution|consult|implement|integrat|migrat|maint|support|cloud|saas|portal|develop)\b/i.test(combined);
+  }
+
   var re = new RegExp('\\b' + kw + '\\b', 'i');
-  if (re.test(title)) return true;
-  if (!re.test(desc)) return false;
-  if (kw === 'Salesforce' && /\bsalesforce\s+(training|effectiveness|enablement|team|staff|personnel)\b/.test(desc) && !/Salesforce/.test(desc)) {
+  if (re.test(t)) return true;
+  if (!re.test(d)) return false;
+  if (kw === 'Salesforce' && /\bsalesforce\s+(training|effectiveness|enablement|team|staff|personnel)\b/.test(d) && !/Salesforce/.test(d)) {
     return false;
   }
   return true;
@@ -911,41 +965,38 @@ function analyzePitch_(platform, title, descProc, descLot, noticeType, deadline,
     : (descLot && descLot.length > 15 ? descLot : '');
   var text = (title + ' ' + bestDesc + ' ' + descLot).toLowerCase();
   var scopes = [];
-  var isOffSf = /(da piattaforma salesforce a|\bfrom salesforce to\b|migrating off salesforce|replace salesforce)/.test(text);
-  if (isOffSf) scopes.push('Migration Off Salesforce');
-  var rules = [
-    [/\b(artificial intelligence|generative ai|ai agent|ai assistant|chatbot|copilot|llm)\b/, 'AI & Automation'],
-    [/(licen[cs]|appexchange|sales cloud|marketing cloud|saas|subscription|aankoop|adquisici|loca|suministro)/, 'Licenses & Subscription'],
-    [/(integrat|mulesoft|\bapi\b|conector|connector|middleware|interface|interoperab)/, 'Integration & API'],
-    [/(implement|build|develop|desarrollo|développement|sviluppo|kehitys|ontwikkeling|b2b[- ]platform|portail|portal)/, 'CRM Implementation'],
-    [/(support|maint|manutenzione|mentenanta|suport|onderhoud|ylläpito|tierce maintenance|tma|administra)/, 'Support & Maintenance'],
-    [/(tableau|dashboard|tableaux de bord|analytics)/, 'Analytics & Dashboards'],
-    [/(marketing cloud|email marketing|cms|contenidos|content creation)/, 'Marketing & CMS'],
-    [/(consult|training|formaci|formation|advisory)/, 'Consulting & Training'],
-  ];
-  for (var i = 0; i < rules.length; i++) {
-    if (rules[i][0].test(text)) {
-      if (scopes.indexOf(rules[i][1]) === -1) scopes.push(rules[i][1]);
+
+  if (platform === 'Web Design') {
+    if (/(redesign|relaunch|refonte|overhaul|moderni)/.test(text)) scopes.push('Website Redesign');
+    if (/(design|ux|ui|dise[ñn]o|conception)/.test(text)) scopes.push('Website Design & UX/UI');
+    if (/(develop|cms|wordpress|drupal|webflow|desarrollo|d[eé]veloppement|portal)/.test(text)) scopes.push('Website Development');
+    if (scopes.length === 0) scopes.push('Web Design Services');
+  } else {
+    var rules = [
+      [/\b(artificial intelligence|generative ai|ai agent|ai assistant|chatbot|copilot|llm)\b/, 'AI & Automation'],
+      [/(integrat|mulesoft|\bapi\b|conector|connector|middleware|interface|interoperab)/, 'Integration & API'],
+      [/(implement|build|develop|desarrollo|développement|sviluppo|ontwikkeling|b2b[- ]platform|portail|portal)/, 'CRM Implementation'],
+      [/(support|maint|manutenzione|mentenanta|suport|onderhoud|tierce maintenance|tma|administra)/, 'Support & Maintenance'],
+      [/(marketing cloud|email marketing|cms|contenidos)/, 'Marketing & CMS'],
+      [/(consult|training|formaci|formation|advisory)/, 'Consulting & Training'],
+      [/(upgrade|migrat)/, 'Migration & Upgrade'],
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(text)) {
+        if (scopes.indexOf(rules[i][1]) === -1) scopes.push(rules[i][1]);
+      }
+    }
+    if (scopes.length === 0) {
+      scopes.push(platform === 'CRM Platform' ? 'CRM Platform Services' : 'CRM Services');
     }
   }
-  if (!isOffSf && /(upgrade|migrat)/.test(text) && scopes.indexOf('Migration & Upgrade') === -1) {
-    scopes.push('Migration & Upgrade');
-  }
-  if (scopes.length === 0) scopes.push('CRM Services');
-  var statusTag = isOpen
-    ? 'OPEN · Due ' + deadline
-    : (deadline ? 'Closed · ' + deadline : 'Tender Notice');
-  var excerpt = '';
-  if (!/\b(salesforce|hubspot)\b/i.test(title) && bestDesc) {
-    var m = /\b(salesforce|hubspot)\b/i.exec(bestDesc);
-    if (m) {
-      var st = Math.max(0, m.index - 60);
-      var en = Math.min(bestDesc.length, m.index + 100);
-      excerpt = ' | CRM mention: "…' + bestDesc.slice(st, en).trim() + '…"';
-    }
-  }
+
+  var statusTag = isOpen ? 'OPEN · Due ' + deadline : (deadline ? 'Closed · ' + deadline : 'Tender Notice');
+  var scoreNum = (platform === 'Salesforce' || platform === 'HubSpot' || platform === 'Salesforce & HubSpot') ? 8 : 7;
+
   return {
-    serviceScope: scopes.slice(0, 4).join(', '),
-    requirementSummary: '[' + statusTag + '] ' + String(title || '').slice(0, 180) + (isOffSf ? ' (Note: Buyer is migrating away from Salesforce)' : '') + excerpt,
+    serviceScope: scopes.slice(0, 4).join(' · '),
+    requirementSummary: '[' + statusTag + '] ' + String(title || '').slice(0, 220),
+    fitScoreLabel: scoreNum + '/10 Fit',
   };
 }

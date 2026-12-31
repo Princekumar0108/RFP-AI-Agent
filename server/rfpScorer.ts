@@ -8,6 +8,7 @@ import {
   ALLOWED_CRM_SERVICES,
   ALLOWED_HUBSPOT_SERVICES,
   ALLOWED_SALESFORCE_SERVICES,
+  ALLOWED_WEB_SERVICES,
   formatDateYmd,
   parseFlexibleDateYmd,
   stripHtml,
@@ -36,18 +37,20 @@ interface CachedQualification {
 }
 
 const AI_MODEL = 'gemini-3.5-flash-lite';
-const PROMPT_VERSION = 'sf-hs-deep-lot-v5';
-const BATCH_SIZE = 6;
+const PROMPT_VERSION = 'rfp-8kw-open-v6';
+const BATCH_SIZE = 8;
+const BATCH_CONCURRENCY = 3;
 
 const ALL_ALLOWED_SERVICES = [
   ...ALLOWED_SALESFORCE_SERVICES,
   ...ALLOWED_HUBSPOT_SERVICES,
   ...ALLOWED_CRM_SERVICES,
+  ...ALLOWED_WEB_SERVICES,
 ];
 
-const SYSTEM_PROMPT = `You strictly qualify RFPs and public tenders for H&H Cloud, a Salesforce & HubSpot consulting agency based in India working remotely worldwide.
+const SYSTEM_PROMPT = `You strictly qualify RFPs and public tenders for H&H Cloud, a Salesforce, HubSpot, CRM & Web Design consulting agency based in India working remotely worldwide.
 
-CRITICAL RULE: Accept opportunities related to Salesforce, HubSpot, or public CRM Implementation & Platform projects within these service categories:
+CRITICAL RULE: Accept ONLY genuine, LIVE, OPEN RFPs/tenders matching our 8 target focus areas (Salesforce, HubSpot, CRM implementation, CRM platform, website design, website redesign, website development, web design services) within these allowed service categories:
 
 SALESFORCE (work_type: "salesforce"):
 - Salesforce implementation and customization
@@ -74,35 +77,41 @@ CRM IMPLEMENTATION & PLATFORM (work_type: "crm_implementation"):
 - CRM migration and modernization
 - CRM maintenance and support
 
+WEBSITE DESIGN & DEVELOPMENT (work_type: "web_design"):
+- Website design and UX/UI
+- Website redesign and modernization
+- Website development and CMS build
+- Web design services and accessibility
+- Website maintenance and support
+
 STRICT REJECTION RULES (ALWAYS return work_type: "not_relevant", fit_score: 0, bid_verdict: "Low Demand / Skip"):
-1. STRICT CONTRACT AWARD REJECTION: Reject ANY contract award notice, awarded contract, notice of award, attribution, or closed/expired tender. Only accept LIVE, OPEN solicitations with active future deadlines where vendors can submit proposals.
-2. Reject Microsoft Dynamics, SharePoint, SAP CRM, Odoo, Zoho, or Oracle Siebel unless the RFP is an open CRM platform selection or migration.
-3. Reject generic website design, CMS, Drupal, WordPress, or BI dashboard tenders unless explicitly built on Salesforce Experience Cloud or HubSpot CMS.
-4. Reject pure license/subscription/SaaS-supply tenders (buying software licenses ONLY with NO consultancy, implementation, customization, development, admin, integration, migration, maintenance, support, automation, or AI services).
-5. Reject tenders migrating OFF / AWAY FROM Salesforce or HubSpot to a competing platform.
-6. Reject generic ICT temporary staffing / recruitment frameworks that only list skills among many random roles.
-7. Reject blog posts, vendor articles, "RFP templates", sample RFPs, checklists, scorecards, or consulting marketing pages — accept ONLY genuine solicitations from an actual buyer seeking to hire a vendor.
+1. STRICT CONTRACT AWARD & EXPIRED REJECTION: Reject ANY contract award notice, awarded contract, notice of award, attribution, concluded framework result, cancelled notice, or tender whose submission deadline is strictly before Today's date. Only accept LIVE, OPEN solicitations where vendors can currently submit proposals.
+2. Ignore generic "digital transformation" / IT strategy tenders unless they explicitly ask for Salesforce, HubSpot, CRM implementation/platform, or website design/redesign/development/web design services.
+3. Reject pure license/subscription/SaaS-supply tenders (buying software licenses ONLY with NO consultancy, implementation, customization, development, admin, integration, migration, maintenance, support, automation, or AI services).
+4. Reject tenders migrating OFF / AWAY FROM Salesforce or HubSpot to a competing platform (unless it explicitly seeks a website redesign or open CRM build).
+5. Reject generic ICT temporary staffing / recruitment frameworks, hardware supply, construction, or non-digital printing tenders.
+6. Reject blog posts, vendor articles, "RFP templates", sample RFPs, checklists, scorecards, or agency marketing pages — accept ONLY genuine solicitations from an actual buyer seeking to hire a vendor.
 
 CRITICAL EVIDENCE & OPEN-LOT RULE:
-- Recommend a tender ONLY when explicit Salesforce, HubSpot, or CRM implementation requirements are found inside the provided notice, specifications, documents, OR the relevant individual OPEN lot.
+- Recommend a tender ONLY when explicit Salesforce, HubSpot, CRM implementation/platform, or website design/redesign/development/web design services requirements are found inside the provided notice, specifications, documents, OR the relevant individual OPEN lot.
 - If the matched lot is closed, awarded, or expired, return work_type: "not_relevant", fit_score: 0, bid_verdict: "Low Demand / Skip".
 - Ground every matched service and requirement bullet ONLY in the actual text and quoted evidence snippets provided. State clearly which lot/spec/document mentions the scope in your reason.
 
-OUTPUT RULES for EVERY candidate in the input array (preserve exact "id"):
-1. english_title: Clear, natural, plain-English title (max 140 chars). Always translate ANY non-English language (French, Dutch, Spanish, Italian, German, Swiss German, Romanian, Polish, Swedish, Norwegian, Portuguese, etc.) completely into English.
-2. buyer_demand: 2 concrete plain-English sentences describing WHAT the buyer explicitly wants built, migrated, integrated, maintained, or automated — grounded ONLY in the provided notice text, open lot, specs, and quoted evidence (never invent requirements that are not stated).
-3. matched_services: Array of 1–3 exact labels copied verbatim from the services above (empty array [] if not_relevant).
+MULTILINGUAL ENGLISH TRANSLATION & OUTPUT RULES for EVERY candidate in the input array (preserve exact "id"):
+1. english_title: Clear, natural, plain-English title (max 140 chars). Always translate ANY non-English language (French, Dutch, Spanish, Italian, German, Swiss German, Romanian, Polish, Portuguese, Swedish, Norwegian, Danish, Finnish, etc.) completely into English.
+2. buyer_demand: 2 concrete plain-English sentences describing WHAT the buyer explicitly wants built, designed, redesigned, migrated, integrated, maintained, or automated — grounded ONLY in the provided notice text, open lot, specs, and quoted evidence.
+3. matched_services: Array of 1–3 exact labels copied verbatim from the allowed services above (empty array [] if not_relevant).
 4. requirement_bullets: Array of 2–4 concise plain-English bullet strings listing ONLY real buyer requirements, lot scope, technical constraints, or restrictions actually mentioned in the input text.
 5. fit_score (0–10 integer):
-   - 8–10: Explicit Salesforce or HubSpot services matching the categories proven inside an open lot/spec/document, strong build/TMA/integration/AI demand, viable agency scope.
-   - 6–7: Genuine CRM implementation/platform services or Salesforce/HubSpot services where non-English portal or local partner needed.
-   - 0–4: License-only, migrating off platform, staffing-only, closed lot, or contract award.
+   - 8–10: Explicit Salesforce, HubSpot, CRM implementation/platform, or website design/redesign/development RFP with clear scope, active open deadline, and viable remote consulting/build fit.
+   - 6–7: Genuine in-scope RFP where non-English proposal or local partner may be needed.
+   - 0–4: License-only, migrating off platform, generic digital transformation without our 8 scopes, closed lot, or contract award.
 6. eligibility_risk: "low", "medium", or "high". ("high" if domestic-only, clearance required, or restricted supply arrangement; "medium" if non-English proposal or likely needs local partner; "low" if open English/international tender.)
 7. remote_status: "yes", "no", or "unclear".
 8. estimated_value: Short text like "EUR 250k", "GBP 120k", "USD 50k", or "" if not stated.
-9. deadline: YYYY-MM-DD if stated, else "".
+9. deadline: YYYY-MM-DD if stated in notice or page text, else "".
 10. bid_verdict: "Recommended Bid" (fit_score >= 7 and valid services), "Check Eligibility" (fit_score 5–6 and valid services), or "Low Demand / Skip" (fit_score <= 4 or not_relevant).
-11. reason: One plain-English sentence naming the exact lot/spec/document evidence and explaining why this matches (or fails) the services.`;
+11. reason: One plain-English sentence naming the exact lot/spec/document evidence and explaining why this matches (or fails) our 8 focus keywords.`;
 
 const BATCH_RESPONSE_SCHEMA = {
   type: 'array',
@@ -112,7 +121,7 @@ const BATCH_RESPONSE_SCHEMA = {
       id: { type: 'string', description: 'Exact RFP id from the input.' },
       work_type: {
         type: 'string',
-        enum: ['salesforce', 'hubspot', 'crm_implementation', 'not_relevant'],
+        enum: ['salesforce', 'hubspot', 'crm_implementation', 'web_design', 'not_relevant'],
       },
       fit_score: { type: 'integer' },
       english_title: { type: 'string' },
@@ -280,7 +289,10 @@ function parseQualifiedItem(
 ): RfpAiQualification {
   const workTypeRaw = String(parsed.work_type || 'not_relevant').toLowerCase();
   const workType: WorkType =
-    workTypeRaw === 'salesforce' || workTypeRaw === 'hubspot' || workTypeRaw === 'crm_implementation'
+    workTypeRaw === 'salesforce' ||
+    workTypeRaw === 'hubspot' ||
+    workTypeRaw === 'crm_implementation' ||
+    workTypeRaw === 'web_design'
       ? (workTypeRaw as WorkType)
       : 'not_relevant';
 
@@ -345,7 +357,7 @@ async function qualifyBatch(
     batch.map(async (c) => {
       let text = [c.descProc, c.descLot].filter(Boolean).join(' ').trim();
       if (
-        (c.source.startsWith('SerpAPI') || c.source.startsWith('Manual')) &&
+        (c.source.startsWith('SerpAPI') || c.source.startsWith('Manual') || c.source.startsWith('Global')) &&
         text.length < 400
       ) {
         const extra = await fetchPublicPageText(c.url);
@@ -376,7 +388,7 @@ async function qualifyBatch(
     }),
   );
 
-  const userInput = `Today's date: ${today}\nStrictly evaluate ALL ${enriched.length} tenders against the 14 allowed Salesforce & HubSpot services ONLY. Return a JSON array with one object per input id.\n\n${JSON.stringify(enriched, null, 2)}`;
+  const userInput = `Today's date: ${today}\nStrictly evaluate ALL ${enriched.length} tenders against our 8 focus areas (Salesforce, HubSpot, CRM implementation, CRM platform, website design, website redesign, website development, web design services) while rejecting awards, expired tenders, and generic digital transformation. Translate any non-English text into clear English. Return a JSON array with one object per input id.\n\n${JSON.stringify(enriched, null, 2)}`;
 
   let lastErr: unknown = null;
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -470,25 +482,47 @@ export async function qualifyCandidatesWithGemini(
   const ai = getGeminiClient();
   let newlyScoredCount = 0;
 
+  const batches: Array<typeof toScore> = [];
   for (let i = 0; i < toScore.length; i += BATCH_SIZE) {
-    const slice = toScore.slice(i, i + BATCH_SIZE);
-    const batchMap = await qualifyBatch(
-      ai,
-      slice.map((s) => s.candidate),
-      today,
+    batches.push(toScore.slice(i, i + BATCH_SIZE));
+  }
+
+  for (let i = 0; i < batches.length; i += BATCH_CONCURRENCY) {
+    const chunk = batches.slice(i, i + BATCH_CONCURRENCY);
+    const settled = await Promise.allSettled(
+      chunk.map(async (slice) => {
+        const batchMap = await qualifyBatch(
+          ai,
+          slice.map((s) => s.candidate),
+          today,
+        );
+        return { slice, batchMap };
+      }),
     );
-    for (const s of slice) {
-      const qual = batchMap.get(s.candidate.id);
-      if (qual) {
-        results.set(s.candidate.id, qual);
-        cache[s.candidate.id] = {
-          hash: s.hash,
-          version: PROMPT_VERSION,
-          scoredAt: new Date().toISOString(),
-          result: qual,
-        };
-        newlyScoredCount += 1;
+
+    let firstFatalErr: unknown = null;
+    for (const outcome of settled) {
+      if (outcome.status === 'rejected') {
+        if (!firstFatalErr) firstFatalErr = outcome.reason;
+        continue;
       }
+      const { slice, batchMap } = outcome.value;
+      for (const s of slice) {
+        const qual = batchMap.get(s.candidate.id);
+        if (qual) {
+          results.set(s.candidate.id, qual);
+          cache[s.candidate.id] = {
+            hash: s.hash,
+            version: PROMPT_VERSION,
+            scoredAt: new Date().toISOString(),
+            result: qual,
+          };
+          newlyScoredCount += 1;
+        }
+      }
+    }
+    if (firstFatalErr && newlyScoredCount === 0 && i === 0) {
+      throw firstFatalErr;
     }
   }
 

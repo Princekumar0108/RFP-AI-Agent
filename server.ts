@@ -40,11 +40,13 @@ import {
   formatDateNoDash,
   formatDateYmd,
   formatUtcTimestamp,
+  isAwardOrClosedTender,
   isGenuineKeywordMatch,
   isMigratingOffPlatform,
   isPureLicenseOnly,
   normalizeForDedup,
   parseFlexibleDateYmd,
+  RFP_KEYWORDS,
   stripHtml,
 } from './server/types.js';
 
@@ -145,7 +147,7 @@ const DEFAULT_API_SOURCES: ApiSourceStatus[] = [
   {
     id: 'ted-eu',
     name: 'TED EU Official API v3',
-    region: 'Europe (EU + EEA · SF/HS Only)',
+    region: 'Europe (EU + EEA · 8 Keywords & CPV)',
     status: 'idle',
     httpStatus: null,
     matchedCount: 0,
@@ -336,7 +338,7 @@ function writeJsonAtomic(filePath: string, data: unknown) {
 
 function defaultMeta(): SimpleMeta {
   return {
-    apiName: 'Strict Salesforce & HubSpot RFPs · 14 Services',
+    apiName: 'Focused RFP Agent · SF, HubSpot, CRM & Web Design',
     apiUrl: TED_API_URL,
     apiStatus: 'idle',
     lastHttpStatus: null,
@@ -481,7 +483,11 @@ function loadSavedRfps(): SimpleRfp[] {
       if (
         !id ||
         !isHttpUrl(url) ||
-        (crmRaw !== 'Salesforce' && crmRaw !== 'HubSpot' && crmRaw !== 'Salesforce & HubSpot')
+        (crmRaw !== 'Salesforce' &&
+          crmRaw !== 'HubSpot' &&
+          crmRaw !== 'Salesforce & HubSpot' &&
+          crmRaw !== 'CRM Platform' &&
+          crmRaw !== 'Web Design')
       ) {
         return null;
       }
@@ -879,48 +885,116 @@ function isAllowedAppsScriptRedirectTarget(raw: string): boolean {
 
 const SHEET_HEADERS = [
   'RFP ID',
-  'Fit Score',
-  'Bid Verdict',
-  'CRM Platform',
-  'Open Deadline',
-  'English Title & Buyer Demand',
-  'Issuing Organisation',
+  'First Seen At',
+  'Last Seen At',
   'Source',
   'Source URL',
   'Published Date',
-  'Matched Services',
+  'Issuing Organisation',
+  'Issuer Type',
+  'CRM Platform',
+  'Service Scope',
+  'Requirement Summary',
+  'Fit Score',
 ];
 
-// Dedicated Fit Score column in Column B for immediate bidding clarity
+// Preserves all 11 original field names and adds Fit Score as a separate 12th column
 function toSheetRowArray(r: SimpleRfp): string[] {
   const scoreVal = r.fitScore != null ? `${r.fitScore}/10 Fit` : '9/10 Fit';
-  const verdictVal = r.bidVerdict || 'Recommended Bid';
-  const deadlineVal = r.deadline ? `OPEN · Due ${r.deadline}` : 'OPEN · Active Bidding';
-  const titleText = r.englishTitle || r.title || '';
-  const demandText = r.buyerDemand || r.requirementSummary || '';
-  const bullets =
-    r.requirementBullets && r.requirementBullets.length > 0
-      ? ` | Reqs: ${r.requirementBullets.join('; ')}`
-      : '';
-  const lotTag = r.matchedLotId ? ` | Lot: ${r.matchedLotId}` : '';
-  const docTag =
-    r.documentUrls && r.documentUrls.length > 0 ? ` | Doc: ${r.documentUrls[0]}` : '';
-  const demandCol = `${titleText}${lotTag} — Buyer Demand: ${demandText}${bullets}${docTag}`;
   const servicesText = (r.matchedServices || []).join(' · ') || r.serviceScope;
+  const lotTag = r.matchedLotId ? ` | Lot: ${r.matchedLotId}` : '';
+  const summaryText = r.buyerDemand
+    ? `[${r.deadline ? `OPEN · Due ${r.deadline}` : 'OPEN · Active Bidding'}] ${r.englishTitle || r.title || ''}${lotTag} — ${r.buyerDemand}`
+    : r.requirementSummary;
 
   return [
     r.id,
-    scoreVal,
-    verdictVal,
-    r.crmPlatform,
-    deadlineVal,
-    truncateText(demandCol, 950),
-    r.issuingOrganisation,
+    r.firstSeenAt,
+    r.lastSeenAt,
     r.source,
     r.url,
     r.publishedDate,
+    r.issuingOrganisation,
+    r.issuerType,
+    r.crmPlatform,
     truncateText(servicesText, 280),
+    truncateText(summaryText, 950),
+    scoreVal,
   ];
+}
+
+// Fallback 11-column row for legacy /exec deployments (embeds Fit Score cleanly into Service Scope until Code.gs is redeployed)
+function toSheetRowArray11(r: SimpleRfp): string[] {
+  const row12 = toSheetRowArray(r);
+  const scoreVal = row12[11] || '9/10 Fit';
+  row12[9] = truncateText(`[${scoreVal}] ${row12[9]}`, 280);
+  return row12.slice(0, 11);
+}
+
+async function postAppsScriptPayload(
+  safeUrl: string,
+  payloadJson: string,
+): Promise<{
+  ok: boolean;
+  appended?: number;
+  updated?: number;
+  removedClosed?: number;
+  totalRows?: number;
+  sheetUrl?: string;
+  error?: string;
+}> {
+  let resp = await fetchWithTimeout(
+    safeUrl,
+    {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/json' },
+      body: payloadJson,
+    },
+    30000,
+  );
+
+  let hops = 0;
+  while ([301, 302, 303, 307, 308].includes(resp.status) && hops < 3) {
+    const location = resp.headers.get('location');
+    if (!location || !isAllowedAppsScriptRedirectTarget(location)) {
+      return { ok: false, error: 'Unexpected redirect from Google Apps Script.' };
+    }
+    resp = await fetchWithTimeout(location, { method: 'GET', redirect: 'manual' }, 30000);
+    hops += 1;
+  }
+
+  const rawText = await resp.text();
+  if (!resp.ok) {
+    return { ok: false, error: `Google Apps Script returned HTTP ${resp.status}.` };
+  }
+
+  try {
+    const parsed = JSON.parse(rawText) as {
+      ok?: boolean;
+      appended?: number;
+      updated?: number;
+      removedClosed?: number;
+      totalRows?: number;
+      sheetUrl?: string;
+      error?: string;
+    };
+    return {
+      ok: Boolean(parsed.ok),
+      appended: parsed.appended,
+      updated: parsed.updated,
+      removedClosed: parsed.removedClosed,
+      totalRows: parsed.totalRows,
+      sheetUrl: parsed.sheetUrl,
+      error: parsed.error || (parsed.ok ? undefined : 'Apps Script reported an error.'),
+    };
+  } catch {
+    return {
+      ok: false,
+      error:
+        'Apps Script returned HTML instead of JSON. Make sure you deployed as Web App with access set to "Anyone" and pasted the /exec URL.',
+    };
+  }
 }
 
 async function pushRowsToAppsScriptWebhook(
@@ -931,7 +1005,7 @@ async function pushRowsToAppsScriptWebhook(
     return { ok: false, error: 'Invalid Google Apps Script Web App (/exec) URL.' };
   }
 
-  // Push ONLY open, qualified Salesforce & HubSpot rows to Google Sheet
+  // Push ONLY open, qualified RFPs across our 8 focus topics to Google Sheet
   const sorted = sortRfps(rows.filter((r) => r.isOpen));
   const qualifiedRows = sorted.filter(
     (r) => r.fitScore == null || r.fitScore >= 5 || r.bidVerdict !== 'Low Demand / Skip',
@@ -939,7 +1013,7 @@ async function pushRowsToAppsScriptWebhook(
   const rowsToPush = qualifiedRows;
 
   const safeUrl = normalizeAppsScriptWebhookUrl(webhookUrl);
-  const payload = JSON.stringify({
+  const payload12 = JSON.stringify({
     clearAll: true,
     replaceAll: true,
     removeClosed: true,
@@ -948,49 +1022,26 @@ async function pushRowsToAppsScriptWebhook(
   });
 
   try {
-    let resp = await fetchWithTimeout(
-      safeUrl,
-      {
-        method: 'POST',
-        redirect: 'manual',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload,
-      },
-      30000,
-    );
+    let used11Fallback = false;
+    let parsed = await postAppsScriptPayload(safeUrl, payload12);
 
-    let hops = 0;
-    while ([301, 302, 303, 307, 308].includes(resp.status) && hops < 3) {
-      const location = resp.headers.get('location');
-      if (!location || !isAllowedAppsScriptRedirectTarget(location)) {
-        return { ok: false, error: 'Unexpected redirect from Google Apps Script.' };
-      }
-      resp = await fetchWithTimeout(location, { method: 'GET', redirect: 'manual' }, 30000);
-      hops += 1;
-    }
+    const errMsg = parsed.error || '';
+    const isColMismatch =
+      !parsed.ok &&
+      /欄數與範圍|columns?\s+in\s+the\s+data|does\s+not\s+match.*columns?|12.*11|11.*12/i.test(
+        errMsg,
+      );
 
-    const rawText = await resp.text();
-    if (!resp.ok) {
-      return { ok: false, error: `Google Apps Script returned HTTP ${resp.status}.` };
-    }
-
-    let parsed: {
-      ok?: boolean;
-      appended?: number;
-      updated?: number;
-      removedClosed?: number;
-      totalRows?: number;
-      sheetUrl?: string;
-      error?: string;
-    };
-    try {
-      parsed = JSON.parse(rawText);
-    } catch {
-      return {
-        ok: false,
-        error:
-          'Apps Script returned HTML instead of JSON. Make sure you deployed as Web App with access set to "Anyone" and pasted the /exec URL.',
-      };
+    if (isColMismatch) {
+      used11Fallback = true;
+      const payload11 = JSON.stringify({
+        clearAll: true,
+        replaceAll: true,
+        removeClosed: true,
+        headers: SHEET_HEADERS.slice(0, 11),
+        rows: rowsToPush.map(toSheetRowArray11),
+      });
+      parsed = await postAppsScriptPayload(safeUrl, payload11);
     }
 
     if (!parsed.ok) {
@@ -1006,10 +1057,13 @@ async function pushRowsToAppsScriptWebhook(
         ? normalizeGoogleSheetUrl(parsed.sheetUrl)
         : undefined;
     const removedNote = removedClosed > 0 ? `, removed ${removedClosed} closed` : '';
+    const compatNote = used11Fallback
+      ? ' (Synced in 11-column mode for your current Apps Script — redeploy updated Code.gs once to put Fit Score into its own Col L.)'
+      : '';
     return {
       ok: true,
       sheetUrl: detectedSheetUrl,
-      summary: `Synced ${rowsToPush.length} open RFP(s) — appended ${appended} new, refreshed ${updated} existing${removedNote} (${totalRows} total in Google Sheet).`,
+      summary: `Synced ${rowsToPush.length} open RFP(s) — appended ${appended} new, refreshed ${updated} existing${removedNote} (${totalRows} total in Google Sheet).${compatNote}`,
     };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };
@@ -1032,31 +1086,69 @@ async function collectTedEu(
   let httpStatus = 200;
   let scanned = 0;
 
-  const queries: Array<{ query: string; fallbackKeywords: SearchKeyword[] }> = [];
+  const queries: Array<{ query: string; fallbackKeywords: SearchKeyword[]; maxPages: number }> = [];
+  const deadlineOrPub = (daysFallback: string) =>
+    windowMode === 'open'
+      ? `(deadline-receipt-tender-date-lot>=${todayNoDash} OR deadline-receipt-request-date-lot>=${todayNoDash})`
+      : `publication-date>=${daysFallback}`;
+
   if (keywords.includes('Salesforce')) {
     for (const term of ['Salesforce', 'MuleSoft', 'Agentforce']) {
       queries.push({
-        query:
-          windowMode === 'open'
-            ? `FT ~ "${term}" AND (deadline-receipt-tender-date-lot>=${todayNoDash} OR deadline-receipt-request-date-lot>=${todayNoDash})`
-            : `FT ~ "${term}" AND publication-date>=${sinceNoDash}`,
+        query: `FT ~ "${term}" AND ${deadlineOrPub(sinceNoDash)}`,
         fallbackKeywords: ['Salesforce'],
+        maxPages: 2,
       });
     }
   }
   if (keywords.includes('HubSpot')) {
     queries.push({
-      query:
-        windowMode === 'open'
-          ? `FT ~ "HubSpot" AND (deadline-receipt-tender-date-lot>=${todayNoDash} OR deadline-receipt-request-date-lot>=${todayNoDash})`
-          : `FT ~ "HubSpot" AND publication-date>=${sinceNoDash}`,
+      query: `FT ~ "HubSpot" AND ${deadlineOrPub(sinceNoDash)}`,
       fallbackKeywords: ['HubSpot'],
+      maxPages: 2,
+    });
+  }
+  if (keywords.includes('CRM implementation') || keywords.includes('CRM platform')) {
+    queries.push({
+      query: `(FT ~ "CRM" OR FT ~ "customer relationship management" OR FT ~ "relation client") AND ${deadlineOrPub(sinceNoDash)}`,
+      fallbackKeywords: ['CRM implementation', 'CRM platform'],
+      maxPages: 1,
+    });
+  }
+  if (
+    keywords.some(
+      (k) =>
+        k === 'website design' ||
+        k === 'website redesign' ||
+        k === 'website development' ||
+        k === 'web design services',
+    )
+  ) {
+    queries.push({
+      query: `(classification-cpv=72413000) AND ${deadlineOrPub(sinceNoDash)}`,
+      fallbackKeywords: [
+        'website design',
+        'website redesign',
+        'website development',
+        'web design services',
+      ],
+      maxPages: 1,
+    });
+    queries.push({
+      query: `(FT ~ "website design" OR FT ~ "website redesign" OR FT ~ "website development" OR FT ~ "web design" OR FT ~ "site internet" OR FT ~ "site web" OR FT ~ "Webdesign" OR FT ~ "diseño web") AND ${deadlineOrPub(sinceNoDash)}`,
+      fallbackKeywords: [
+        'website design',
+        'website redesign',
+        'website development',
+        'web design services',
+      ],
+      maxPages: 1,
     });
   }
 
   try {
     for (const qSpec of queries) {
-      for (let page = 1; page <= 3; page++) {
+      for (let page = 1; page <= qSpec.maxPages; page++) {
         const resp = await fetchWithTimeout(TED_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1121,6 +1213,9 @@ async function collectTedEu(
           if (!id || !title) continue;
 
           const descProc = flattenTed(n['description-proc'], true);
+          if (isAwardOrClosedTender(title, descProc, noticeTypeRaw, '', today)) {
+            continue;
+          }
           const { lots, procUrls } = parseTedNoticeLots(n, today);
 
           const openLots = lots.filter((l) => !l.isClosed && (!l.deadline || l.deadline >= today));
@@ -1297,7 +1392,7 @@ async function collectTedEu(
       status: {
         id: 'ted-eu',
         name: 'TED EU Official API v3',
-        region: 'Europe (EU + EEA · SF/HS Only)',
+        region: 'Europe (EU + EEA · Multilingual · 8 Topics)',
         status: 'working',
         httpStatus,
         matchedCount: items.length,
@@ -1312,7 +1407,7 @@ async function collectTedEu(
       status: {
         id: 'ted-eu',
         name: 'TED EU Official API v3',
-        region: 'Europe (EU + EEA · Keywords & CPV)',
+        region: 'Europe (EU + EEA · Multilingual · 8 Topics)',
         status: 'error',
         httpStatus: null,
         matchedCount: 0,
@@ -1345,6 +1440,31 @@ async function collectWorldBank(
     queryTerms.push({ term: 'MuleSoft', targetKws: ['Salesforce'] });
   }
   if (keywords.includes('HubSpot')) queryTerms.push({ term: 'HubSpot', targetKws: ['HubSpot'] });
+  if (keywords.includes('CRM implementation') || keywords.includes('CRM platform')) {
+    queryTerms.push({ term: 'CRM', targetKws: ['CRM implementation', 'CRM platform'] });
+  }
+  if (
+    keywords.some(
+      (k) =>
+        k === 'website design' ||
+        k === 'website redesign' ||
+        k === 'website development' ||
+        k === 'web design services',
+    )
+  ) {
+    queryTerms.push({
+      term: 'website design',
+      targetKws: ['website design', 'website redesign', 'web design services'],
+    });
+    queryTerms.push({
+      term: 'website development',
+      targetKws: ['website development', 'website redesign', 'website design'],
+    });
+    queryTerms.push({
+      term: 'web portal',
+      targetKws: ['website design', 'website development'],
+    });
+  }
 
   try {
     for (const qItem of queryTerms) {
@@ -1363,13 +1483,6 @@ async function collectWorldBank(
         const id = `WB-${rawId}`;
         const title = stripHtml(String(n.bid_description || n.project_name || ''));
         const desc = stripHtml(String(n.notice_text || ''));
-        const matched = detectKeywordsInText(
-          title,
-          `${n.project_name || ''} ${desc}`,
-          qItem.targetKws,
-        );
-        if (matched.length === 0) continue;
-
         const publishedDate = parseFlexibleDateYmd(n.noticedate);
         const deadline = parseFlexibleDateYmd(n.submission_deadline_date || n.submission_date);
         if (windowMode === 'open') {
@@ -1377,6 +1490,15 @@ async function collectWorldBank(
         } else if (publishedDate && publishedDate < fromDateYmd) {
           continue;
         }
+        if (isAwardOrClosedTender(title, desc, String(n.notice_type || ''), deadline, today)) {
+          continue;
+        }
+        const matched = detectKeywordsInText(
+          title,
+          `${n.project_name || ''} ${desc}`,
+          qItem.targetKws,
+        );
+        if (matched.length === 0) continue;
 
         const existing = byId.get(id);
         if (existing) {
@@ -1640,6 +1762,26 @@ async function collectUkContractsFinder(
   if (keywords.includes('HubSpot')) {
     searchTerms.push({ term: 'HubSpot', targetKws: ['HubSpot'] });
   }
+  if (keywords.includes('CRM implementation')) {
+    searchTerms.push({ term: 'CRM implementation', targetKws: ['CRM implementation', 'CRM platform'] });
+  }
+  if (keywords.includes('CRM platform')) {
+    searchTerms.push({ term: 'CRM platform', targetKws: ['CRM platform', 'CRM implementation'] });
+  }
+  if (keywords.includes('website design')) {
+    searchTerms.push({ term: 'website design', targetKws: ['website design', 'web design services'] });
+  }
+  if (keywords.includes('website redesign')) {
+    searchTerms.push({ term: 'website redesign', targetKws: ['website redesign', 'website design'] });
+  }
+  if (keywords.includes('website development')) {
+    searchTerms.push({ term: 'website development', targetKws: ['website development', 'website design'] });
+  }
+  if (keywords.includes('web design services')) {
+    searchTerms.push({ term: 'web design', targetKws: ['web design services', 'website design'] });
+  }
+
+  let detailFetchCount = 0;
 
   try {
     try {
@@ -1674,14 +1816,6 @@ async function collectUkContractsFinder(
           const noticeUuid = String(item.id || item.noticeIdentifier || '').trim();
           if (!noticeUuid) continue;
 
-          const title = stripHtml(String(item.title || ''));
-          const desc = stripHtml(String(item.description || ''));
-          const cpv = stripHtml(
-            `${item.cpvDescription || ''} ${item.cpvDescriptionExpanded || ''}`,
-          );
-          const matched = detectKeywordsInText(title, `${desc} ${cpv}`, sItem.targetKws);
-          if (matched.length === 0) continue;
-
           const publishedDate = parseFlexibleDateYmd(item.publishedDate);
           const deadline = parseFlexibleDateYmd(item.deadlineDate);
           const noticeStatus = String(item.noticeStatus || '').trim();
@@ -1692,6 +1826,17 @@ async function collectUkContractsFinder(
           } else if (publishedDate && publishedDate < fromDateYmd) {
             continue;
           }
+
+          const title = stripHtml(String(item.title || ''));
+          const desc = stripHtml(String(item.description || ''));
+          const cpv = stripHtml(
+            `${item.cpvDescription || ''} ${item.cpvDescriptionExpanded || ''}`,
+          );
+          if (isAwardOrClosedTender(title, desc, `${item.noticeType || ''} ${noticeStatus}`, deadline, today)) {
+            continue;
+          }
+          const matched = detectKeywordsInText(title, `${desc} ${cpv}`, sItem.targetKws);
+          if (matched.length === 0) continue;
 
           const id = `UKCF-${noticeUuid}`;
           const existing = byId.get(id);
@@ -1708,37 +1853,40 @@ async function collectUkContractsFinder(
           let enrichedDesc = desc || cpv;
           let docUrls: string[] = [];
           let portalVerified = false;
-          try {
-            const detailResp = await fetchWithTimeout(
-              `https://www.contractsfinder.service.gov.uk/api/rest/2/get_published_notice/json/${encodeURIComponent(noticeUuid)}`,
-              undefined,
-              10000,
-            );
-            if (detailResp.ok) {
-              const detailJson = (await detailResp.json()) as {
-                isPublished?: boolean;
-                withdrawnDate?: string | null;
-                notice?: { description?: string };
-                additionalDetails?: Array<{ textData?: string; link?: string }>;
-              };
-              if (detailJson.withdrawnDate || detailJson.isPublished === false) continue;
-              portalVerified = true;
-              const extraParts = (detailJson.additionalDetails || [])
-                .map((d) => stripHtml(String(d.textData || '')))
-                .filter(Boolean)
-                .join(' ');
-              if (detailJson.notice?.description || extraParts) {
-                enrichedDesc = stripHtml(
-                  `${detailJson.notice?.description || desc} ${extraParts}`,
-                ).slice(0, 4500);
+          if (detailFetchCount < 20) {
+            detailFetchCount += 1;
+            try {
+              const detailResp = await fetchWithTimeout(
+                `https://www.contractsfinder.service.gov.uk/api/rest/2/get_published_notice/json/${encodeURIComponent(noticeUuid)}`,
+                undefined,
+                7000,
+              );
+              if (detailResp.ok) {
+                const detailJson = (await detailResp.json()) as {
+                  isPublished?: boolean;
+                  withdrawnDate?: string | null;
+                  notice?: { description?: string };
+                  additionalDetails?: Array<{ textData?: string; link?: string }>;
+                };
+                if (detailJson.withdrawnDate || detailJson.isPublished === false) continue;
+                portalVerified = true;
+                const extraParts = (detailJson.additionalDetails || [])
+                  .map((d) => stripHtml(String(d.textData || '')))
+                  .filter(Boolean)
+                  .join(' ');
+                if (detailJson.notice?.description || extraParts) {
+                  enrichedDesc = stripHtml(
+                    `${detailJson.notice?.description || desc} ${extraParts}`,
+                  ).slice(0, 4500);
+                }
+                docUrls = (detailJson.additionalDetails || [])
+                  .map((d) => String(d.link || '').trim())
+                  .filter((u) => u.startsWith('https://') || u.startsWith('http://'))
+                  .slice(0, 8);
               }
-              docUrls = (detailJson.additionalDetails || [])
-                .map((d) => String(d.link || '').trim())
-                .filter((u) => u.startsWith('https://') || u.startsWith('http://'))
-                .slice(0, 8);
+            } catch {
+              // keep search result fields cleanly
             }
-          } catch {
-            // keep search result fields cleanly
           }
 
           byId.set(id, {
@@ -1911,21 +2059,54 @@ async function collectBoampFrance(
   let httpStatus = 200;
   let scanned = 0;
 
-  const queryTerms: Array<{ term: string; targetKws: SearchKeyword[] }> = [];
+  const queryTerms: Array<{ term: string; targetKws: SearchKeyword[]; limit: number }> = [];
   if (keywords.includes('Salesforce')) {
-    queryTerms.push({ term: 'Salesforce', targetKws: ['Salesforce'] });
-    queryTerms.push({ term: 'MuleSoft', targetKws: ['Salesforce'] });
-    queryTerms.push({ term: 'Agentforce', targetKws: ['Salesforce'] });
-    queryTerms.push({ term: 'Pardot', targetKws: ['Salesforce'] });
+    queryTerms.push({ term: 'Salesforce', targetKws: ['Salesforce'], limit: 100 });
+    queryTerms.push({ term: 'MuleSoft', targetKws: ['Salesforce'], limit: 60 });
+    queryTerms.push({ term: 'Agentforce', targetKws: ['Salesforce'], limit: 50 });
+    queryTerms.push({ term: 'Pardot', targetKws: ['Salesforce'], limit: 50 });
   }
   if (keywords.includes('HubSpot')) {
-    queryTerms.push({ term: 'HubSpot', targetKws: ['HubSpot'] });
+    queryTerms.push({ term: 'HubSpot', targetKws: ['HubSpot'], limit: 100 });
+  }
+  if (keywords.includes('CRM implementation') || keywords.includes('CRM platform')) {
+    queryTerms.push({
+      term: 'CRM',
+      targetKws: ['CRM implementation', 'CRM platform'],
+      limit: 50,
+    });
+    queryTerms.push({
+      term: 'relation client',
+      targetKws: ['CRM implementation', 'CRM platform'],
+      limit: 50,
+    });
+  }
+  if (
+    keywords.some(
+      (k) =>
+        k === 'website design' ||
+        k === 'website redesign' ||
+        k === 'website development' ||
+        k === 'web design services',
+    )
+  ) {
+    const webKws: SearchKeyword[] = [
+      'website design',
+      'website redesign',
+      'website development',
+      'web design services',
+    ];
+    queryTerms.push({ term: 'site web', targetKws: webKws, limit: 50 });
+    queryTerms.push({ term: 'site internet', targetKws: webKws, limit: 50 });
+    queryTerms.push({ term: 'refonte', targetKws: webKws, limit: 50 });
   }
 
   try {
     for (const qItem of queryTerms) {
-      const whereClause = `search(donnees, "${qItem.term}") OR search(objet, "${qItem.term}")`;
-      const url = `${BOAMP_API_URL}?where=${encodeURIComponent(whereClause)}&order_by=dateparution%20desc&limit=100`;
+      const textClause = `(search(donnees, "${qItem.term}") OR search(objet, "${qItem.term}"))`;
+      const whereClause =
+        windowMode === 'open' ? `${textClause} AND datelimitereponse >= '${today}'` : textClause;
+      const url = `${BOAMP_API_URL}?where=${encodeURIComponent(whereClause)}&order_by=dateparution%20desc&limit=${qItem.limit}`;
       const resp = await fetchWithTimeout(url);
       httpStatus = resp.status;
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -1955,6 +2136,9 @@ async function collectBoampFrance(
         }
 
         const title = stripHtml(String(r.objet || ''));
+        if (isAwardOrClosedTender(title, '', `${famille} ${typeAvis}`, deadline, today)) {
+          continue;
+        }
         const rawDonnees =
           typeof r.donnees === 'string'
             ? r.donnees
@@ -2121,6 +2305,7 @@ async function collectNycCityRecord(
         const desc = stripHtml(
           `${r.additional_description_1 || ''} ${r.additional_description_2 || ''} ${r.category_description || ''}`,
         );
+        if (isAwardOrClosedTender(title, desc, typeDesc, deadline, today)) continue;
         const matched = detectKeywordsInText(title, desc, keywords);
         if (!title || matched.length === 0) continue;
 
@@ -2187,7 +2372,13 @@ function workTypeToServiceScope(
   if (workType === 'salesforce' || platform === 'Salesforce') {
     return 'Salesforce Implementation, TMA & Integration';
   }
-  return 'HubSpot Implementation, CRM & Automation';
+  if (workType === 'hubspot' || platform === 'HubSpot') {
+    return 'HubSpot Implementation, CRM & Automation';
+  }
+  if (workType === 'crm_implementation' || platform === 'CRM Platform') {
+    return 'CRM Platform Implementation & Integration';
+  }
+  return 'Website Design, Redesign & Development';
 }
 
 function canonicalizeNoticeUrl(raw: string): string {
@@ -2299,7 +2490,7 @@ async function enrichCandidatesWithDeepDocs(
   keywords: SearchKeyword[],
 ): Promise<RawCandidate[]> {
   const results: RawCandidate[] = [...candidates];
-  const concurrency = 4;
+  const concurrency = 10;
   for (let i = 0; i < results.length; i += concurrency) {
     const chunk = results.slice(i, i + concurrency);
     await Promise.all(
@@ -2310,7 +2501,20 @@ async function enrichCandidatesWithDeepDocs(
             : c.noticeType === 'web-rfp' || c.noticeType === 'manual-alert'
               ? [c.url]
               : [];
-        const docResult = await fetchAndExtractDocumentTexts(targetUrls, { maxDocs: 3 });
+        const needsHttpScan =
+          targetUrls.length > 0 &&
+          (c.noticeType === 'web-rfp' ||
+            c.noticeType === 'manual-alert' ||
+            (c.matchedEvidence || []).length === 0 ||
+            c.descProc.length < 400);
+        const docResult = needsHttpScan
+          ? await fetchAndExtractDocumentTexts(targetUrls, { maxDocs: 2 })
+          : {
+              docsScanned: 0,
+              docsDownloaded: [] as Array<{ label: string; url: string; text: string }>,
+              blockedOrLoginUrls: [] as string[],
+              note: 'Analyzed complete official portal notice, open lots & specs.',
+            };
 
         // Build complete section list across notice, open lots, specs, AND downloaded PDFs/DOCX/ZIPs/HTML
         const sections: Array<{ label: string; text: string }> = [
@@ -2428,7 +2632,7 @@ async function runDiscoveryFetch(opts: {
         ? ['Salesforce']
         : opts.keywordMode === 'hubspot'
           ? ['HubSpot']
-          : ['Salesforce', 'HubSpot'];
+          : [...RFP_KEYWORDS];
 
     const meta = loadMeta();
     const nowDate = new Date();
@@ -2453,6 +2657,7 @@ async function runDiscoveryFetch(opts: {
         Number.isFinite(serpAgeMs) &&
         serpAgeMs < 12 * 3600 * 1000;
 
+      const tStart = Date.now();
       // Run official free APIs (multilingual + English) + SAM.gov + SerpAPI + Manual CSV
       const collectorResults = await Promise.all([
         collectTedEu(keywords, opts.windowMode),
@@ -2470,6 +2675,7 @@ async function runDiscoveryFetch(opts: {
           : collectSerpSearch(keywords, opts.keywordMode),
         Promise.resolve(collectManualCsv(DATA_DIR, keywords, opts.windowMode)),
       ]);
+      console.log(`[Fetch] Collectors finished in ${((Date.now() - tStart) / 1000).toFixed(1)}s`);
 
       const apiSources = collectorResults.map((r) => r.status);
       const rawCollected: RawCandidate[] = [];
@@ -2479,13 +2685,36 @@ async function runDiscoveryFetch(opts: {
         }
       }
       const dedupedCandidates = deduplicateCandidates(rawCollected);
-      // Download & inspect public tender PDFs, DOCX, ZIP, HTML documents + full lots & technical specs
-      const allCandidates = await enrichCandidatesWithDeepDocs(dedupedCandidates, keywords);
+      // Prioritize SF/HS -> CRM -> Web Design (up to 65 candidates) so full scan completes reliably in <45s
+      const priorityRank = (c: RawCandidate) => {
+        const kws = c.matchedKeywords;
+        const base =
+          kws.includes('Salesforce') || kws.includes('HubSpot')
+            ? 300
+            : kws.includes('CRM implementation') || kws.includes('CRM platform')
+              ? 200
+              : 100;
+        return base + (c.portalVerified ? 20 : 0) + (c.deadline ? 10 : 0);
+      };
+      const cappedCandidates = [...dedupedCandidates]
+        .sort((a, b) => priorityRank(b) - priorityRank(a) || (a.deadline || '9999').localeCompare(b.deadline || '9999'))
+        .slice(0, 65);
 
-      // Qualify strictly against the 14 Salesforce & HubSpot services via Gemini Interactions API
+      const tDocs = Date.now();
+      // Download & inspect public tender PDFs, DOCX, ZIP, HTML documents + full lots & technical specs
+      const allCandidates = await enrichCandidatesWithDeepDocs(cappedCandidates, keywords);
+      console.log(
+        `[Fetch] Deep docs (${allCandidates.length}/${dedupedCandidates.length} candidates) finished in ${((Date.now() - tDocs) / 1000).toFixed(1)}s`,
+      );
+
+      const tAi = Date.now();
+      // Qualify strictly against the 8 focus topics via Gemini Interactions API
       const { qualified, newlyScoredCount, cachedCount } = await qualifyCandidatesWithGemini(
         allCandidates,
         { dataDir: DATA_DIR, forceRescore: opts.forceRescore },
+      );
+      console.log(
+        `[Fetch] Gemini AI (${newlyScoredCount} new, ${cachedCount} cached) finished in ${((Date.now() - tAi) / 1000).toFixed(1)}s`,
       );
 
       let addedCount = 0;
@@ -2493,15 +2722,21 @@ async function runDiscoveryFetch(opts: {
 
       for (const c of allCandidates) {
         const q = qualified.get(c.id);
-        if (!q || (q.workType !== 'salesforce' && q.workType !== 'hubspot')) {
+        if (
+          !q ||
+          (q.workType !== 'salesforce' &&
+            q.workType !== 'hubspot' &&
+            q.workType !== 'crm_implementation' &&
+            q.workType !== 'web_design')
+        ) {
           mergedById.delete(c.id);
           continue;
         }
 
-        // Strict deterministic post-AI verification gate (specs + docs + open lot!)
+        // Strict deterministic post-AI verification gate (specs + docs + open lot + zero awards!)
         const combinedText = `${c.descProc} ${c.descLot} ${c.deepSpecsText || ''} ${c.eligibilityNotes || ''}`;
         const explicit = detectExplicitPlatform(c.title, combinedText);
-        if (!explicit.salesforce && !explicit.hubspot) {
+        if (!explicit.salesforce && !explicit.hubspot && !explicit.crmPlatform && !explicit.webDesign) {
           mergedById.delete(c.id);
           continue;
         }
@@ -2522,8 +2757,8 @@ async function runDiscoveryFetch(opts: {
           continue;
         }
         if (
-          isMigratingOffPlatform(c.title, combinedText) ||
-          isPureLicenseOnly(c.title, combinedText)
+          q.workType !== 'web_design' &&
+          (isMigratingOffPlatform(c.title, combinedText) || isPureLicenseOnly(c.title, combinedText))
         ) {
           mergedById.delete(c.id);
           continue;
@@ -2534,9 +2769,16 @@ async function runDiscoveryFetch(opts: {
         }
 
         const effectiveDeadline = c.matchedLotDeadline || c.deadline || q.deadline || '';
+        if (isAwardOrClosedTender(c.title, combinedText, c.noticeType, effectiveDeadline, today)) {
+          mergedById.delete(c.id);
+          continue;
+        }
         const isUndatedExternal =
           !effectiveDeadline &&
-          (c.source.startsWith('SerpAPI') || c.source.startsWith('Manual'));
+          (c.source.startsWith('SerpAPI') ||
+            c.source.startsWith('Manual') ||
+            c.source.startsWith('Global') ||
+            c.noticeType === 'web-rfp');
         const isOpen = isUndatedExternal || Boolean(effectiveDeadline && effectiveDeadline >= today);
 
         if (!isOpen) {
@@ -2552,12 +2794,20 @@ async function runDiscoveryFetch(opts: {
             ? 'Salesforce & HubSpot'
             : explicit.salesforce
               ? 'Salesforce'
-              : 'HubSpot';
+              : explicit.hubspot
+                ? 'HubSpot'
+                : q.workType === 'crm_implementation'
+                  ? 'CRM Platform'
+                  : q.workType === 'web_design'
+                    ? 'Web Design'
+                    : explicit.crmPlatform
+                      ? 'CRM Platform'
+                      : 'Web Design';
         const matchedServices = q.matchedServices || [];
         const scope = workTypeToServiceScope(q.workType, matchedServices, platform);
         const statusTag = effectiveDeadline
           ? `OPEN · Due ${effectiveDeadline}`
-          : 'OPEN · Check Portal';
+          : 'OPEN · Active Bidding';
 
         mergedById.set(c.id, {
           id: c.id,
@@ -2742,6 +2992,8 @@ function buildStatusPayload() {
         .length,
       salesforce: rfps.filter((r) => r.crmPlatform.includes('Salesforce')).length,
       hubspot: rfps.filter((r) => r.crmPlatform.includes('HubSpot')).length,
+      crmPlatform: rfps.filter((r) => r.crmPlatform === 'CRM Platform').length,
+      webDesign: rfps.filter((r) => r.crmPlatform === 'Web Design').length,
     },
     files: {
       excel: { path: 'data/rfps.xlsx', rowCount: rfps.length, ...excel },
@@ -2753,7 +3005,7 @@ function buildStatusPayload() {
 
 function parseKeywordMode(raw: unknown): FetchKeywordMode {
   const s = String(raw || 'both').toLowerCase();
-  if (s === 'salesforce' || s === 'hubspot' || s === 'both') return s;
+  if (s === 'salesforce' || s === 'hubspot' || s === 'both' || s === 'all') return s;
   return 'both';
 }
 
@@ -2762,7 +3014,7 @@ async function createApp() {
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, apis: DEFAULT_API_SOURCES.length, focus: 'strict-salesforce-hubspot-14-services' });
+    res.json({ ok: true, apis: DEFAULT_API_SOURCES.length, focus: 'strict-8-topics-open-rfps' });
   });
 
   app.get('/api/status', (_req, res) => {

@@ -1,8 +1,1160 @@
 [
   {
+    "id": "824734-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/824734-2026",
+    "documentUrls": [
+      "https://pmp.b2g.etat.lu/entreprise/consultation/547094?orgAcronyme=t5y",
+      "https://ted.europa.eu/en/notice/824734-2026/pdf",
+      "https://ted.europa.eu/fr/notice/824734-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-11-27",
+    "issuingOrganisation": "Luxembourg Institute of Health (LUX)",
+    "issuerType": "Public Undertaking (Local) (Healthcare Authority)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website development and CMS build · Website maintenance and support",
+    "matchedServices": [
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-04] Development, Maintenance, and Support of LIH Websites — The Luxembourg Institute of Health requires website development for fixed-scope projects, future developments, ongoing maintenance, and support services across multiple lots.",
+    "requirementBullets": [
+      "Website development for fixed-scope projects and future developments",
+      "Ongoing maintenance and support of LIH web assets",
+      "Submission via the Luxembourg public procurement portal PMP"
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "Website development: fixed-scope projects and future developments",
+    "matchedLotDeadline": "2027-01-04",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (1) Title] \"Website development: fixed-scope projects and future developments\"",
+      "[Lot LOT-0001 (1): Website development: fixed-scope projects and future developments] \"Website development: fixed-scope projects and future developments | Website development: fixed-scope projects and future developments |\"",
+      "[Technical Specifications] \"Website development: fixed-scope projects and future developments\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (1) Title",
+      "Lot LOT-0001 (1) Specs",
+      "Lot LOT-0001 (1): Website development: fixed-scope projects and future developments",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 1,
+    "documentScanNote": "Scanned 1 public doc(s); 2 portal link(s) blocked/login-gated.",
+    "title": "Development, Maintenance, and Support of LIH Websites",
+    "originalTitle": "Development, maintenance and support of LIH websites",
+    "deadline": "2027-01-04",
+    "isOpen": true,
+    "englishTitle": "Development, Maintenance, and Support of LIH Websites",
+    "buyerDemand": "The Luxembourg Institute of Health requires website development for fixed-scope projects, future developments, ongoing maintenance, and support services across multiple lots.",
+    "workType": "web_design",
+    "fitScore": 9,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Matched Lot LOT-0001 explicitly calls for website development, maintenance, and support services for public institutional websites."
+  },
+  {
+    "id": "869978-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/869978-2026",
+    "documentUrls": [
+      "https://www.dtvp.de/Satellite/notice/CXS0Y53YTWLL054X/documents",
+      "https://satellite.dtvp.de/Satellite/notice/CXS0Y53YTWLL054X",
+      "https://ted.europa.eu/en/notice/869978-2026/pdf",
+      "https://ted.europa.eu/de/notice/869978-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-15",
+    "issuingOrganisation": "gematik GmbH (DEU)",
+    "issuerType": "Public Undertaking (Central Gov) (Healthcare Authority)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM maintenance and support",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM maintenance and support",
+      "CRM integrations and APIs"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-06] Framework Agreement for CRM Support Services — The buyer seeks consulting, development, and support services for its existing SuiteCRM-based CRM system and extensions. The contractor will handle ongoing development, role-based access control, and integrations with identity management and enterprise systems.",
+    "requirementBullets": [
+      "Provide consulting, development, and support for the existing SuiteCRM system over a multi-year framework.",
+      "Manage role-based access control (RBAC) and integrate additional subsystems and identity management components.",
+      "Deliver approximately 300 person-days of adjustment and support services across project manager, technical consultant, and developer roles."
+    ],
+    "matchedLotId": "LOT-0001 (2026-0055)",
+    "matchedLotTitle": "Rahmenvereinbarung für Unterstützungsleistungen CRM",
+    "matchedLotDeadline": "2027-01-06",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (2026-0055) Specs] \"…vereinbarung über Beratungs-, Entwicklungs- und Supportleistungen für das bestehende CRM-System einschließlich der gematik-spezifischen Erweiterungen. Gegenstand der Leistungen sind insbesondere die Weiterentwicklung der CRM-Lösung, di…\"",
+      "[Lot LOT-0001 (2026-0055) Specs] \"Die Weiterentwicklung, Konfiguration sowie der technische Support des CRM-Systems einschließlich der gematik-spezifischen Erweiterungen werden derzeit durch einen externen Dienstleister erbracht. Der zugrunde lieg…\"",
+      "[Notice Title] \"Rahmenvereinbarung für Unterstützungsleistungen CRM Germany – IT services: consulting, software development, Internet and support – Rahmenvereinbarung für Unterstützungsleistungen CRM\"",
+      "[Procedure Specs] \"…der Open-Source-Lösung SuiteCRM basierendes Customer-Relationship-Management-System (CRM), das speziell an die fachlichen und technischen Anforderungen der gematik angepasst wurde. Das System hat sich als zentrale Komponente der…\"",
+      "[Lot LOT-0001 (2026-0055): Rahmenvereinbarung für Unterstützungsleistungen CRM] \"…vereinbarung über Beratungs-, Entwicklungs- und Supportleistungen für das bestehende CRM-System einschließlich der gematik-spezifischen Erweiterungen. Gegenstand der Leistungen sind insbesondere die Weiterentwicklung der CRM-Lösung, di…\"",
+      "[Lot LOT-0001 (2026-0055): Rahmenvereinbarung für Unterstützungsleistungen CRM] \"Rahmenvereinbarung für Unterstützungsleistungen CRM | Die Weiterentwicklung, Konfiguration sowie der technische Support des CRM-Systems einschließlich der gematik-spezifischen Erweiterungen w…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (2026-0055) Specs",
+      "Notice Title",
+      "Procedure Specs",
+      "Lot LOT-0001 (2026-0055): Rahmenvereinbarung für Unterstützungsleistungen CRM",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Framework Agreement for CRM Support Services",
+    "originalTitle": "Rahmenvereinbarung für Unterstützungsleistungen CRM",
+    "deadline": "2027-01-06",
+    "isOpen": true,
+    "englishTitle": "Framework Agreement for CRM Support Services",
+    "buyerDemand": "The buyer seeks consulting, development, and support services for its existing SuiteCRM-based CRM system and extensions. The contractor will handle ongoing development, role-based access control, and integrations with identity management and enterprise systems.",
+    "workType": "crm_implementation",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0001 (2026-0055) explicitly seeks ongoing CRM customization, development, and support services for an open-source CRM platform."
+  },
+  {
+    "id": "BOAMP-26-116321",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-116321",
+    "documentUrls": [
+      "http://www.opera-lyon.com",
+      "https://www.marches-publics.info/",
+      "http://lyon.tribunal-administratif.fr"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-01",
+    "issuingOrganisation": "Opéra de Lyon (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-06] Project Management Assistance for CRM and Ticketing SI Renewal — The buyer seeks project management assistance (AMO) to support the acquisition and deployment of a new ticketing, customer relationship management (CRM), and analysis information system.",
+    "requirementBullets": [
+      "Provide assistance to master the project (AMO) for renewing the CRM and ticketing information system.",
+      "Support the Opéra de Lyon through the acquisition and deployment phases over an estimated 13-month period.",
+      "Comply with a maximum estimated contract value of EUR 30,000 excluding tax."
+    ],
+    "matchedLotDeadline": "2027-01-06",
+    "lotStatus": "unknown",
+    "matchedEvidence": [
+      "[Full Notice & Technical Specs] \"…ellement du système d'information (SI) de billetterie, de gestion et d'analyse de la relation client pour l'Opéra de Lyon FRK26 - Rhône Prestation d'assistance à maîtrise d'ouvrage (AMO) pour l'accompagnement de l'Opéra de Lyon à l'acquisit…\"",
+      "[Full Notice & Technical Specs] \"…me d'information (SI) de billetterie, de gestion et d'analyse de la relation client (CRM). La période de prestation est estimée à 13 mois pour un montant maximum de 30 000 euros HT Renvoi au règlement de la consultation 2027-01-…\"",
+      "[Procedure Specs] \"…ellement du système d'information (SI) de billetterie, de gestion et d'analyse de la relation client pour l'Opéra de Lyon FRK26 - Rhône Prestation d'assistance à maîtrise d'ouvrage (AMO) pour l'accompagnement de l'Opéra de Lyon à l'acquisit…\"",
+      "[Procedure Specs] \"…me d'information (SI) de billetterie, de gestion et d'analyse de la relation client (CRM). La période de prestation est estimée à 13 mois pour un montant maximum de 30 000 euros HT Renvoi au règlement de la consultation 2027-01-…\""
+    ],
+    "evidenceSources": [
+      "Full Notice & Technical Specs",
+      "Procedure Specs",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Project Management Assistance for CRM and Ticketing SI Renewal",
+    "originalTitle": "Prestation AMO",
+    "deadline": "2027-01-06",
+    "isOpen": true,
+    "englishTitle": "Project Management Assistance for CRM and Ticketing SI Renewal",
+    "buyerDemand": "The buyer seeks project management assistance (AMO) to support the acquisition and deployment of a new ticketing, customer relationship management (CRM), and analysis information system.",
+    "workType": "crm_implementation",
+    "fitScore": 7,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "EUR 30k",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "The single-lot notice specifies project management assistance for CRM system acquisition and deployment, fitting our CRM implementation scope."
+  },
+  {
+    "id": "836756-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/836756-2026",
+    "documentUrls": [
+      "https://www.publicprocurement.be/publication-workspaces/aedac146-e6c9-42fc-a2a8-f83816585d04/documents",
+      "https://www.publicprocurement.be/supplier/enterprises/0/tendering-workspaces/publication-workspace-detail/aedac146-e6c9-42fc-a2a8-f83816585d04/general",
+      "https://ted.europa.eu/en/notice/836756-2026/pdf",
+      "https://ted.europa.eu/fr/notice/836756-2026/pdfs",
+      "https://ted.europa.eu/en/notice/875733-2026/pdf",
+      "https://ted.europa.eu/fr/notice/875733-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-02",
+    "issuingOrganisation": "Partena-Mutualité Libre (BEL)",
+    "issuerType": "Central Government Authority (General Public Services)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM maintenance and support",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM maintenance and support",
+      "CRM integrations and APIs"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-07] Framework Agreement for IT, Data, and Digital Managed Services - CRM Lot — The buyer seeks service providers to perform fixed-price projects and managed services for digital, CRM, and automation departments, specifically covering member relationship management under Lot 2.",
+    "requirementBullets": [
+      "Deliver fixed-price projects and managed maintenance services for digital and CRM initiatives under Lot 2.",
+      "Assume responsibility for design, delivery, quality, production deployment, and service continuity.",
+      "Participate in a multi-lot framework agreement covering CRM and member relations."
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "2026-052-BIS - 1",
+    "matchedLotDeadline": "2027-01-07",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…e marché est divisé en 3 lots distincts : - Lot 1 : Digital & Omnichannel. - Lot 2 : CRM & Relation membres. - Lot 3 : Automatisation, Data, IA & Plateformes Cloud.\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Framework Agreement for IT, Data, and Digital Managed Services - CRM Lot",
+    "originalTitle": "Accord-cadre Projets et Managed Services IT, data, digital",
+    "deadline": "2027-01-07",
+    "isOpen": true,
+    "englishTitle": "Framework Agreement for IT, Data, and Digital Managed Services - CRM Lot",
+    "buyerDemand": "The buyer seeks service providers to perform fixed-price projects and managed services for digital, CRM, and automation departments, specifically covering member relationship management under Lot 2.",
+    "workType": "crm_implementation",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0002 specifically targets CRM & Member Relations managed services and project delivery."
+  },
+  {
+    "id": "CB-cb-695-35239620",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "CanadaBuys Open Tenders",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-695-35239620",
+    "documentUrls": [
+      "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/116285/tbips-npp-nrcan-5000097361.pdf"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-08",
+    "issuingOrganisation": "Department of Natural Resources (NRCan) (CAN)",
+    "issuerType": "Canadian Federal Contracting Authority",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-07] TBIPS - MS Dynamics CRM and Power Platform Professional Services — Natural Resources Canada requires professional services to support MS Dynamics CRM and Power Platform implementations, application development, and ongoing operational maintenance. The contractor will provide specialized resources including programmers, business analysts, and project managers on an as-and-when-required basis.",
+    "requirementBullets": [
+      "Provide Level 3 Programmer/Analysts for Power Platform",
+      "Provide Level 3 Business Analysts for Dynamics 365 Solutions",
+      "Provide Level 3 Project Managers/SCRUM Masters",
+      "Support grants, contributions, certifications, stakeholder engagement, and marketing initiatives"
+    ],
+    "matchedLotDeadline": "2027-01-07",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…nce These initiatives target our Power Platform, including PowerApps and MS Dynamics CRM (D365) with Power Pages and Power BI solutions. The CIOB also requires ongoing operational support to effectively maintain and accommodate…\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs",
+      "Document: tbips-npp-nrcan-5000097361.pdf"
+    ],
+    "documentsScanned": 1,
+    "documentScanNote": "Scanned 1 complete public tender document(s) + lots & specs.",
+    "title": "TBIPS - MS Dynamics CRM and Power Platform Professional Services",
+    "originalTitle": "TBIPS - Stream 1 (Applications Services), Stream 4 (Business Services) and Stream 5 (Project Management Services)",
+    "deadline": "2027-01-07",
+    "isOpen": true,
+    "englishTitle": "TBIPS - MS Dynamics CRM and Power Platform Professional Services",
+    "buyerDemand": "Natural Resources Canada requires professional services to support MS Dynamics CRM and Power Platform implementations, application development, and ongoing operational maintenance. The contractor will provide specialized resources including programmers, business analysts, and project managers on an as-and-when-required basis.",
+    "workType": "crm_implementation",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "The notice explicitly seeks MS Dynamics CRM and Power Platform professional services under TBIPS supply arrangements, matching our CRM implementation and platform focus."
+  },
+  {
+    "id": "CB-cb-121-49993732",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "CanadaBuys Open Tenders",
+    "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-121-49993732",
+    "documentUrls": [],
+    "portalVerified": true,
+    "publishedDate": "2026-12-15",
+    "issuingOrganisation": "Library and Archives of Canada (LAC) (CAN)",
+    "issuerType": "Canadian Federal Contracting Authority",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM maintenance and support",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-07] CRM Programmer and Software Developer Professional Services — The buyer seeks a programmer and software developer resource to support the implementation, development, and maintenance of customer relationship management solutions built on Microsoft Dynamics 365 and the Power Platform.",
+    "requirementBullets": [
+      "Provide professional services for analysis, development, and maintenance of Microsoft Dynamics 365 and Power Platform solutions.",
+      "Help bring the organization's first CRM solutions into production and migrate existing services.",
+      "Work alongside internal staff, providing mentoring and knowledge transfer for independent maintenance."
+    ],
+    "matchedLotDeadline": "2027-01-07",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…rogrammer/software developer). The contractor’s resource will help bring LAC’s first customer relationship management (CRM) solutions into production, speed up the delivery of new solutions, and support the move of existing services to the Dynamics 365 envi…\"",
+      "[Procedure Specs] \"…contractor’s resource will help bring LAC’s first customer relationship management (CRM) solutions into production, speed up the delivery of new solutions, and support the move of existing services to the Dynamics 365 environme…\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "CRM Programmer and Software Developer Professional Services",
+    "originalTitle": "NOTICE OF PROPOSED PROCUREMENT (NPP)",
+    "deadline": "2027-01-07",
+    "isOpen": true,
+    "englishTitle": "CRM Programmer and Software Developer Professional Services",
+    "buyerDemand": "The buyer seeks a programmer and software developer resource to support the implementation, development, and maintenance of customer relationship management solutions built on Microsoft Dynamics 365 and the Power Platform.",
+    "workType": "crm_implementation",
+    "fitScore": 7,
+    "eligibilityRisk": "high",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "The notice targets pre-qualified supply arrangement holders for Microsoft Dynamics 365 CRM implementation and developer support services."
+  },
+  {
+    "id": "834276-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/834276-2026",
+    "documentUrls": [
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=dematEnt.login&type=DCE&IDM=1909947",
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=demat.termes&IDM=1909947",
+      "https://ted.europa.eu/en/notice/834276-2026/pdf",
+      "https://ted.europa.eu/fr/notice/834276-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-01",
+    "issuingOrganisation": "Opéra national de Paris (FRA)",
+    "issuerType": "Public Law Body (Culture & Recreation)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website redesign and modernization",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website redesign and modernization",
+      "Website development and CMS build"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-08] Web Application Design, Integration, Migration, and Maintenance for Paris Opera — The buyer is soliciting web agency services for the design, construction, integration, migration, hosting, operation, and maintenance of web applications including operadeparis.fr, the POP platform, and visit web apps. The contract encompasses fixed build obligations and variable evolutionary maintenance.",
+    "requirementBullets": [
+      "Perform initial design, realization, integration, and migration of web applications and digital platforms.",
+      "Provide ongoing preventive, corrective, adaptive, and evolutionary maintenance for operadeparis.fr and related properties.",
+      "Execute a framework contract spanning an initial fixed term with provision for order-based enhancements up to 7 million euros."
+    ],
+    "matchedLotId": "LOT-0000 (S-PF-1909947)",
+    "matchedLotTitle": "Marché de prestations de conception, de réalisation, d'intégration, de migration, d'hébergement, d'exploitation et de maintenance d'applications web portant sur le site internet operadeparis.fr, la plateforme POP, la web app de visite",
+    "matchedLotDeadline": "2027-01-08",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0000 (S-PF-1909947) Title] \"…n, d'hébergement, d'exploitation et de maintenance d'applications web portant sur le site internet operadeparis.fr, la plateforme POP, la web app de visite\"",
+      "[Notice Title] \"…n, d'hébergement, d'exploitation et de maintenance d'applications web portant sur le site internet operadeparis.fr, la plateforme POP, la web app de visite France – World wide web (www) site design services – Marché de prestations de conc…\"",
+      "[Notice Title] \"…n, d'hébergement, d'exploitation et de maintenance d'applications web portant sur le site internet operadeparis.fr, la plateforme POP, la web app de visite\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0000 (S-PF-1909947) Title",
+      "Notice Title",
+      "Lot LOT-0000 (S-PF-1909947): Marché de prestations de conception, de réalisation, d'intégration, de migration, d'hébergement, d'exploitation et de maintenance d'applications web portant sur le site internet operadeparis.fr, la plateforme POP, la web app de visite"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Web Application Design, Integration, Migration, and Maintenance for Paris Opera",
+    "originalTitle": "Marché de prestations de conception, de réalisation, d'intégration, de migration, d'hébergement, d'exploitation et de maintenance d'applications web portant sur le site internet operadeparis.fr, la plateforme POP, la web app de visite",
+    "deadline": "2027-01-08",
+    "isOpen": true,
+    "englishTitle": "Web Application Design, Integration, Migration, and Maintenance for Paris Opera",
+    "buyerDemand": "The buyer is soliciting web agency services for the design, construction, integration, migration, hosting, operation, and maintenance of web applications including operadeparis.fr, the POP platform, and visit web apps. The contract encompasses fixed build obligations and variable evolutionary maintenance.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "EUR 7m",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "This matches our website design and development focus as Lot LOT-0000 title explicitly requests web application design, realization, integration, migration, and maintenance."
+  },
+  {
+    "id": "875161-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/875161-2026",
+    "documentUrls": [
+      "https://e-licitatie.ro/pub/notices/c-notice/v2/view/100213950",
+      "https://www.e-licitatie.ro",
+      "https://ted.europa.eu/en/notice/875161-2026/pdf",
+      "https://ted.europa.eu/ro/notice/875161-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-17",
+    "issuingOrganisation": "AGENȚIA NAȚIONALĂ PENTRU MEDIU ȘI ARII PROTEJATE (ROU)",
+    "issuerType": "Central Government Authority",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website development and CMS build",
+    "matchedServices": [
+      "Website development and CMS build"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-08] Management Plans and Public Information Services for Natura 2000 Protected Areas — The buyer requires environmental management consulting services that include drafting management plans, carrying out ecological studies, and creating a dedicated website for the targeted Natura 2000 sites. The digital component is a minor awareness-raising requirement within a broader environmental contract.",
+    "requirementBullets": [
+      "Develop a dedicated website for the Natura 2000 sites targeted in the project under activity A.2.3.2.",
+      "Conduct ecological field studies, GIS mapping, and strategic environmental assessments.",
+      "Organize public consultation meetings and educational seminars for local communities and schools."
+    ],
+    "matchedLotId": "LOT-0000 (1)",
+    "matchedLotTitle": "Default lot",
+    "matchedLotDeadline": "2027-01-08",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…si distribuirea de materiale de informare si constientizare A.2.3.2.Realizarea unui site web pentru siturile Natura 2000 vizate in proiect A.2.3.3.Cresterea gradului de informare a elevilor si profesorilor, cu privire la importanta…\"",
+      "[Lot LOT-0000 (1): Default lot] \"…si distribuirea de materiale de informare si constientizare. A.2.3.2.Realizarea unui site web pentru siturile Natura 2000 vizate in proiect A.2.3.3.Cresterea gradului de informare a elevilor si profesorilor, cu privire la importanta…\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs",
+      "Lot LOT-0000 (1): Default lot"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Management Plans and Public Information Services for Natura 2000 Protected Areas",
+    "originalTitle": "Elaborarea Planurilor de management pentru ariile naturale protejate ROSCI0075 (incluzand rezervatiile naturale 2.721. Padurea Crujana si 2.726. Fagetul Dragomirna), ROSCI0184 (incluzand rezervatia naturala 2.727. Padurea Zamostea-Lunca), ROSCI0328 (incluzand rez. naturale B8. Padurea Rososa si B9. Codrul Secular Loben), ROSCI0371, ROSCI0379, ROSCI0380, ROSCI0392, ROSPA0157” - Cod SMIS 2021+321179",
+    "deadline": "2027-01-08",
+    "isOpen": true,
+    "englishTitle": "Management Plans and Public Information Services for Natura 2000 Protected Areas",
+    "buyerDemand": "The buyer requires environmental management consulting services that include drafting management plans, carrying out ecological studies, and creating a dedicated website for the targeted Natura 2000 sites. The digital component is a minor awareness-raising requirement within a broader environmental contract.",
+    "workType": "web_design",
+    "fitScore": 6,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "RON 18072k",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "This partially matches our website development focus as Procedure Specs include the creation of a website for Natura 2000 sites, though the main tender scope is environmental management planning."
+  },
+  {
+    "id": "UKCF-f18b1587-68e6-48b6-9c24-113073c5e97c",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "UK Contracts Finder API",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/f18b1587-68e6-48b6-9c24-113073c5e97c",
+    "documentUrls": [],
+    "portalVerified": true,
+    "publishedDate": "2026-12-10",
+    "issuingOrganisation": "Bedford College (GBR)",
+    "issuerType": "UK Public Contracting Authority",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-11] Customer Relationship Management Platform (CRM) Design and Implementation — The Bedford College Group seeks a suitably experienced supplier to design, implement, and support an enterprise Customer Relationship Management (CRM) platform. The solution must streamline marketing, admissions, stakeholder management, employer onboarding, and learner journey management.",
+    "requirementBullets": [
+      "Design, implement, and support a unified CRM platform for external engagement and learner journeys",
+      "Deliver marketing automation, customer service functionality, and enterprise workflow automation",
+      "Provide data migration, user training, and ongoing technical support"
+    ],
+    "matchedLotDeadline": "2027-01-11",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Notice Title] \"CA18812 - Customer Relationship Management Platform (CRM)\"",
+      "[Procedure Specs] \"…ed out to appoint a suitably experienced supplier to design, implement and support a Customer Relationship Management Platform (CRM) for The Bedford College Group. The solution must provide a secure, governed and scalable foundation for improved relationshi…\"",
+      "[Procedure Specs] \"…pplier to design, implement and support a Customer Relationship Management Platform (CRM) for The Bedford College Group. The solution must provide a secure, governed and scalable foundation for improved relationship management a…\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Procedure Specs"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Customer Relationship Management Platform (CRM) Design and Implementation",
+    "originalTitle": "CA18812 - Customer Relationship Management Platform (CRM)",
+    "deadline": "2027-01-11",
+    "isOpen": true,
+    "englishTitle": "Customer Relationship Management Platform (CRM) Design and Implementation",
+    "buyerDemand": "The Bedford College Group seeks a suitably experienced supplier to design, implement, and support an enterprise Customer Relationship Management (CRM) platform. The solution must streamline marketing, admissions, stakeholder management, employer onboarding, and learner journey management.",
+    "workType": "crm_implementation",
+    "fitScore": 10,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "GBP 800k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "The tender is an explicit CRM platform design, implementation, and support RFP matching our CRM implementation and platform focus."
+  },
+  {
+    "id": "UKFTS-ocds-h6vhtk-0777dd",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "UK Find a Tender OCDS",
+    "url": "https://www.find-tender.service.gov.uk/Notice/103079-2026",
+    "documentUrls": [],
+    "portalVerified": true,
+    "publishedDate": "2026-10-30",
+    "issuingOrganisation": "Capital City Partnership (GBR)",
+    "issuerType": "UK High-Value Public Authority",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-11] Regional CRM and Management Information System for Employability and Skills — Capital City Partnership seeks to provide, implement, host, support, maintain, and develop a regional SaaS Customer Relationship Management and Management Information System. The platform supports employability, case management, participant tracking, and employer engagement across multiple organisations.",
+    "requirementBullets": [
+      "Provide and implement a mature, cloud-hosted SaaS CRM and Management Information System",
+      "Support participant and case management, referrals, and employer engagement workflows",
+      "Perform data migration, user training, go-live support, and ongoing maintenance"
+    ],
+    "matchedLotId": "1",
+    "matchedLotTitle": "Lot 1",
+    "matchedLotDeadline": "2027-01-11",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot 1 Specs] \"…ide, implement, host, support, maintain and develop a regional Software as a Service Customer Relationship Management and Management Information System supporting employability, skills and related community-based service delivery. The solution will support…\"",
+      "[Procedure Specs] \"…ide, implement, host, support, maintain and develop a regional Software as a Service Customer Relationship Management and Management Information System. The solution will support employability, skills and related community-based service delivery across mult…\""
+    ],
+    "evidenceSources": [
+      "Lot 1 Specs",
+      "Procedure Specs",
+      "Lot 1: Lot 1",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Regional CRM and Management Information System for Employability and Skills",
+    "originalTitle": "Provision of a Multi-Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System for Employability and Skills across the Edinburgh and South East Scotland City Regional Deal Area",
+    "deadline": "2027-01-11",
+    "isOpen": true,
+    "englishTitle": "Regional CRM and Management Information System for Employability and Skills",
+    "buyerDemand": "Capital City Partnership seeks to provide, implement, host, support, maintain, and develop a regional SaaS Customer Relationship Management and Management Information System. The platform supports employability, case management, participant tracking, and employer engagement across multiple organisations.",
+    "workType": "crm_implementation",
+    "fitScore": 9,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "GBP 1250k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "The tender explicitly requests a SaaS Customer Relationship Management platform implementation and support contract matching our CRM focus."
+  },
+  {
+    "id": "826157-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/826157-2026",
+    "documentUrls": [
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=dematEnt.login&type=DCE&IDM=1908898",
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=demat.termes&IDM=1908898",
+      "https://ted.europa.eu/en/notice/826157-2026/pdf",
+      "https://ted.europa.eu/fr/notice/826157-2026/pdfs",
+      "https://marchespublics.siaap.fr",
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=dematEnt.login&amp",
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=demat.termes&amp"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-11-27",
+    "issuingOrganisation": "Syndicat interdépartemental pour l'assainissement de l'agglomération parisienne (SIAAP) (FRA)",
+    "issuerType": "Public Law Body",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website redesign and modernization",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website redesign and modernization",
+      "Website development and CMS build"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-11] Maintenance, Evolution, and Redesign of SIAAP Website and Digital Subscriptions — The buyer seeks a digital partner to maintain existing websites, build new ones if needed, and execute website redesign options for siaap.fr and inneauvation.fr. The contractor will also supply digital tool subscriptions as required.",
+    "requirementBullets": [
+      "Ensure maintenance and evolution of currently active SIAAP websites.",
+      "Execute optional redesign tranches for siaap.fr and inneauvation.fr websites.",
+      "Provide digital tool subscriptions and create new websites as specified in the technical requirements."
+    ],
+    "matchedLotId": "LOT-0000 (S-PF-1908898)",
+    "matchedLotTitle": "Maintenance et évolution des sites internet du SIAAP et fourniture d'abonnements à des outils numériques",
+    "matchedLotDeadline": "2027-01-11",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0000 (S-PF-1908898) Specs] \"…l en assurera également la maintenance. Le titulaire pourra être amené à réaliser la refonte du site internet du SIAAP. Il devra fournir des abonnements à des outils numériques le cas échéant\"",
+      "[Lot LOT-0000 (S-PF-1908898) Criteria] \"…culières (Cctp) et inscrites dans l'Acte d'Engagement (Ae) : - Tranche optionnelle 1-Refonte du site internet « siaap.fr » - Tranche optionnelles 2-Refonte du site internet « inneauvation.fr » L'une ou l'autre ou les 2 tranches peuvent être affermie…\"",
+      "[Procedure Specs] \"…l en assurera également la maintenance. Le titulaire pourra être amené à réaliser la refonte du site internet du SIAAP. Il devra fournir des abonnements à des outils numériques le cas échéant\"",
+      "[Full Notice & Technical Specs] \"…l en assurera également la maintenance. Le titulaire pourra être amené à réaliser la refonte du site internet du SIAAP. Il devra fournir des abonnements à des outils numériques le cas échéant contract-nature services FRA La présente consultation est…\"",
+      "[CPV Descriptor] \"Informatique (prestations de services),Site internet\"",
+      "[Procedure Specs] \"…l en assurera également la maintenance. Le titulaire pourra être amené à réaliser la refonte du site internet du SIAAP. Il devra fournir des abonnements à des outils numériques le cas échéant notice-subtype 2.3 eforms-sdk-1.13 notice-id 6482ab07-531…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0000 (S-PF-1908898) Specs",
+      "Lot LOT-0000 (S-PF-1908898) Criteria",
+      "Procedure Specs",
+      "Full Notice & Technical Specs",
+      "CPV Descriptor",
+      "Lot LOT-0000 (S-PF-1908898): Maintenance et évolution des sites internet du SIAAP et fourniture d'abonnements à des outils numériques",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Maintenance, Evolution, and Redesign of SIAAP Website and Digital Subscriptions",
+    "originalTitle": "Maintenance et évolution des sites internet du SIAAP et fourniture d'abonnements à des outils numériques",
+    "deadline": "2027-01-11",
+    "isOpen": true,
+    "englishTitle": "Maintenance, Evolution, and Redesign of SIAAP Website and Digital Subscriptions",
+    "buyerDemand": "The buyer seeks a digital partner to maintain existing websites, build new ones if needed, and execute website redesign options for siaap.fr and inneauvation.fr. The contractor will also supply digital tool subscriptions as required.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "EUR 650k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "This matches our website redesign and development focus as Lot specs explicitly state the requirement to maintain websites, create new ones, and perform site redesign tranches."
+  },
+  {
+    "id": "665833-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/665833-2026",
+    "documentUrls": [
+      "https://www.simap.ch/de/redirect?context=eyJwYWdlIjoicHJvamVjdCIsInJvbGUiOm51bGwsIm9yZ0lkIjpudWxsLCJwcm9qZWN0SWQiOiIzOTBjZGIzMC05ZTY4LTRjMjUtYmVkOS04Mzg0ZTRhMzY2Y2MiLCJsb3RJZCI6bnVsbCwic3Vic2NyaXB0aW9uSWQiOm51bGx9",
+      "https://ted.europa.eu/en/notice/665833-2026/pdf",
+      "https://ted.europa.eu/de/notice/665833-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-09-28",
+    "issuingOrganisation": "Inspection fédérale de la sécurité nucléaire IFSN (CHE)",
+    "issuerType": "Public Law Body (Central Gov) (General Public Services)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website development and CMS build · Website maintenance and support",
+    "matchedServices": [
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-12] Technical Web Partner for Swiss Federal Nuclear Safety Inspectorate ENSI — The buyer is searching for a technical web partner to manage secure operations, maintenance, and development of its multilingual WordPress multisite web infrastructure. The project includes migrating existing sites, implementing a crisis darksite, and providing ongoing technical support.",
+    "requirementBullets": [
+      "Manage secure operation, maintenance, and development of ENSI WordPress multisite web platforms.",
+      "Migrate existing sites to a suitable hosting partner and build an autonomous emergency darksite.",
+      "Ensure multi-language support (German, French, Italian, English) complying with federal visual identity guidelines."
+    ],
+    "matchedLotId": "LOT-0000",
+    "matchedLotTitle": "(26163) 998 Partenaire technique WEB | (26163) 998 Technikpartner WEB",
+    "matchedLotDeadline": "2027-01-12",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0000 Specs] \"…ucléaire (IFSN) est tenue de fournir des informations au public et aux autorités. Le site web de l'IFSN met à la disposition du public toutes les informations pertinentes et comprend une rubrique « Actualités » ainsi que des contenus…\"",
+      "[Lot LOT-0000 Criteria] \"…la communication de crise de l’IFSN. Celui-ci est activé en cas d’indisponibilité du site Internet principal et est hébergé en Suisse, de manière géographiquement indépendante des sites Internet de l’IFSN. La mise en œuvre repose sur Word…\"",
+      "[Procedure Specs] \"…ucléaire (IFSN) est tenue de fournir des informations au public et aux autorités. Le site web de l'IFSN met à la disposition du public toutes les informations pertinentes et comprend une rubrique « Actualités » ainsi que des contenus…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0000 Specs",
+      "Lot LOT-0000 Criteria",
+      "Procedure Specs",
+      "Lot LOT-0000: (26163) 998 Partenaire technique WEB | (26163) 998 Technikpartner WEB",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Technical Web Partner for Swiss Federal Nuclear Safety Inspectorate ENSI",
+    "originalTitle": "(26163) 998 Partenaire technique WEB",
+    "deadline": "2027-01-12",
+    "isOpen": true,
+    "englishTitle": "Technical Web Partner for Swiss Federal Nuclear Safety Inspectorate ENSI",
+    "buyerDemand": "The buyer is searching for a technical web partner to manage secure operations, maintenance, and development of its multilingual WordPress multisite web infrastructure. The project includes migrating existing sites, implementing a crisis darksite, and providing ongoing technical support.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "This matches our website development and maintenance focus as Lot specs explicitly seek a technical web partner for WordPress multisite management, development, and darksite implementation."
+  },
+  {
+    "id": "894285-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/894285-2026",
+    "documentUrls": [
+      "https://www.publicprocurement.be/publication-workspaces/aedac146-e6c9-42fc-a2a8-f83816585d04/documents",
+      "https://www.publicprocurement.be/supplier/enterprises/0/tendering-workspaces/publication-workspace-detail/aedac146-e6c9-42fc-a2a8-f83816585d04/general",
+      "https://ted.europa.eu/en/notice/894285-2026/pdf",
+      "https://ted.europa.eu/fr/notice/894285-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-22",
+    "issuingOrganisation": "Partena-Mutualité Libre (BEL)",
+    "issuerType": "Central Government Authority (General Public Services)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM maintenance and support",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-14] Framework Agreement for IT, Data, and Digital Managed Services - Lot 2 CRM & Member Relations — Partena-Mutualité Libre is establishing a multi-lot framework agreement for digital projects and managed services. Lot 2 specifically covers CRM and Member Relations projects, implementation, and maintenance.",
+    "requirementBullets": [
+      "Deliver fixed-price CRM projects and managed maintenance services under Lot 2",
+      "Handle conception, delivery, production quality, and continuity for member relations platforms"
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "2026-052-BIS - 1",
+    "matchedLotDeadline": "2027-01-14",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…e marché est divisé en 3 lots distincts : - Lot 1 : Digital & Omnichannel. - Lot 2 : CRM & Relation membres. - Lot 3 : Automatisation, Data, IA & Plateformes Cloud.\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Framework Agreement for IT, Data, and Digital Managed Services - Lot 2 CRM & Member Relations",
+    "originalTitle": "Accord-cadre Projets et Managed Services IT, data, digital",
+    "deadline": "2027-01-14",
+    "isOpen": true,
+    "englishTitle": "Framework Agreement for IT, Data, and Digital Managed Services - Lot 2 CRM & Member Relations",
+    "buyerDemand": "Partena-Mutualité Libre is establishing a multi-lot framework agreement for digital projects and managed services. Lot 2 specifically covers CRM and Member Relations projects, implementation, and maintenance.",
+    "workType": "crm_implementation",
+    "fitScore": 7,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "Lot 2 of the framework agreement explicitly targets CRM and member relations projects, aligning with our CRM implementation focus."
+  },
+  {
+    "id": "864541-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/864541-2026",
+    "documentUrls": [
+      "https://www.etenders.gov.ie/epps/cft/listContractDocuments.do?resourceId=9678841",
+      "https://www.etenders.gov.ie/epps/cft/viewTenders.do?resourceId=9678841",
+      "https://ted.europa.eu/en/notice/864541-2026/pdf",
+      "https://ted.europa.eu/en/notice/864541-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-14",
+    "issuingOrganisation": "An Rialálaí Agraibhia - Agri-Food Regulator (IRL)",
+    "issuerType": "Public Law Body (Central Gov) (General Public Services)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website development and CMS build",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-15] Design, Development, Implementation, Maintenance and Support of Website and CMS — The buyer requires a suitably qualified website development supplier to design, develop, implement, maintain, and support a new website and Content Management System for the organisation. The supplier will manage the end-to-end technical delivery and ongoing maintenance services.",
+    "requirementBullets": [
+      "Design and develop a brand new organisational website",
+      "Implement and configure an accompanying Content Management System (CMS)",
+      "Provide ongoing maintenance and technical support services"
+    ],
+    "matchedLotId": "LOT-0001 (0)",
+    "matchedLotTitle": "Request for Tenders for the provision of Design, Development, Implementation, Maintenance and Support of a Website and Content Management System",
+    "matchedLotDeadline": "2027-01-15",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (0) Specs] \"An Rialálaí Agraibhia - Agri-Food Regulator requires a suitably qualified website development supplier to design and develop a new website for the organisation.\"",
+      "[Procedure Specs] \"An Rialálaí Agraibhia - Agri-Food Regulator requires a suitably qualified website development supplier to design and develop a new website for the organisation.\"",
+      "[Lot LOT-0001 (0): Request for Tenders for the provision of Design, Development, Implementation, Maintenance and Support of a Website and Content Management System] \"…t System | An Rialálaí Agraibhia - Agri-Food Regulator requires a suitably qualified website development supplier to design and develop a new website for the organisation. |\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (0) Specs",
+      "Procedure Specs",
+      "Lot LOT-0001 (0): Request for Tenders for the provision of Design, Development, Implementation, Maintenance and Support of a Website and Content Management System",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 2,
+    "documentScanNote": "Scanned 2 complete public tender document(s) + lots & specs.",
+    "title": "Design, Development, Implementation, Maintenance and Support of Website and CMS",
+    "originalTitle": "Request for Tenders for the provision of Design, Development, Implementation, Maintenance and Support of a Website and Content Management System",
+    "deadline": "2027-01-15",
+    "isOpen": true,
+    "englishTitle": "Design, Development, Implementation, Maintenance and Support of Website and CMS",
+    "buyerDemand": "The buyer requires a suitably qualified website development supplier to design, develop, implement, maintain, and support a new website and Content Management System for the organisation. The supplier will manage the end-to-end technical delivery and ongoing maintenance services.",
+    "workType": "web_design",
+    "fitScore": 9,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "EUR 100k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0001 explicitly requires website design, development, implementation, and maintenance services, making it a strong fit for our web design agency."
+  },
+  {
+    "id": "817156-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/817156-2026",
+    "documentUrls": [
+      "https://www.achatpublic.com/sdm/ent/gen/ent_detail.do?PCSLID=CSL_2026_DKZq6moDOB",
+      "https://www.achatpublic.com/",
+      "https://ted.europa.eu/en/notice/817156-2026/pdf",
+      "https://ted.europa.eu/fr/notice/817156-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-11-24",
+    "issuingOrganisation": "GIP MDS (FRA)",
+    "issuerType": "Public Law Body",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website maintenance and support",
+    "matchedServices": [
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-15] Hosting Services for CMS-based Public Website and Authentication Portals — The buyer is seeking specialized web hosting services for the public pages of the net-entreprises.fr website developed in a CMS. Additionally, the contract covers the exposure and hosting of user registration and login forms.",
+    "requirementBullets": [
+      "Provide secure web hosting for public CMS-based web pages",
+      "Expose and maintain secure user registration and login connection forms",
+      "Meet specified technical service levels, governance, and hosting setup procedures"
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "Mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises.",
+    "matchedLotDeadline": "2027-01-15",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (1) Title] \"Mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises.\"",
+      "[Lot LOT-0001 (1) Specs] \"…rché a pour objet la mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises.\"",
+      "[Procedure Specs] \"…adre a pour objet la mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises.\"",
+      "[Lot LOT-0001 (1): Mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises.] \"Mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises. | ce marché a pour objet la…\"",
+      "[Technical Specifications] \"…rché a pour objet la mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises. 50% pour la valeur techniqu…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (1) Title",
+      "Lot LOT-0001 (1) Specs",
+      "Procedure Specs",
+      "Lot LOT-0001 (1): Mise à disposition d'un hébergement pour les pages publiques du site internet net-entreprises.fr développé en CMS et l'exposition des formulaires d'inscription/connexion de Net-entreprises.",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "2 document link(s) require portal login or block bots (WAF) — analyzed complete API notice, lots & specs.",
+    "title": "Hosting Services for CMS-based Public Website and Authentication Portals",
+    "originalTitle": "Hébergement CMS",
+    "deadline": "2027-01-15",
+    "isOpen": true,
+    "englishTitle": "Hosting Services for CMS-based Public Website and Authentication Portals",
+    "buyerDemand": "The buyer is seeking specialized web hosting services for the public pages of the net-entreprises.fr website developed in a CMS. Additionally, the contract covers the exposure and hosting of user registration and login forms.",
+    "workType": "web_design",
+    "fitScore": 6,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "EUR 0.00",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "Lot LOT-0001 focuses on hosting infrastructure and maintenance for an existing CMS website rather than active web design or development."
+  },
+  {
+    "id": "BOAMP-26-124744",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-124744",
+    "documentUrls": [
+      "https://www.aveyron.fr",
+      "https://www.economie.gouv.fr/daj/formulaires-declaration-du-candidat",
+      "https://aveyron.fr",
+      "http://toulouse.tribunal-administratif.fr/",
+      "https://www.conseil-etat.fr/"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-23",
+    "issuingOrganisation": "Département de l'Aveyron (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website redesign and modernization · Website development and CMS build",
+    "matchedServices": [
+      "Website redesign and modernization",
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-18] Redesign of aveyron.fr Website and Creation of actualites.aveyron.fr Website — The buyer requires the complete redesign and development of the aveyron.fr website alongside the creation of a new actualites.aveyron.fr news portal. The awarded supplier will handle design, integration, development, hosting setup, maintenance, and support over a two-year framework.",
+    "requirementBullets": [
+      "Conceive, integrate, and develop the redesigned aveyron.fr portal and new actualites website",
+      "Set up secure hosting infrastructure and ensure functional launch dates",
+      "Provide ongoing maintenance, assistance, and support via purchase orders over a 2-year period"
+    ],
+    "matchedLotDeadline": "2027-01-18",
+    "lotStatus": "unknown",
+    "matchedEvidence": [
+      "[Notice Title] \"Refonte du site internet aveyron.fr et création du site internet actualites.aveyron.fr\"",
+      "[Full Notice & Technical Specs] \"…. 2027-01-18T12:00:00 Pouvoir adjudicateur - collectivité territoriale - Département Refonte du site internet aveyron.fr et création du site internet actualites.aveyron.fr 72413000 Marché composite comportant : - Une partie ordinaire à prix global e…\"",
+      "[CPV Descriptor] \"Site internet\"",
+      "[Procedure Specs] \"…. 2027-01-18T12:00:00 Pouvoir adjudicateur - collectivité territoriale - Département Refonte du site internet aveyron.fr et création du site internet actualites.aveyron.fr 72413000 Marché composite comportant : - Une partie ordinaire à prix global e…\"",
+      "[Lot Specifications] \"Site internet\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Full Notice & Technical Specs",
+      "CPV Descriptor",
+      "Procedure Specs",
+      "Lot Specifications",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Redesign of aveyron.fr Website and Creation of actualites.aveyron.fr Website",
+    "originalTitle": "Refonte du site internet aveyron.fr et création du site internet actualites.aveyron.fr",
+    "deadline": "2027-01-18",
+    "isOpen": true,
+    "englishTitle": "Redesign of aveyron.fr Website and Creation of actualites.aveyron.fr Website",
+    "buyerDemand": "The buyer requires the complete redesign and development of the aveyron.fr website alongside the creation of a new actualites.aveyron.fr news portal. The awarded supplier will handle design, integration, development, hosting setup, maintenance, and support over a two-year framework.",
+    "workType": "web_design",
+    "fitScore": 9,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "The notice explicitly specifies the complete redesign, development, and maintenance of public institutional websites, matching our core web design offerings."
+  },
+  {
+    "id": "883448-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/883448-2026",
+    "documentUrls": [
+      "https://www.dtvp.de/Satellite/notice/CXP4YVC46Y4/documents",
+      "https://www.dtvp.de/Satellite/notice/CXP4YVC46Y4",
+      "https://ted.europa.eu/en/notice/883448-2026/pdf",
+      "https://ted.europa.eu/de/notice/883448-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-18",
+    "issuingOrganisation": "Stadtwerke Schwerte GmbH (DEU)",
+    "issuerType": "Public Undertaking (Energy / Utility)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment",
+      "CRM integrations and APIs"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-18] ERP System Procurement, Implementation, and Operation including CRM for Stadtwerke Schwerte — The buyer is seeking to procure, implement, and operate an integrated ERP system that includes a core system and a billing system, featuring third-party or integrated modules such as CRM, DMS, EDM, and a customer portal. The project also covers data migration, interface implementation, system testing, maintenance, and support.",
+    "requirementBullets": [
+      "Provide an integrated ERP and billing system with dedicated CRM module or third-party integration as stated in Lot LOT-0001 Specs.",
+      "Execute data migration from legacy kVASy system including test migrations, validation, and cut-over planning.",
+      "Conceive target processes, parameterization, and customization of the platform.",
+      "Ensure SaaS hosting within Germany or the EU with ongoing maintenance and regulatory updates."
+    ],
+    "matchedLotId": "LOT-0001 (SWS_ERP)",
+    "matchedLotTitle": "Beschaffung, Einführung und Betrieb eines ERP-Systems (Core und Abrechnung) für die Stadtwerke Schwerte GmbH",
+    "matchedLotDeadline": "2027-01-18",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (SWS_ERP) Specs] \"…Systems, als separates Modul bzw. Add-on oder als Lösung eines Drittanbieters, u. a. CRM, DMS, EDM, Kundenportal, - Datenmigration aus dem Altsystem einschließlich Testmigrationen, Validierung, Cut-over- und Fallback-Planung, -…\"",
+      "[Procedure Specs] \"…ftliche Abrechnung, Marktkommunikation, Energiedatenmanagement, Geräteverwaltung und CRM. Der Auftrag schließt außerdem die Datenmigration sowie Wartung und Support ein. Das ERP-System soll auch von den mit dem Auftraggeber verb…\"",
+      "[Lot LOT-0001 (SWS_ERP): Beschaffung, Einführung und Betrieb eines ERP-Systems (Core und Abrechnung) für die Stadtwerke Schwerte GmbH] \"…Systems, als separates Modul bzw. Add-on oder als Lösung eines Drittanbieters, u. a. CRM, DMS, EDM, Kundenportal, - Datenmigration aus dem Altsystem einschließlich Testmigrationen, Validierung, Cut-over- und Fallback-Planung, -…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (SWS_ERP) Specs",
+      "Procedure Specs",
+      "Lot LOT-0001 (SWS_ERP): Beschaffung, Einführung und Betrieb eines ERP-Systems (Core und Abrechnung) für die Stadtwerke Schwerte GmbH",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "ERP System Procurement, Implementation, and Operation including CRM for Stadtwerke Schwerte",
+    "originalTitle": "Beschaffung, Einführung und Betrieb eines ERP-Systems (Core und Abrechnung) für die Stadtwerke Schwerte GmbH",
+    "deadline": "2027-01-18",
+    "isOpen": true,
+    "englishTitle": "ERP System Procurement, Implementation, and Operation including CRM for Stadtwerke Schwerte",
+    "buyerDemand": "The buyer is seeking to procure, implement, and operate an integrated ERP system that includes a core system and a billing system, featuring third-party or integrated modules such as CRM, DMS, EDM, and a customer portal. The project also covers data migration, interface implementation, system testing, maintenance, and support.",
+    "workType": "crm_implementation",
+    "fitScore": 7,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "Lot LOT-0001 Specs explicitly requires CRM module integration and implementation as part of the new utility ERP and billing platform."
+  },
+  {
+    "id": "753298-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/753298-2026",
+    "documentUrls": [
+      "https://www.marches-publics.gouv.fr/entreprise/consultation/3095827?orgAcronyme=s2d",
+      "https://ted.europa.eu/en/notice/753298-2026/pdf",
+      "https://ted.europa.eu/fr/notice/753298-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-10-30",
+    "issuingOrganisation": "INERIS (FRA)",
+    "issuerType": "Public Law Body",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website maintenance and support",
+    "matchedServices": [
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-19] Application Maintenance Services Framework for PREV'Air Portal — The buyer is establishing a framework agreement for application maintenance services for the PREV'Air web portal. The scope includes an initialization phase, corrective, preventive, adaptive, and evolutive maintenance, governance, and a reversibility phase.",
+    "requirementBullets": [
+      "Perform third-party application maintenance for the PREV'Air web portal",
+      "Execute corrective, preventive, adaptive, and evolutive maintenance tasks",
+      "Manage initialization, project governance, and technical reversibility phases"
+    ],
+    "matchedLotId": "LOT-0001 (AC27PREVAIR)",
+    "matchedLotTitle": "La présente consultation a pour objet la conclusion d’un accord-cadre relatif à la tierce maintenance applicative du site web PREV’Air présentées dans le cahier des charges techniques particulières référencé (CCTP AC27PREVAIR) et comprenant notamment une phase d’initialisation, des prestations de maintenance corrective, préventive, adaptative et évolutive, de la gouvernance et une phase de révers",
+    "matchedLotDeadline": "2027-01-19",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (AC27PREVAIR) Title] \"…objet la conclusion d’un accord-cadre relatif à la tierce maintenance applicative du site web PREV’Air présentées dans le cahier des charges techniques particulières référencé (CCTP AC27PREVAIR) et comprenant notamment une phase d’in…\"",
+      "[Procedure Specs] \"…objet la conclusion d’un accord-cadre relatif à la tierce maintenance applicative du site web PREV’Air présentées dans le cahier des charges techniques particulières référencé (CCTP AC27PREVAIR) et comprenant notamment une phase d’in…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (AC27PREVAIR) Title",
+      "Lot LOT-0001 (AC27PREVAIR) Specs",
+      "Procedure Specs",
+      "Lot LOT-0001 (AC27PREVAIR): La présente consultation a pour objet la conclusion d’un accord-cadre relatif à la tierce maintenance applicative du site web PREV’Air présentées dans le cahier des charges techniques particulières référencé (CCTP AC27PREVAIR) et comprenant notamment une phase d’initialisation, des prestations de maintenance corrective, préventive, adaptative et évolutive, de la gouvernance et une phase de révers",
+      "Technical Specifications",
+      "Document: 3095827"
+    ],
+    "documentsScanned": 1,
+    "documentScanNote": "Scanned 1 public doc(s); 2 portal link(s) blocked/login-gated.",
+    "title": "Application Maintenance Services Framework for PREV'Air Portal",
+    "originalTitle": "ACCORD-CADRE RELATIF AUX PRESTATIONS DE TIERCE MAINTENANCE APPLICATIVE DU PORTAIL PREVAIR",
+    "deadline": "2027-01-19",
+    "isOpen": true,
+    "englishTitle": "Application Maintenance Services Framework for PREV'Air Portal",
+    "buyerDemand": "The buyer is establishing a framework agreement for application maintenance services for the PREV'Air web portal. The scope includes an initialization phase, corrective, preventive, adaptive, and evolutive maintenance, governance, and a reversibility phase.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "EUR 260k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0001 specifically targets ongoing web application maintenance and support services for an established public portal."
+  },
+  {
+    "id": "891762-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/891762-2026",
+    "documentUrls": [
+      "https://annonser.clira.io/upphandling/cdbfe2bb-d5ba-4520-ad2b-dbc318baef86",
+      "https://ted.europa.eu/en/notice/891762-2026/pdf",
+      "https://ted.europa.eu/sv/notice/891762-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-22",
+    "issuingOrganisation": "Sveriges Allmännytta AB (SWE)",
+    "issuerType": "Public Law Body (General Public Services)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-20] Senior Project Manager for Business and CRM System Development — The buyer has conducted a preliminary study focusing on CRM and its connections to other systems, and is now seeking a senior project manager for an implementation project to create effective system support and efficient working methods.",
+    "requirementBullets": [
+      "Provide a senior project manager for business processes and system development centered around CRM as stated in Lot LOT-0001.",
+      "Lead the implementation project following the pre-study on CRM and system integrations.",
+      "Drive effective system support and streamline organizational workflows."
+    ],
+    "matchedLotId": "LOT-0001 (01a26453-25b0-7088-a6a8-29dbf3d591fa)",
+    "matchedLotTitle": "Projektledare",
+    "matchedLotDeadline": "2027-01-20",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…ytta har genomfört en förstudie av verksamhetsprocesser och systemstöd, med fokus på CRM och dess koppling till övriga system. Organisationen går nu vidare med ett genomförandeprojekt med målet att skapa ett ändamålsenligt syste…\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs",
+      "Lot LOT-0001 (01a26453-25b0-7088-a6a8-29dbf3d591fa): Projektledare"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "3 document link(s) require portal login or block bots (WAF) — analyzed complete API notice, lots & specs.",
+    "title": "Senior Project Manager for Business and CRM System Development",
+    "originalTitle": "Senior projektledare för verksamhets- och systemutveckling",
+    "deadline": "2027-01-20",
+    "isOpen": true,
+    "englishTitle": "Senior Project Manager for Business and CRM System Development",
+    "buyerDemand": "The buyer has conducted a preliminary study focusing on CRM and its connections to other systems, and is now seeking a senior project manager for an implementation project to create effective system support and efficient working methods.",
+    "workType": "crm_implementation",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "SEK 3000k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0001 specifically focuses on CRM system implementation project management and workflow integration."
+  },
+  {
+    "id": "BOAMP-26-119239",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-119239",
+    "documentUrls": [
+      "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=dematent.login&type=Dce&Idm=1914580"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-09",
+    "issuingOrganisation": "Conseil Departemental De La Creuse (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website redesign and modernization · Website development and CMS build",
+    "matchedServices": [
+      "Website redesign and modernization",
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-21] Multi-Site Departmental Web Platform and Redesign of Creuse and Esprit Creuse Websites — The buyer seeks comprehensive professional services to redesign an ecosystem of approximately 10 departmental websites, including the institutional site Creuse.fr and Esprit-creuse.fr. The scope encompasses platform setup, web design, SEO, staff training, and five years of ongoing maintenance.",
+    "requirementBullets": [
+      "Design and deploy a departmental multi-site web platform for around 10 sites",
+      "Redesign institutional websites Creuse.fr and Esprit-creuse.fr with target launch dates",
+      "Provide ongoing maintenance, SEO optimization, and administrative staff training for 5 years"
+    ],
+    "matchedLotDeadline": "2027-01-21",
+    "lotStatus": "unknown",
+    "matchedEvidence": [
+      "[Notice Title] \"Mise en place d'une plateforme web départementale multi-sites et refonte du site internet institutionnel de la Creuse et du site internet Esprit Creuse\"",
+      "[Full Notice & Technical Specs] \"…ns (en points) : 40 Mise en place d'une plateforme web départementale multi-sites et refonte du site internet institutionnel de la Creuse et du site internet Esprit Creuse 72222300 Le marché comprend l'ensemble des prestations de services dans le ca…\"",
+      "[CPV Descriptor] \"Site internet\"",
+      "[Procedure Specs] \"…ns (en points) : 40 Mise en place d'une plateforme web départementale multi-sites et refonte du site internet institutionnel de la Creuse et du site internet Esprit Creuse 72222300 Le marché comprend l'ensemble des prestations de services dans le ca…\"",
+      "[Lot Specifications] \"Site internet\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Full Notice & Technical Specs",
+      "CPV Descriptor",
+      "Procedure Specs",
+      "Lot Specifications",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Multi-Site Departmental Web Platform and Redesign of Creuse and Esprit Creuse Websites",
+    "originalTitle": "Mise en place d'une plateforme web départementale multi-sites et refonte du site internet institutionnel de la Creuse et du site internet Esprit Creuse",
+    "deadline": "2027-01-21",
+    "isOpen": true,
+    "englishTitle": "Multi-Site Departmental Web Platform and Redesign of Creuse and Esprit Creuse Websites",
+    "buyerDemand": "The buyer seeks comprehensive professional services to redesign an ecosystem of approximately 10 departmental websites, including the institutional site Creuse.fr and Esprit-creuse.fr. The scope encompasses platform setup, web design, SEO, staff training, and five years of ongoing maintenance.",
+    "workType": "web_design",
+    "fitScore": 9,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "The notice explicitly mandates website redesign, multi-site platform development, and long-term maintenance services, directly aligning with our web design scope."
+  },
+  {
     "id": "BOAMP-26-124224",
-    "firstSeenAt": "2026-12-29 13:17 UTC",
-    "lastSeenAt": "2026-12-31 10:40 UTC",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
     "source": "BOAMP France Open API",
     "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-124224",
     "documentUrls": [
@@ -18,11 +1170,11 @@
       "Salesforce maintenance and support",
       "Salesforce development and administration"
     ],
-    "requirementSummary": "[OPEN · Due 2027-01-22] Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France — The buyer requires third-party application maintenance (TMA) for their Salesforce CRM, covering corrective, preventive, adaptative, and evolutionary maintenance. Additionally, the selected vendor must provide administrator assistance, documentation management, service steering, and skills transfer.",
+    "requirementSummary": "[OPEN · Due 2027-01-22] Salesforce CRM Application Maintenance for CCI Hauts-de-France — The Regional Chamber of Commerce and Industry Hauts-de-France is seeking third-party application maintenance (TMA) for its Salesforce CRM. The selected vendor will handle corrective, preventive, adaptive, and evolutionary maintenance, administrator assistance, documentation, and service management.",
     "requirementBullets": [
-      "Provide 24 months of application maintenance and support for the Salesforce CRM.",
-      "Execute corrective, preventive, adaptative, and evolutionary maintenance tasks.",
-      "Deliver administrator assistance and ensure proper transfer of technical competencies."
+      "Provide third-party application maintenance for the Salesforce CRM instance over a 24-month period.",
+      "Execute corrective, preventive, adaptive, and evolutionary maintenance alongside administrator support.",
+      "Demonstrate at least 3 significant references in CRM application maintenance with certificates of good execution."
     ],
     "matchedLotDeadline": "2027-01-22",
     "lotStatus": "unknown",
@@ -30,35 +1182,510 @@
       "[Notice Title] \"TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE\"",
       "[Full Notice & Technical Specs] \"…onne exécution. 2027-01-22T12:00:00 Consulaire TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE 72267100 La présente procédure a pour objet la tierce maintenance applicative du CRM Salesforce de la CCI Hauts-d…\"",
       "[Procedure Specs] \"…onne exécution. 2027-01-22T12:00:00 Consulaire TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE 72267100 La présente procédure a pour objet la tierce maintenance applicative du CRM Salesforce de la CCI Hauts-d…\"",
-      "[Document: marches-publics.gouv.fr doc 1] \"…PA Services 22 Déc. 2026 CCIR-DIRCOM-2026-71 | TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE Objet : La présente procédure a pour objet la tierce maintenance applicative du CRM Salesforce de la CCI Hauts-de…\""
+      "[Procedure Specs] \"…tranches. Le marché est financé sur fonds propres de l'acheteur. Démonstration de l'outil CRM : démonstration facultative en présentiel le 12/01/2027 à 10h30 pour une durée de 2h00 maximum, au siège de la CCI de région - 299 bd de Le…\"",
+      "[Technical Specifications] \"…exigé : 3 références significatives en matière de tierce maintenance applicative de CRM assorties des attestations de bonne exécution. 2027-01-22T12:00:00 Consulaire TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HA…\""
     ],
     "evidenceSources": [
       "Notice Title",
       "Full Notice & Technical Specs",
       "Procedure Specs",
-      "Technical Specifications",
-      "Document: marches-publics.gouv.fr doc 1"
+      "Technical Specifications"
     ],
-    "documentsScanned": 1,
-    "documentScanNote": "Scanned 1 complete public tender document(s) + lots & specs.",
-    "title": "Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France",
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Salesforce CRM Application Maintenance for CCI Hauts-de-France",
     "originalTitle": "TIERCE MAINTENANCE APPLICATIVE DU CRM SALESFORCE DE LA CCI HAUTS-DE-FRANCE",
     "deadline": "2027-01-22",
     "isOpen": true,
-    "englishTitle": "Salesforce CRM Application Maintenance and Support for CCI Hauts-de-France",
-    "buyerDemand": "The buyer requires third-party application maintenance (TMA) for their Salesforce CRM, covering corrective, preventive, adaptative, and evolutionary maintenance. Additionally, the selected vendor must provide administrator assistance, documentation management, service steering, and skills transfer.",
+    "englishTitle": "Salesforce CRM Application Maintenance for CCI Hauts-de-France",
+    "buyerDemand": "The Regional Chamber of Commerce and Industry Hauts-de-France is seeking third-party application maintenance (TMA) for its Salesforce CRM. The selected vendor will handle corrective, preventive, adaptive, and evolutionary maintenance, administrator assistance, documentation, and service management.",
     "workType": "salesforce",
     "fitScore": 9,
     "eligibilityRisk": "medium",
     "remoteOk": true,
     "estimatedValue": "",
     "bidVerdict": "Recommended Bid",
-    "qualificationReason": "Explicitly requests Salesforce CRM third-party application maintenance and administrative support as detailed in the technical specifications."
+    "qualificationReason": "Explicit Salesforce CRM maintenance contract matching our Salesforce support and administration service category."
+  },
+  {
+    "id": "BOAMP-26-122785",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-122785",
+    "documentUrls": [
+      "https://demat.centraledesmarches.com"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-18",
+    "issuingOrganisation": "Brest en vue GIE (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-22] Supply, Deployment, and Implementation of a B2C Marketing CRM Solution — The buyer is looking to procure, deploy, and implement a B2C Marketing CRM solution. The scope includes technical setup, project understanding, and leveraging company references on similar CRM projects.",
+    "requirementBullets": [
+      "Supply, deploy, and implement a B2C Marketing CRM software solution.",
+      "Demonstrate company references and technical capabilities on similar projects.",
+      "Provide intention and project comprehension notes as per technical specifications."
+    ],
+    "matchedLotDeadline": "2027-01-22",
+    "lotStatus": "unknown",
+    "matchedEvidence": [
+      "[Notice Title] \"Fourniture, déploiement et mise en oeuvre d'une solution CRM Marketing B2C\"",
+      "[Full Notice & Technical Specs] \"…de compréhension du projet) Fourniture, déploiement et mise en oeuvre d'une solution CRM Marketing B2C 72212445 Brest\"",
+      "[Procedure Specs] \"…de compréhension du projet) Fourniture, déploiement et mise en oeuvre d'une solution CRM Marketing B2C 72212445 Brest\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Full Notice & Technical Specs",
+      "Procedure Specs",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Supply, Deployment, and Implementation of a B2C Marketing CRM Solution",
+    "originalTitle": "Fourniture, déploiement et mise en oeuvre d'une solution CRM Marketing B2C",
+    "deadline": "2027-01-22",
+    "isOpen": true,
+    "englishTitle": "Supply, Deployment, and Implementation of a B2C Marketing CRM Solution",
+    "buyerDemand": "The buyer is looking to procure, deploy, and implement a B2C Marketing CRM solution. The scope includes technical setup, project understanding, and leveraging company references on similar CRM projects.",
+    "workType": "crm_implementation",
+    "fitScore": 9,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "The entire notice and technical specifications focus directly on the supply, deployment, and implementation of a B2C Marketing CRM solution."
+  },
+  {
+    "id": "901132-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/901132-2026",
+    "documentUrls": [
+      "https://saxinger.vergabeportal.at/Detail/264162?utm_campaign=bekanntmachung&utm_source=ted&utm_medium=referral",
+      "https://ted.europa.eu/en/notice/901132-2026/pdf",
+      "https://ted.europa.eu/de/notice/901132-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-24",
+    "issuingOrganisation": "Messezentrum Salzburg GmbH (AUT)",
+    "issuerType": "Public Undertaking (Culture & Recreation)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website development and CMS build",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-22] Digital Agency Services - Web Development, Web Design and Operations — The buyer seeks strategic design, programming, ongoing development, and web hosting services across 25 websites built on the TYPO3 content management system. The selected agency will provide continuous digital agency support, graphic design, and technical maintenance.",
+    "requirementBullets": [
+      "Provide strategic conception, design, programming, and further development for 25 websites.",
+      "Deliver ongoing web hosting and technical operations based on the TYPO3 content management system.",
+      "Ensure robust digital agency services and maintenance support according to project specifications."
+    ],
+    "matchedLotId": "LOT-1066 (1)",
+    "matchedLotTitle": "Digitalagenturleistungen – Webentwicklung, Webdesign und technischer Betrieb",
+    "matchedLotDeadline": "2027-01-22",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-1066 (1) Title] \"Digitalagenturleistungen – Webentwicklung, Webdesign und technischer Betrieb\"",
+      "[Notice Title] \"Digitalagenturleistungen – Webentwicklung, Webdesign und technischer Betrieb Austria – Internet development services – Digitalagenturleistungen – Webentwicklung, Webdesign und techn…\"",
+      "[Notice Title] \"Digitalagenturleistungen – Webentwicklung, Webdesign und technischer Betrieb\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-1066 (1) Title",
+      "Notice Title",
+      "Lot LOT-1066 (1): Digitalagenturleistungen – Webentwicklung, Webdesign und technischer Betrieb"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "3 document link(s) require portal login or block bots (WAF) — analyzed complete API notice, lots & specs.",
+    "title": "Digital Agency Services - Web Development, Web Design and Operations",
+    "originalTitle": "Digitalagenturleistungen – Webentwicklung, Webdesign und technischer Betrieb",
+    "deadline": "2027-01-22",
+    "isOpen": true,
+    "englishTitle": "Digital Agency Services - Web Development, Web Design and Operations",
+    "buyerDemand": "The buyer seeks strategic design, programming, ongoing development, and web hosting services across 25 websites built on the TYPO3 content management system. The selected agency will provide continuous digital agency support, graphic design, and technical maintenance.",
+    "workType": "web_design",
+    "fitScore": 9,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Matched via Lot LOT-1066 explicitly covering web development, web design, and digital agency services on TYPO3."
+  },
+  {
+    "id": "879129-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/879129-2026",
+    "documentUrls": [
+      "https://demat-ampa.fr/entreprise/consultation/612479?orgAcronyme=e3b",
+      "https://ted.europa.eu/en/notice/879129-2026/pdf",
+      "https://ted.europa.eu/fr/notice/879129-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-17",
+    "issuingOrganisation": "CDC MEDULLIENNE (FRA)",
+    "issuerType": "Public Law Body (General Public Services)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website redesign and modernization · Website development and CMS build",
+    "matchedServices": [
+      "Website redesign and modernization",
+      "Website development and CMS build"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-22] Communication Services Framework Including Website Redesign and Intranet Creation — The buyer is soliciting communication and digital services across multiple lots, where Lot 1 specifically covers the complete redesign of the public internet site and the creation of a secure intranet for elected officials and service heads.",
+    "requirementBullets": [
+      "Redesign the official website for the community of communes",
+      "Design and build a dedicated intranet platform for elected officials and heads of service",
+      "Provide associated digital communication and technical execution services"
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "REFONTE DU SITE INTERNET",
+    "matchedLotDeadline": "2027-01-22",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (1) Title] \"REFONTE DU SITE INTERNET\"",
+      "[Lot LOT-0001 (1) Specs] \"Refonte du site internet et création d'un intranet (élus et chefs de service)\"",
+      "[Full Notice & Technical Specs] \"…027-01-22+01:00 12:00:00+01:00 false framework-agreement fa-wo-rc dps-usage none FRA REFONTE DU SITE INTERNET FRA Refonte du site internet et création d'un intranet (élus et chefs de service) contract-nature services true cpv 72413000 nuts-lvl3 FRI1…\"",
+      "[CPV Descriptor] \"Site internet\"",
+      "[Procedure Specs] \"…027-01-22+01:00 12:00:00+01:00 false framework-agreement fa-wo-rc dps-usage none FRA REFONTE DU SITE INTERNET FRA Refonte du site internet et création d'un intranet (élus et chefs de service) contract-nature services true cpv 72413000 nuts-lvl3 FRI1…\"",
+      "[Lot LOT-0001 (1): REFONTE DU SITE INTERNET] \"REFONTE DU SITE INTERNET | Refonte du site internet et création d'un intranet (élus et chefs de service) | reconduction expresse 3 fois x 1 an sans excéder 4 ans\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (1) Title",
+      "Lot LOT-0001 (1) Specs",
+      "Full Notice & Technical Specs",
+      "CPV Descriptor",
+      "Procedure Specs",
+      "Lot LOT-0001 (1): REFONTE DU SITE INTERNET",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Communication Services Framework Including Website Redesign and Intranet Creation",
+    "originalTitle": "MARCHE DE COMMUNICATION",
+    "deadline": "2027-01-22",
+    "isOpen": true,
+    "englishTitle": "Communication Services Framework Including Website Redesign and Intranet Creation",
+    "buyerDemand": "The buyer is soliciting communication and digital services across multiple lots, where Lot 1 specifically covers the complete redesign of the public internet site and the creation of a secure intranet for elected officials and service heads.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0001 specifically requires website redesign and intranet creation, perfectly fitting our web design and development services."
+  },
+  {
+    "id": "BOAMP-26-124019",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-124019",
+    "documentUrls": [
+      "http://www.varhabitat.com/",
+      "http://www.marches-publics.info",
+      "https://www.marches-publics.info"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-22",
+    "issuingOrganisation": "OPH Var Habitat (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website redesign and modernization · Website maintenance and support",
+    "matchedServices": [
+      "Website redesign and modernization",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-25] Maintenance, Hosting, and Targeted Website Modernization for Var Habitat — The buyer requires corrective and preventive maintenance, secure hosting, backups, and targeted graphical and ergonomic modernization of their existing website. The project preserves the current CMS and general architecture while enabling custom functional updates.",
+    "requirementBullets": [
+      "Perform ongoing corrective and preventive website maintenance, hosting, and data backups.",
+      "Execute targeted graphical and ergonomic modernization without a full platform redesign.",
+      "Provide continuous team assistance and occasional custom feature evolutions."
+    ],
+    "matchedLotDeadline": "2027-01-25",
+    "lotStatus": "unknown",
+    "matchedEvidence": [
+      "[Notice Title] \"Maintenance, hébergement et modernisation ciblée du site internet de Var Habitat\"",
+      "[Full Notice & Technical Specs] \"…http://www.marches-publics.info Maintenance, hébergement et modernisation ciblée du site internet de Var Habitat FRL05 - Var - l'hébergement et l'infogérance du site internet de Var Habitat ; sa maintenance corrective et préventive ; sa…\"",
+      "[CPV Descriptor] \"Informatique (prestations de services),Site internet\"",
+      "[Procedure Specs] \"…http://www.marches-publics.info Maintenance, hébergement et modernisation ciblée du site internet de Var Habitat FRL05 - Var - l'hébergement et l'infogérance du site internet de Var Habitat ; sa maintenance corrective et préventive ; sa…\"",
+      "[Lot Specifications] \"Informatique (prestations de services),Site internet\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Full Notice & Technical Specs",
+      "CPV Descriptor",
+      "Procedure Specs",
+      "Lot Specifications",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Maintenance, Hosting, and Targeted Website Modernization for Var Habitat",
+    "originalTitle": "Maintenance, hébergement et modernisation ciblée du site internet de Var Habitat",
+    "deadline": "2027-01-25",
+    "isOpen": true,
+    "englishTitle": "Maintenance, Hosting, and Targeted Website Modernization for Var Habitat",
+    "buyerDemand": "The buyer requires corrective and preventive maintenance, secure hosting, backups, and targeted graphical and ergonomic modernization of their existing website. The project preserves the current CMS and general architecture while enabling custom functional updates.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Matched via notice and technical specifications seeking website maintenance, hosting, and targeted modernization."
+  },
+  {
+    "id": "BOAMP-26-118373",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "BOAMP France Open API",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-118373",
+    "documentUrls": [],
+    "portalVerified": true,
+    "publishedDate": "2026-12-07",
+    "issuingOrganisation": "ville de Ferney Voltaire (FRA)",
+    "issuerType": "French Public Contracting Authority",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website redesign and modernization",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website redesign and modernization",
+      "Website development and CMS build"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-26] Redesign of the Institutional Website and Creation of a Linked Mobile App — The buyer is procuring a complete graphic and structural redesign of their institutional website with CMS administration access. Additionally, the project includes ongoing website maintenance, staff training, and the creation of a linked mobile application.",
+    "requirementBullets": [
+      "Execute a complete graphical and structural redesign of the institutional website.",
+      "Provide CMS access for content management along with staff training and ongoing maintenance.",
+      "Develop a dedicated mobile application connected directly to the municipal website."
+    ],
+    "matchedLotId": "LOT-1",
+    "matchedLotTitle": "Lot LOT-1",
+    "matchedLotDeadline": "2027-01-26",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Notice Title] \"Refonte du site internet institutionnel et création d'une application mobile liée\"",
+      "[Lot LOT-1: Lot LOT-1] \"Lot LOT-1 lot 1 conception du site internet institutionnel 72413000 Ferney-Voltaire 01210 lot 2 : création d'une application mobile reliée au site internet 72413000 Ferney-Voltaire 01…\"",
+      "[Full Notice & Technical Specs] \"…service.juridique@ferney-voltaire.fr service.juridique@ferney-voltaire.fr Société de développement de site internet et d'application mobile 2027-01-26T17:30:00.000 xs:string xs:string ville de Ferney voltaire REFONTE DU SITE INTERNET INSTITUTIONNEL DE LA…\"",
+      "[CPV Descriptor] \"Site internet\"",
+      "[Procedure Specs] \"…service.juridique@ferney-voltaire.fr service.juridique@ferney-voltaire.fr Société de développement de site internet et d'application mobile 2027-01-26T17:30:00.000 xs:string xs:string ville de Ferney voltaire REFONTE DU SITE INTERNET INSTITUTIONNEL DE LA…\"",
+      "[Lot LOT-1: Lot LOT-1] \"Lot LOT-1 | lot 1 conception du site internet institutionnel 72413000 Ferney-Voltaire 01210 lot 2 : création d'une application mobile reliée au site internet 72413000 Ferney-Voltaire 01…\""
+    ],
+    "evidenceSources": [
+      "Notice Title",
+      "Lot LOT-1: Lot LOT-1",
+      "Full Notice & Technical Specs",
+      "CPV Descriptor",
+      "Procedure Specs",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Redesign of the Institutional Website and Creation of a Linked Mobile App",
+    "originalTitle": "Refonte du site internet institutionnel et création d'une application mobile liée",
+    "deadline": "2027-01-26",
+    "isOpen": true,
+    "englishTitle": "Redesign of the Institutional Website and Creation of a Linked Mobile App",
+    "buyerDemand": "The buyer is procuring a complete graphic and structural redesign of their institutional website with CMS administration access. Additionally, the project includes ongoing website maintenance, staff training, and the creation of a linked mobile application.",
+    "workType": "web_design",
+    "fitScore": 9,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Matched via Lot LOT-1 specifying complete website redesign, CMS setup, maintenance, and training."
+  },
+  {
+    "id": "869304-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/869304-2026",
+    "documentUrls": [
+      "https://marches.maximilien.fr",
+      "https://ted.europa.eu/en/notice/869304-2026/pdf",
+      "https://ted.europa.eu/fr/notice/869304-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-15",
+    "issuingOrganisation": "SEMMARIS - Marché International de Rungis (FRA)",
+    "issuerType": "Utility / Special Rights Entity (Economic & Financial Affairs)",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website development and CMS build",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website development and CMS build",
+      "Website maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-01-29] Concession for Design and Operation of E-Commerce Site rungismarket.com — The buyer is selecting a concessionaire with commercial and digital expertise to handle the design and operation of the rungismarket.com e-commerce platform, including front and back-office applications, user experience, and merchant onboarding.",
+    "requirementBullets": [
+      "Conceive a responsive e-commerce website and provide technical ecosystem tools as stated in Lot LOT-0001 Specs.",
+      "Ensure proper functioning, availability, and high conversion rate of front and back-office applications.",
+      "Implement maintenance and an evolution roadmap to meet customer needs."
+    ],
+    "matchedLotId": "LOT-0001 (Lot 001)",
+    "matchedLotTitle": "Concession de services relative à la conception et l'exploitation du site e-commerce \"rungismarket.com\" du Marché International de Rungis",
+    "matchedLotDeadline": "2027-01-29",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (Lot 001) Specs] \"…s : Pour garantir une qualité de service optimale, le concessionnaire supervisera la relation client et apportera dans les meilleurs délais une réponse aux demandes et une solutions aux litiges (en relation avec les marchands et transporteu…\"",
+      "[Lot LOT-0001 (Lot 001): Concession de services relative à la conception et l'exploitation du site e-commerce \"rungismarket.com\" du Marché International de Rungis] \"…s : Pour garantir une qualité de service optimale, le concessionnaire supervisera la relation client et apportera dans les meilleurs délais une réponse aux demandes et une solutions aux litiges (en relation avec les marchands et transporteu…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (Lot 001) Specs",
+      "Lot LOT-0001 (Lot 001): Concession de services relative à la conception et l'exploitation du site e-commerce \"rungismarket.com\" du Marché International de Rungis",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 1,
+    "documentScanNote": "Scanned 1 public doc(s); 2 portal link(s) blocked/login-gated.",
+    "title": "Concession for Design and Operation of E-Commerce Site rungismarket.com",
+    "originalTitle": "Concession de services relative à la conception et l'exploitation du site e-commerce \"rungismarket.com\" du Marché International de Rungis",
+    "deadline": "2027-01-29",
+    "isOpen": true,
+    "englishTitle": "Concession for Design and Operation of E-Commerce Site rungismarket.com",
+    "buyerDemand": "The buyer is selecting a concessionaire with commercial and digital expertise to handle the design and operation of the rungismarket.com e-commerce platform, including front and back-office applications, user experience, and merchant onboarding.",
+    "workType": "web_design",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Lot LOT-0001 specs explicitly require designing, operating, maintaining, and evolving the e-commerce platform rungismarket.com."
+  },
+  {
+    "id": "892166-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/892166-2026",
+    "documentUrls": [
+      "https://app.artifik.no/procurements/12926",
+      "https://ted.europa.eu/en/notice/892166-2026/pdf",
+      "https://ted.europa.eu/en/notice/892166-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-22",
+    "issuingOrganisation": "Oslo Nye Teater AS (NOR)",
+    "issuerType": "Public Law Body (Culture & Recreation)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-02-05] Ticketing and CRM System for Oslo Nye Teater — The buyer wants a cloud-based ticketing system with integrated CRM functionality to collect, analyze, and use customer data strategically.",
+    "requirementBullets": [
+      "Deliver and operate a cloud-based system for ticket sales and CRM",
+      "Implement integrated CRM functions or seamless third-party integrations"
+    ],
+    "matchedLotId": "LOT-0001 (16809)",
+    "matchedLotTitle": "Ticketing system for Oslo Nye Teater",
+    "matchedLotDeadline": "2027-02-05",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (16809) Specs] \"…icket sales, as well as the collection, analysis and strategic use of customer data (CRM solution). Oslo Nye Teater is one of Norway's largest theatres. The theatre has four stages at two locations in central Oslo: Hovedscenen (717 seats…\"",
+      "[Procedure Specs] \"…icket sales, as well as the collection, analysis and strategic use of customer data (CRM solution). Oslo Nye Teater is one of Norway's largest theatres. The theatre has four stages at two locations in central Oslo: Hovedscenen (717 seats…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (16809) Specs",
+      "Procedure Specs",
+      "Lot LOT-0001 (16809): Ticketing system for Oslo Nye Teater",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Ticketing and CRM System for Oslo Nye Teater",
+    "originalTitle": "Ticketing system for Oslo Nye Teater",
+    "deadline": "2027-02-05",
+    "isOpen": true,
+    "englishTitle": "Ticketing and CRM System for Oslo Nye Teater",
+    "buyerDemand": "The buyer wants a cloud-based ticketing system with integrated CRM functionality to collect, analyze, and use customer data strategically.",
+    "workType": "crm_implementation",
+    "fitScore": 7,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "NOK 3500k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "This is a genuine cloud CRM and ticketing platform implementation tender with an open international deadline and clear remote capability."
+  },
+  {
+    "id": "905174-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/905174-2026",
+    "documentUrls": [
+      "https://www.marches-publics.gouv.fr/entreprise/consultation/3126847?orgAcronyme=g6l",
+      "https://ted.europa.eu/en/notice/905174-2026/pdf",
+      "https://ted.europa.eu/fr/notice/905174-2026/pdfs",
+      "https://www.marches-publics.gouv.fr/entreprise",
+      "https://www.marches-publics.gouv.fr/",
+      "http://paris.tribunal-administratif.fr/"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-12-29",
+    "issuingOrganisation": "SAILMI (FRA)",
+    "issuerType": "Central Government Authority (Public Order & Safety)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment"
+    ],
+    "requirementSummary": "[OPEN · Due 2027-02-15] Customer Relationship Management (CRM) Tool and Marketing Automation for DSR — The buyer is procuring a technological Customer Relationship Management (CRM) solution featuring marketing automation capabilities.",
+    "requirementBullets": [
+      "Provide a technological CRM solution for customer relationship management",
+      "Include built-in marketing automation features"
+    ],
+    "matchedLotId": "LOT-0001 (DSR-DCI-2026-5)",
+    "matchedLotTitle": "OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM)",
+    "matchedLotDeadline": "2027-02-15",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (DSR-DCI-2026-5) Title] \"OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM)\"",
+      "[Lot LOT-0001 (DSR-DCI-2026-5) Specs] \"Solution technologique de Gestion de la Relation Client (Customer Relationship Management) de la DSR (automatisation marketing).\"",
+      "[Notice Title] \"OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM) France – Customer Relation Management software package – OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM)\"",
+      "[Procedure Specs] \"Solution technologique de Gestion de la Relation Client (Customer Relationship Management) de la DSR (automatisation marketing).\"",
+      "[Notice Title] \"OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM)\"",
+      "[Full Notice & Technical Specs] \"…-procedure-type open accelerated-procedure false DSR-DCI-2026-5 FRA OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM) FRA Solution technologique de Gestion de la Relation Client (Customer Relationship Management) de la DSR (automatisation ma…\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (DSR-DCI-2026-5) Title",
+      "Lot LOT-0001 (DSR-DCI-2026-5) Specs",
+      "Notice Title",
+      "Procedure Specs",
+      "Full Notice & Technical Specs",
+      "Lot LOT-0001 (DSR-DCI-2026-5): OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM)",
+      "Technical Specifications"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Customer Relationship Management (CRM) Tool and Marketing Automation for DSR",
+    "originalTitle": "OUTIL DE GESTION RELATION CLIENT DE LA DSR (CRM)",
+    "deadline": "2027-02-15",
+    "isOpen": true,
+    "englishTitle": "Customer Relationship Management (CRM) Tool and Marketing Automation for DSR",
+    "buyerDemand": "The buyer is procuring a technological Customer Relationship Management (CRM) solution featuring marketing automation capabilities.",
+    "workType": "crm_implementation",
+    "fitScore": 8,
+    "eligibilityRisk": "medium",
+    "remoteOk": true,
+    "estimatedValue": "",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "This tender explicitly solicits a CRM technology solution with marketing automation, matching our core CRM platform implementation focus."
   },
   {
     "id": "904690-2026",
-    "firstSeenAt": "2026-12-29 13:17 UTC",
-    "lastSeenAt": "2026-12-31 10:40 UTC",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
     "source": "TED EU Official API v3",
     "url": "https://ted.europa.eu/en/notice/-/detail/904690-2026",
     "documentUrls": [
@@ -77,11 +1704,11 @@
       "Salesforce maintenance and support",
       "Salesforce development and administration"
     ],
-    "requirementSummary": "[OPEN · Due 2027-02-17] Salesforce MOCA Application Maintenance and Support (TMA) — The buyer wants application maintenance and support services for the MOCA Salesforce application. This includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+    "requirementSummary": "[OPEN · Due 2027-02-17] Application Maintenance Services for MOCA Salesforce Application — AFPA is seeking third-party application maintenance (TMA) services for its MOCA application built on Salesforce, including corrective, adaptive, and evolutionary maintenance along with specific developments.",
     "requirementBullets": [
-      "Provide corrective, adaptive, and evolutionary maintenance for the Salesforce MOCA application",
-      "Perform specific custom developments as part of the application support",
-      "Execute services under a 48-month framework agreement based on financial simulations and linear GRAMP scoring"
+      "Provide corrective, adaptive, and evolutionary maintenance for the MOCA Salesforce application.",
+      "Perform specific developments and enhancements over a 48-month contract duration.",
+      "Submit proposals evaluated on global cost and financial simulations."
     ],
     "matchedLotId": "LOT-0001 (1)",
     "matchedLotTitle": "Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
@@ -103,25 +1730,151 @@
       "Document: annonce_marche_public_17700_1200048.html"
     ],
     "documentsScanned": 2,
-    "documentScanNote": "Scanned 2 public doc(s); 2 portal link(s) blocked/login-gated.",
-    "title": "Salesforce MOCA Application Maintenance and Support (TMA)",
+    "documentScanNote": "Scanned 2 complete public tender document(s) + lots & specs.",
+    "title": "Application Maintenance Services for MOCA Salesforce Application",
     "originalTitle": "Prestations de Tierce Maintenance Applicative (TMA) de l'application MOCA (Salesforce)",
     "deadline": "2027-02-17",
     "isOpen": true,
-    "englishTitle": "Salesforce MOCA Application Maintenance and Support (TMA)",
-    "buyerDemand": "The buyer wants application maintenance and support services for the MOCA Salesforce application. This includes corrective, adaptive, and evolutionary maintenance as well as specific custom developments over a 48-month period.",
+    "englishTitle": "Application Maintenance Services for MOCA Salesforce Application",
+    "buyerDemand": "AFPA is seeking third-party application maintenance (TMA) services for its MOCA application built on Salesforce, including corrective, adaptive, and evolutionary maintenance along with specific developments.",
     "workType": "salesforce",
     "fitScore": 9,
     "eligibilityRisk": "medium",
     "remoteOk": true,
     "estimatedValue": "",
     "bidVerdict": "Recommended Bid",
-    "qualificationReason": "Lot LOT-0001 details an open public tender for Salesforce maintenance and support (TMA) for the MOCA application."
+    "qualificationReason": "Official TED tender explicitly for Salesforce application maintenance and development services."
+  },
+  {
+    "id": "765016-2026-LOT-0001",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/765016-2026",
+    "documentUrls": [
+      "https://www.etenders.gov.ie/epps/dps/listDPSContractDocuments.do?resourceId=9417922",
+      "https://www.etenders.gov.ie/epps/cft/viewTenders.do?resourceId=9417922",
+      "https://ted.europa.eu/en/notice/765016-2026/pdf",
+      "https://ted.europa.eu/en/notice/765016-2026/pdfs"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-11-04",
+    "issuingOrganisation": "University College Dublin ( UCD ) (IRL)",
+    "issuerType": "Public Law Body",
+    "crmPlatform": "Web Design",
+    "serviceScope": "Website design and UX/UI · Website development and CMS build",
+    "matchedServices": [
+      "Website design and UX/UI",
+      "Website development and CMS build",
+      "Web design services and accessibility"
+    ],
+    "requirementSummary": "[OPEN · Due 2036-12-07] Dynamic Purchasing System for Web Design and TerminalFour Development — The buyer is establishing a dynamic purchasing system (DPS) where Lot 1 covers specialized web design and development services specifically utilizing the TerminalFour content management system.",
+    "requirementBullets": [
+      "Participate in the Dynamic Purchasing System (DPS) for web design and development.",
+      "Deliver professional website creation, design, and maintenance work within TerminalFour.",
+      "Comply with public sector tender requirements and standard applicant response documents."
+    ],
+    "matchedLotId": "LOT-0001 (1)",
+    "matchedLotTitle": "Web design and development in TerminalFour",
+    "matchedLotDeadline": "2036-12-07",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Lot LOT-0001 (1) Title] \"Web design and development in TerminalFour\"",
+      "[Lot LOT-0001 (1) Specs] \"UCD would like to set up a DPS for web design and services. The DPS will be in two lots. Lot 1 will cover web design and development in TerminalFour. Lot 2 will cover web consultancy in…\"",
+      "[Notice Title] \"UCDOPP5638 Dynamic Purchasing System for Web Design and Services Ireland – World wide web (www) site design services – UCDOPP5638 Dynamic Purchasing System for Web Design and Services\"",
+      "[Procedure Specs] \"UCD would like to set up a DPS for web design and services. The DPS will be in two lots. Lot 1 will cover web design and development in TerminalFour. Lot 2 will cover web consultancy in…\"",
+      "[Lot LOT-0002 (2) Specs] \"UCD would like to set up a DPS for web design and services. The DPS will be in two lots. Lot 1 will cover web design and development in TerminalFour. Lot 2 will cover web consultancy in…\"",
+      "[Notice Title] \"UCDOPP5638 Dynamic Purchasing System for Web Design and Services — Web design and development in TerminalFour\""
+    ],
+    "evidenceSources": [
+      "Lot LOT-0001 (1) Title",
+      "Lot LOT-0001 (1) Specs",
+      "Notice Title",
+      "Procedure Specs",
+      "Lot LOT-0002 (2) Specs",
+      "Lot LOT-0001 (1): Web design and development in TerminalFour",
+      "Technical Specifications",
+      "Document: listDPSContractDocuments.do"
+    ],
+    "documentsScanned": 2,
+    "documentScanNote": "Scanned 2 complete public tender document(s) + lots & specs.",
+    "title": "Dynamic Purchasing System for Web Design and TerminalFour Development",
+    "originalTitle": "UCDOPP5638 Dynamic Purchasing System for Web Design and Services — Web design and development in TerminalFour",
+    "deadline": "2036-12-07",
+    "isOpen": true,
+    "englishTitle": "Dynamic Purchasing System for Web Design and TerminalFour Development",
+    "buyerDemand": "The buyer is establishing a dynamic purchasing system (DPS) where Lot 1 covers specialized web design and development services specifically utilizing the TerminalFour content management system.",
+    "workType": "web_design",
+    "fitScore": 10,
+    "eligibilityRisk": "low",
+    "remoteOk": true,
+    "estimatedValue": "EUR 1500k",
+    "bidVerdict": "Recommended Bid",
+    "qualificationReason": "Matched via Lot LOT-0001 explicitly requiring web design and development services in TerminalFour."
+  },
+  {
+    "id": "260326-2026",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
+    "source": "TED EU Official API v3",
+    "url": "https://ted.europa.eu/en/notice/-/detail/260326-2026",
+    "documentUrls": [
+      "https://www.ethics.dk/ethics/eo#/44b05f7b-aace-4e65-bb3e-f8bce276c284/publicMaterial",
+      "https://www.ethics.dk/ethics/eo#/50f121a4-aa61-4d0a-ad67-91baceaa86d9/publicMaterial",
+      "https://www.ethics.dk/ethics/eo#/44b05f7b-aace-4e65-bb3e-f8bce276c284/homepage",
+      "https://ted.europa.eu/en/notice/260326-2026/pdf",
+      "https://ted.europa.eu/da/notice/260326-2026/pdfs",
+      "https://ted.europa.eu/en/notice/306584-2026/pdf",
+      "https://ted.europa.eu/da/notice/306584-2026/pdfs",
+      "https://ted.europa.eu/en/notice/540341-2026/pdf"
+    ],
+    "portalVerified": true,
+    "publishedDate": "2026-04-16",
+    "issuingOrganisation": "Staten og Kommunernes Indkøbsservice A/S (DNK)",
+    "issuerType": "Public Undertaking (Economic & Financial Affairs)",
+    "crmPlatform": "CRM Platform",
+    "serviceScope": "CRM implementation and customization · CRM platform configuration and deployment",
+    "matchedServices": [
+      "CRM implementation and customization",
+      "CRM platform configuration and deployment",
+      "CRM maintenance and support"
+    ],
+    "requirementSummary": "[OPEN · Due 2051-08-17] Dynamic Purchasing System for Standard Software and Related Services (02.06) — The buyer has established a dynamic purchasing system to acquire commercial off-the-shelf standard software and related services including CRM implementation, support, and configuration. Public bodies and municipal IT service organisations can procure CRM and application solutions through this framework.",
+    "requirementBullets": [
+      "Procurement system covers Customer Experience and Relationship Management (CRM) applications.",
+      "Scope includes support, maintenance agreements, installation, implementation, configuration, and consulting services.",
+      "Split into Category 1 for specified standard purchases and Category 2 for complex, customized vendor solutions."
+    ],
+    "matchedLotId": "LOT-0001 (fccacbef-132c-4213-90b3-cd632c27aae8)",
+    "matchedLotTitle": "Simpel løsning",
+    "matchedLotDeadline": "2051-08-17",
+    "lotStatus": "open",
+    "matchedEvidence": [
+      "[Procedure Specs] \"…nelle områder: 1. Applikationer - 1 Customer Experience and Relationship Management (CRM) - 2 Enterprise Resource Planning (ERP) - 3 Supply Chain Management (SCM) - 4 Project and Portfolio Management - 5 E-mail and Authoring - 6…\""
+    ],
+    "evidenceSources": [
+      "Procedure Specs"
+    ],
+    "documentsScanned": 0,
+    "documentScanNote": "Analyzed complete official portal notice, open lots & specs.",
+    "title": "Dynamic Purchasing System for Standard Software and Related Services (02.06)",
+    "originalTitle": "02.06 Standardsoftware (2026)",
+    "deadline": "2051-08-17",
+    "isOpen": true,
+    "englishTitle": "Dynamic Purchasing System for Standard Software and Related Services (02.06)",
+    "buyerDemand": "The buyer has established a dynamic purchasing system to acquire commercial off-the-shelf standard software and related services including CRM implementation, support, and configuration. Public bodies and municipal IT service organisations can procure CRM and application solutions through this framework.",
+    "workType": "crm_implementation",
+    "fitScore": 7,
+    "eligibilityRisk": "medium",
+    "remoteOk": null,
+    "estimatedValue": "DKK 95530000k",
+    "bidVerdict": "Check Eligibility",
+    "qualificationReason": "This matches our CRM implementation focus as Procedure Specs explicitly list Customer Experience and Relationship Management (CRM) as an in-scope functional software area."
   },
   {
     "id": "SERP-aHR0cHM6Ly95",
-    "firstSeenAt": "2026-12-30 05:13 UTC",
-    "lastSeenAt": "2026-12-31 10:40 UTC",
+    "firstSeenAt": "2026-12-31 11:09 UTC",
+    "lastSeenAt": "2026-12-31 11:09 UTC",
     "source": "SerpAPI Global Search",
     "url": "https://youngfarmers.org/2026/12/salesforce-rfp/",
     "documentUrls": [
@@ -138,12 +1891,11 @@
       "Salesforce integrations and APIs",
       "Salesforce automation and AI solutions"
     ],
-    "requirementSummary": "[OPEN · Check Portal] Salesforce Support Services for National Young Farmers Coalition — The buyer seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for Development and National Organizing teams. The work involves ongoing maintenance, troubleshooting reports/automations, and completing Quorum and QuickBooks integrations.",
+    "requirementSummary": "[OPEN · Active Bidding] Salesforce Support and Customization for National Young Farmers Coalition — The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend its Salesforce instance for Development and National Organizing teams, including QuickBooks and Quorum integrations and automation builds.",
     "requirementBullets": [
-      "Provide ongoing Salesforce maintenance including monthly contact deduplication, bulk uploads, and layout management",
-      "Troubleshoot and fix broken reports, dashboards, and automations",
-      "Integrate Quorum engagement data and build QuickBooks payment and invoice syncing workflows",
-      "Create automated processes for generating acknowledgment letters from opportunity stage changes"
+      "Perform ongoing Salesforce maintenance including monthly contact deduplication, bulk uploads, and layout cleanups.",
+      "Execute a one-time QuickBooks and Salesforce integration to sync payments, invoices, and financial fields.",
+      "Build automated acknowledgment letter generation triggered by opportunity stage changes and file copies to Dropbox."
     ],
     "matchedLotDeadline": "",
     "lotStatus": "open",
@@ -160,18 +1912,18 @@
     ],
     "documentsScanned": 1,
     "documentScanNote": "Scanned 1 complete public tender document(s) + lots & specs.",
-    "title": "Salesforce Support Services for National Young Farmers Coalition",
+    "title": "Salesforce Support and Customization for National Young Farmers Coalition",
     "originalTitle": "Request for Proposals: Salesforce Support for the National ...",
     "deadline": "",
     "isOpen": true,
-    "englishTitle": "Salesforce Support Services for National Young Farmers Coalition",
-    "buyerDemand": "The buyer seeks a contractor to maintain, troubleshoot, and extend their Salesforce instance for Development and National Organizing teams. The work involves ongoing maintenance, troubleshooting reports/automations, and completing Quorum and QuickBooks integrations.",
+    "englishTitle": "Salesforce Support and Customization for National Young Farmers Coalition",
+    "buyerDemand": "The National Young Farmers Coalition seeks a contractor to maintain, troubleshoot, and extend its Salesforce instance for Development and National Organizing teams, including QuickBooks and Quorum integrations and automation builds.",
     "workType": "salesforce",
     "fitScore": 9,
     "eligibilityRisk": "low",
     "remoteOk": true,
     "estimatedValue": "USD 10k",
     "bidVerdict": "Recommended Bid",
-    "qualificationReason": "Matched via notice and RFP documentation requesting ongoing Salesforce support, maintenance, and integrations."
+    "qualificationReason": "Direct RFP for ongoing Salesforce maintenance, troubleshooting, and integration builds."
   }
 ]

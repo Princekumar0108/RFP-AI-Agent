@@ -1057,7 +1057,7 @@ export function GoogleSheetsCard({
                 will have <span className="font-mono">Last Seen At</span> updated in place.
               </li>
               {pendingPreview.needsHeader && (
-                <li>• Column headers (11 columns) will be written to Row 1.</li>
+                <li>• Column headers (12 columns including Fit Score) will be written to Row 1.</li>
               )}
             </ul>
 

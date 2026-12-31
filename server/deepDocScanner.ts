@@ -3,13 +3,19 @@ import net from 'node:net';
 import JSZip from 'jszip';
 import { extractText } from 'unpdf';
 import type { SearchKeyword, TenderLotInfo } from './types.js';
-import { detectExplicitPlatform, parseFlexibleDateYmd, stripHtml } from './types.js';
+import {
+  detectExplicitPlatform,
+  EXPLICIT_CRM_RE,
+  EXPLICIT_WEB_RE,
+  parseFlexibleDateYmd,
+  stripHtml,
+} from './types.js';
 
 const DOC_USER_AGENT = 'TenderScout-RFP-Agent/3.0';
 const MAX_DOC_BYTES = 8 * 1024 * 1024; // 8 MB safety limit per document
-const MAX_DOCS_PER_CANDIDATE = 3;
-const DOC_TIMEOUT_MS = 10_000;
-const CANDIDATE_DOC_BUDGET_MS = 16_000;
+const MAX_DOCS_PER_CANDIDATE = 2;
+const DOC_TIMEOUT_MS = 6_000;
+const CANDIDATE_DOC_BUDGET_MS = 9_000;
 
 export interface EvidenceSection {
   label: string;
@@ -22,6 +28,8 @@ export interface EvidenceMatchResult {
   matchedEvidence: string[];
   explicitSalesforce: boolean;
   explicitHubspot: boolean;
+  explicitCrm: boolean;
+  explicitWebDesign: boolean;
 }
 
 export interface DeepDocScanResult {
@@ -46,6 +54,15 @@ const STRONG_HS_PATTERNS = [
   /\bhubspot\b/i,
   /\bhub\s*spot\b/i,
   /\b(sales|marketing|service|operations|content)\s+hub\b/i,
+];
+
+const STRONG_CRM_PATTERNS = [
+  EXPLICIT_CRM_RE,
+  /\bcrm\b/i,
+];
+
+const STRONG_WEB_PATTERNS = [
+  EXPLICIT_WEB_RE,
 ];
 
 function isPrivateIpAddress(ip: string): boolean {
@@ -352,9 +369,18 @@ export function findPlatformEvidenceSnippets(
   const matchedEvidence: string[] = [];
   let explicitSalesforce = false;
   let explicitHubspot = false;
+  let explicitCrm = false;
+  let explicitWebDesign = false;
 
   const checkSf = allowedKeywords.includes('Salesforce');
   const checkHs = allowedKeywords.includes('HubSpot');
+  const checkCrm =
+    allowedKeywords.includes('CRM implementation') || allowedKeywords.includes('CRM platform');
+  const checkWeb =
+    allowedKeywords.includes('website design') ||
+    allowedKeywords.includes('website redesign') ||
+    allowedKeywords.includes('website development') ||
+    allowedKeywords.includes('web design services');
 
   const seenSnippets = new Set<string>();
 
@@ -365,11 +391,15 @@ export function findPlatformEvidenceSnippets(
     const detected = detectExplicitPlatform(sec.label, clean);
     const hasSfRaw = checkSf && detected.salesforce;
     const hasHsRaw = checkHs && detected.hubspot;
+    const hasCrmRaw = checkCrm && detected.crmPlatform;
+    const hasWebRaw = checkWeb && detected.webDesign;
 
-    if (!hasSfRaw && !hasHsRaw) continue;
+    if (!hasSfRaw && !hasHsRaw && !hasCrmRaw && !hasWebRaw) continue;
 
     if (hasSfRaw) explicitSalesforce = true;
     if (hasHsRaw) explicitHubspot = true;
+    if (hasCrmRaw) explicitCrm = true;
+    if (hasWebRaw) explicitWebDesign = true;
 
     if (!evidenceSources.includes(sec.label)) {
       evidenceSources.push(sec.label);
@@ -378,6 +408,8 @@ export function findPlatformEvidenceSnippets(
     const patternsToScan: RegExp[] = [];
     if (hasSfRaw) patternsToScan.push(...STRONG_SF_PATTERNS);
     if (hasHsRaw) patternsToScan.push(...STRONG_HS_PATTERNS);
+    if (hasCrmRaw) patternsToScan.push(...STRONG_CRM_PATTERNS);
+    if (hasWebRaw) patternsToScan.push(...STRONG_WEB_PATTERNS);
 
     let capturedForSection = 0;
     for (const pat of patternsToScan) {
@@ -400,6 +432,16 @@ export function findPlatformEvidenceSnippets(
   const matchedKeywords: SearchKeyword[] = [];
   if (explicitSalesforce) matchedKeywords.push('Salesforce');
   if (explicitHubspot) matchedKeywords.push('HubSpot');
+  if (explicitCrm) {
+    if (allowedKeywords.includes('CRM implementation')) matchedKeywords.push('CRM implementation');
+    if (allowedKeywords.includes('CRM platform')) matchedKeywords.push('CRM platform');
+  }
+  if (explicitWebDesign) {
+    if (allowedKeywords.includes('website design')) matchedKeywords.push('website design');
+    if (allowedKeywords.includes('website redesign')) matchedKeywords.push('website redesign');
+    if (allowedKeywords.includes('website development')) matchedKeywords.push('website development');
+    if (allowedKeywords.includes('web design services')) matchedKeywords.push('web design services');
+  }
 
   return {
     matchedKeywords,
@@ -407,6 +449,8 @@ export function findPlatformEvidenceSnippets(
     matchedEvidence,
     explicitSalesforce,
     explicitHubspot,
+    explicitCrm,
+    explicitWebDesign,
   };
 }
 

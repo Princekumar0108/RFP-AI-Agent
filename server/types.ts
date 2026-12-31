@@ -2,7 +2,8 @@ export type PlatformTag =
   | 'Salesforce'
   | 'HubSpot'
   | 'Salesforce & HubSpot'
-  | 'CRM Platform';
+  | 'CRM Platform'
+  | 'Web Design';
 
 export type FetchKeywordMode = 'both' | 'salesforce' | 'hubspot' | 'all';
 export type FetchWindowMode = 'open' | '90d' | '180d';
@@ -19,6 +20,7 @@ export type WorkType =
   | 'salesforce'
   | 'hubspot'
   | 'crm_implementation'
+  | 'web_design'
   | 'not_relevant';
 export type EligibilityRisk = 'low' | 'medium' | 'high';
 export type BidVerdict = 'Recommended Bid' | 'Check Eligibility' | 'Low Demand / Skip';
@@ -60,6 +62,14 @@ export const ALLOWED_CRM_SERVICES = [
   'CRM integrations and APIs',
   'CRM migration and modernization',
   'CRM maintenance and support',
+] as const;
+
+export const ALLOWED_WEB_SERVICES = [
+  'Website design and UX/UI',
+  'Website redesign and modernization',
+  'Website development and CMS build',
+  'Web design services and accessibility',
+  'Website maintenance and support',
 ] as const;
 
 export interface TenderLotInfo {
@@ -240,11 +250,17 @@ const MIGRATING_OFF_SF_HS_RE =
 const STAFFING_FRAMEWORK_TITLE_RE =
   /\b(inhuren ict-personeel|temporary staff|staffing agency|recruitment services|personnel hiring|temp staffing|interim staffing|resource augmentation framework)\b/i;
 
-const EXPLICIT_CRM_RE =
-  /\b(crm implementation|crm platform|crm solution|crm software|customer relationship management|crm system|crm deployment|crm migration|crm integration|crm maintenance|gestion de la relation client|relation client|relation usager|logiciel crm|crm-system)\b/i;
+export const EXPLICIT_CRM_RE =
+  /\b(crm\s+implementation|crm\s+platform|crm\s+solution|crm\s+software|customer\s+relationship\s+management|crm\s+system|crm\s+deployment|crm\s+migration|crm\s+integration|crm\s+maintenance|crm\s+modernization|crm\s+crm|gestion\s+de\s+la\s+relation\s+client|relation\s+client|relation\s+usager|logiciel\s+crm|outil\s+crm|syst[èe]me\s+crm|crm-system|kundenmanagement|relaci[oó]n\s+con\s+clientes|sistema\s+crm)\b/i;
+
+export const EXPLICIT_WEB_RE =
+  /\b(web\s*site\s+(design|redesign|re-design|development|build|rebuild|moderni[sz]ation|refresh|overhaul|revamp|cms)|web\s+design\s+services?|web\s+design|web\s+redesign|web\s+development|corporate\s+website|public\s+website|new\s+website|web\s+portal\s+(design|redesign|development)|refonte\s+(?:de\s+|du\s+)?site\s+(?:web|internet)|cr[eé]ation\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet)|conception\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet)|d[eé]veloppement\s+(?:de\s+|d'un\s+)?site\s+(?:web|internet)|site\s+internet|site\s+web|dise[ñn]o\s+(?:de\s+)?(?:sitio|p[aá]gina)?\s*web|redise[ñn]o\s+(?:de\s+)?(?:sitio|p[aá]gina)?\s*web|desarrollo\s+(?:de\s+)?(?:sitio|p[aá]gina)?\s*web|webdesign|web-design|website[- ]relaunch|neugestaltung\s+(?:der\s+|einer\s+)?website|erstellung\s+(?:der\s+|einer\s+)?website|website[- ]entwicklung|webentwicklung|internetauftritt|webauftritt|ontwerp\s+(?:van\s+)?website|herontwerp\s+website|website\s+bouwen|progettazione\s+sito\s+web|sviluppo\s+sito\s+web|realizzazione\s+sito\s+web|restyling\s+sito|desenvolvimento\s+de\s+site|cria[çc][ãa]o\s+de\s+site)\b/i;
+
+const NON_SOFTWARE_CRM_RE =
+  /\b(certified reference material|crew resource management|cultural resource management|clinical research management|credit risk management|crm\s+training\s+for\s+pilots|cockpit resource management)\b/i;
 
 const AWARD_NOTICE_RE =
-  /\b(contract award|award notice|awarded|attribution de march[eé]|avis d'attribution|adjudicaci[oó]n|adjudicado|gegunde opdracht|vergabe|vergebener auftrag|contrat attribu[eé]|concluded contract|contract result|award decision|notice of award|result of competition|call-off award|contract awarded)\b/i;
+  /\b(contract award|award notice|awarded|attribution de march[eé]|avis d'attribution|adjudicaci[oó]n|adjudicado|gegunde opdracht|vergabe\b|vergebener auftrag|contrat attribu[eé]|concluded contract|contract result|award decision|notice of award|result of competition|call-off award|contract awarded|selected vendor|winner announced)\b/i;
 
 export function isAwardOrClosedTender(
   title: string,
@@ -255,10 +271,13 @@ export function isAwardOrClosedTender(
 ): boolean {
   if (AWARD_NOTICE_RE.test(title)) return true;
   if (
-    /\b(can|award|contract[-_]award|attribution|adjudication|result|direct[-_]award|abandonment|cancelled|canceled)\b/i.test(
+    /\b(can|award|contract[-_]award|attribution|adjudication|result|direct[-_]award|abandonment|cancelled|canceled|closed)\b/i.test(
       noticeType,
     )
   ) {
+    return true;
+  }
+  if (/\b(contract was awarded|has been awarded to|awarded contract value|total value of the procurement)\b/i.test(desc.slice(0, 800))) {
     return true;
   }
   if (todayIso && deadline && deadline < todayIso) {
@@ -270,7 +289,7 @@ export function isAwardOrClosedTender(
 export function detectExplicitPlatform(
   title: string,
   desc: string,
-): { salesforce: boolean; hubspot: boolean; crmPlatform: boolean } {
+): { salesforce: boolean; hubspot: boolean; crmPlatform: boolean; webDesign: boolean } {
   const combined = `${title} ${desc}`;
   const sfDirect = /\bsalesforce\b|\bmulesoft\b|\bagentforce\b|\bpardot\b|\bsfdc\b|\bforce\.com\b/i.test(
     combined,
@@ -280,12 +299,20 @@ export function detectExplicitPlatform(
   const hsDirect = /\bhubspot\b|\bhub\s*spot\b/i.test(combined);
   const hsHubWithContext =
     EXPLICIT_HUBSPOT_RE.test(combined) && /\bhubspot\b|\bcrm\b|\bmarketing automation\b/i.test(combined);
-  const crmDirect = EXPLICIT_CRM_RE.test(combined);
+  const crmDirect =
+    (EXPLICIT_CRM_RE.test(combined) ||
+      (/\bcrm\b/i.test(combined) &&
+        /\b(implement|platform|system|software|migration|integration|customization|modernization|solution|service|develop|support|maint)\b/i.test(
+          combined,
+        ))) &&
+    !NON_SOFTWARE_CRM_RE.test(combined);
+  const webDirect = EXPLICIT_WEB_RE.test(combined);
 
   return {
     salesforce: sfDirect || sfCloudWithContext,
     hubspot: hsDirect || hsHubWithContext,
     crmPlatform: crmDirect,
+    webDesign: webDirect,
   };
 }
 
@@ -319,6 +346,9 @@ export function isStaffingFrameworkOnly(title: string, desc: string): boolean {
   return !titleExplicit && !/\bsalesforce\s+(tma|implementation|migration|integration)\b/i.test(desc);
 }
 
+const WEB_DESIGN_ACTION_RE =
+  /\b(design|redesign|re-design|develop|development|build|rebuild|moderni[sz]|refresh|overhaul|revamp|cms|wordpress|drupal|webflow|ux|ui|accessibility|wcag|refonte|cr[eé]ation|conception|d[eé]veloppement|dise[ñn]o|redise[ñn]o|desarrollo|neugestaltung|erstellung|entwicklung|relaunch|ontwerp|herontwerp|bouwen|progettazione|sviluppo|realizzazione)\b/i;
+
 export function isGenuineKeywordMatch(
   title: string,
   desc: string,
@@ -331,19 +361,42 @@ export function isGenuineKeywordMatch(
     return false;
   }
 
-  const detected = detectExplicitPlatform(title, desc);
-  if (kw === 'Salesforce' && !detected.salesforce) return false;
-  if (kw === 'HubSpot' && !detected.hubspot) return false;
-  if ((kw === 'CRM implementation' || kw === 'CRM platform') && !detected.crmPlatform && !detected.salesforce && !detected.hubspot) {
+  // Reject unrelated physical/hardware/construction/training noise
+  if (
+    /\b(desktop computer|laptop computer|video camera|google maps api|colleague competency|grounds maintenance|grass cutting|catering services|cleaning services|hvac|plumbing|roadworks|vehicle fleet|solar panel|construction of|paving|roofing|janitorial|print(?:ing)? of brochures)\b/i.test(
+      title,
+    ) &&
+    !/\b(salesforce|hubspot|crm|website|site web|site internet)\b/i.test(title)
+  ) {
     return false;
   }
 
-  // Reject unrelated physical/hardware/training noise
+  const detected = detectExplicitPlatform(title, desc);
+  const isWebKw =
+    kw === 'website design' ||
+    kw === 'website redesign' ||
+    kw === 'website development' ||
+    kw === 'web design services';
+  const isCrmKw = kw === 'CRM implementation' || kw === 'CRM platform';
+
+  if (kw === 'Salesforce' && !detected.salesforce) return false;
+  if (kw === 'HubSpot' && !detected.hubspot) return false;
+  if (isCrmKw && !detected.crmPlatform && !detected.salesforce && !detected.hubspot) {
+    return false;
+  }
+  if (isWebKw && !detected.webDesign) {
+    return false;
+  }
+
+  // Ignore generic "digital transformation" tenders unless one of the 8 specific scopes is present
   if (
-    /\b(desktop computer|laptop computer|video camera|google maps api|colleague competency|grounds maintenance|grass cutting|catering services|cleaning services|hvac|plumbing|roadworks|vehicle fleet|solar panel)\b/i.test(
+    /\bdigital transformation\b|\btransformation num[eé]rique\b|\btransformaci[oó]n digital\b/i.test(
       title,
     ) &&
-    !/\b(salesforce|hubspot)\b/i.test(title)
+    !detected.salesforce &&
+    !detected.hubspot &&
+    !EXPLICIT_CRM_RE.test(combined) &&
+    !EXPLICIT_WEB_RE.test(combined)
   ) {
     return false;
   }
@@ -358,13 +411,13 @@ export function isGenuineKeywordMatch(
     return false;
   }
 
-  // Reject migrating away from Salesforce/HubSpot
-  if (isMigratingOffPlatform(title, desc)) {
+  // Reject migrating away from Salesforce/HubSpot (unless explicitly matching a CRM/Web rebuild)
+  if ((kw === 'Salesforce' || kw === 'HubSpot') && isMigratingOffPlatform(title, desc)) {
     return false;
   }
 
-  // Reject pure license resale with zero services
-  if (isPureLicenseOnly(title, desc)) {
+  // Reject pure license resale with zero services (apply to SaaS/CRM keywords)
+  if (!isWebKw && isPureLicenseOnly(title, desc)) {
     return false;
   }
 
@@ -373,13 +426,18 @@ export function isGenuineKeywordMatch(
     return false;
   }
 
-  if (kw === 'CRM implementation' || kw === 'CRM platform') {
+  if (isCrmKw) {
     return (
       SERVICE_INTENT_RE.test(combined) ||
-      /\b(crm implementation|crm platform|crm deployment|crm migration|crm integration)\b/i.test(
-        title,
+      /\b(crm implementation|crm platform|crm deployment|crm migration|crm integration|crm solution)\b/i.test(
+        combined,
       )
     );
+  }
+
+  if (isWebKw) {
+    if (EXPLICIT_WEB_RE.test(title)) return true;
+    return EXPLICIT_WEB_RE.test(desc) && WEB_DESIGN_ACTION_RE.test(combined);
   }
 
   // Require at least one explicit keyword directly in title OR genuine service intent in description

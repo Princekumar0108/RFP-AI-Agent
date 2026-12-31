@@ -18,10 +18,22 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GoogleSheetsCard, type GoogleWebhookStatus } from './components/GoogleSheetsCard';
 
-type PlatformTag = 'Salesforce' | 'HubSpot' | 'Salesforce & HubSpot';
-type KeywordMode = 'both' | 'salesforce' | 'hubspot';
+type PlatformTag =
+  | 'Salesforce'
+  | 'HubSpot'
+  | 'Salesforce & HubSpot'
+  | 'CRM Platform'
+  | 'Web Design';
+type KeywordMode = 'both' | 'all' | 'salesforce' | 'hubspot';
 type WindowMode = 'open';
-type FilterTab = 'recommended' | 'open' | 'Salesforce' | 'HubSpot' | 'all';
+type FilterTab =
+  | 'recommended'
+  | 'open'
+  | 'Salesforce'
+  | 'HubSpot'
+  | 'CRM Platform'
+  | 'Web Design'
+  | 'all';
 
 interface SimpleRfp {
   id: string;
@@ -53,7 +65,7 @@ interface SimpleRfp {
   isOpen: boolean;
   englishTitle?: string;
   buyerDemand?: string;
-  workType?: 'salesforce' | 'hubspot' | 'not_relevant';
+  workType?: 'salesforce' | 'hubspot' | 'crm_implementation' | 'web_design' | 'not_relevant';
   fitScore?: number;
   eligibilityRisk?: 'low' | 'medium' | 'high';
   remoteOk?: boolean | null;
@@ -126,6 +138,8 @@ interface StatusPayload {
     recommended?: number;
     salesforce: number;
     hubspot: number;
+    crmPlatform?: number;
+    webDesign?: number;
   };
   files: {
     excel: FileMeta;
@@ -394,6 +408,10 @@ export default function App() {
         if (!r.crmPlatform.includes('Salesforce')) return false;
       } else if (activeTab === 'HubSpot') {
         if (!r.crmPlatform.includes('HubSpot')) return false;
+      } else if (activeTab === 'CRM Platform') {
+        if (r.crmPlatform !== 'CRM Platform') return false;
+      } else if (activeTab === 'Web Design') {
+        if (r.crmPlatform !== 'Web Design') return false;
       }
 
       if (q) {
@@ -434,10 +452,10 @@ export default function App() {
             </div>
             <div className="min-w-0">
               <h1 className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
-                TenderScout — Salesforce &amp; HubSpot RFP Agent
+                TenderScout — Open RFP &amp; Tender Agent
               </h1>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                Strict 14-Service Filter (7 Salesforce · 7 HubSpot) · Official Portal Verification &amp; Google Sheets Sync
+                Salesforce · HubSpot · CRM Implementation &amp; Platform · Website Design, Redesign &amp; Development (Open Bidding Only)
               </p>
             </div>
           </div>
@@ -538,7 +556,7 @@ export default function App() {
           <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                2. Strict Salesforce &amp; HubSpot RFPs
+                2. Open Qualified RFPs (8 Topics)
               </span>
               <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             </div>
@@ -548,12 +566,18 @@ export default function App() {
                 / {status?.counts.open ?? 0} open
               </span>
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400 tabular-nums">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400 tabular-nums">
               <span className="font-semibold text-sky-700 dark:text-sky-400">
                 Salesforce: {status?.counts.salesforce ?? 0}
               </span>
               <span className="font-semibold text-orange-700 dark:text-orange-400">
                 HubSpot: {status?.counts.hubspot ?? 0}
+              </span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                CRM: {status?.counts.crmPlatform ?? 0}
+              </span>
+              <span className="font-semibold text-violet-700 dark:text-violet-400">
+                Web Design: {status?.counts.webDesign ?? 0}
               </span>
             </div>
           </div>
@@ -678,7 +702,7 @@ export default function App() {
                   htmlFor="kw-mode"
                   className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                 >
-                  Strict Platform Scope (Exact Services Only)
+                  Focused Keyword Scope (No Digital Transformation)
                 </label>
                 <select
                   id="kw-mode"
@@ -686,9 +710,9 @@ export default function App() {
                   onChange={(e) => setKeywordMode(e.target.value as KeywordMode)}
                   className="mt-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
-                  <option value="both">Salesforce &amp; HubSpot Only (14 Services)</option>
-                  <option value="salesforce">Salesforce Only (7 Services)</option>
-                  <option value="hubspot">HubSpot Only (7 Services)</option>
+                  <option value="both">All 8 Focus Topics (SF · HubSpot · CRM · Web Design)</option>
+                  <option value="salesforce">Salesforce Only</option>
+                  <option value="hubspot">HubSpot Only</option>
                 </select>
               </div>
 
@@ -914,7 +938,7 @@ export default function App() {
         <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
           <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
-              {(['recommended', 'open', 'Salesforce', 'HubSpot', 'all'] as FilterTab[]).map((tab) => {
+              {(['recommended', 'open', 'Salesforce', 'HubSpot', 'CRM Platform', 'Web Design', 'all'] as FilterTab[]).map((tab) => {
                 const active = activeTab === tab;
                 const tabCount =
                   tab === 'recommended'
@@ -925,7 +949,11 @@ export default function App() {
                         ? rfps.filter((r) => r.crmPlatform.includes('Salesforce')).length
                         : tab === 'HubSpot'
                           ? rfps.filter((r) => r.crmPlatform.includes('HubSpot')).length
-                          : rfps.length;
+                          : tab === 'CRM Platform'
+                            ? rfps.filter((r) => r.crmPlatform === 'CRM Platform').length
+                            : tab === 'Web Design'
+                              ? rfps.filter((r) => r.crmPlatform === 'Web Design').length
+                              : rfps.length;
 
                 const label =
                   tab === 'recommended'
@@ -1004,7 +1032,11 @@ export default function App() {
                         ? 'text-sky-700 dark:text-sky-400'
                         : rfp.crmPlatform === 'HubSpot'
                           ? 'text-orange-700 dark:text-orange-400'
-                          : 'text-indigo-700 dark:text-indigo-400';
+                          : rfp.crmPlatform === 'CRM Platform'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : rfp.crmPlatform === 'Web Design'
+                              ? 'text-violet-700 dark:text-violet-400'
+                              : 'text-indigo-700 dark:text-indigo-400';
 
                     const displayTitle = rfp.englishTitle || rfp.title || rfp.id;
 

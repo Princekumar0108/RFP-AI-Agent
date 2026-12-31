@@ -10,6 +10,7 @@ export interface SimpleRfpRow {
   crmPlatform: string;
   serviceScope: string;
   requirementSummary: string;
+  fitScore?: number;
 }
 
 export interface SheetTabInfo {
@@ -46,6 +47,7 @@ export const SHEET_HEADERS = [
   'CRM Platform',
   'Service Scope',
   'Requirement Summary',
+  'Fit Score',
 ];
 
 export class AuthExpiredError extends Error {
@@ -132,7 +134,7 @@ export async function fetchSpreadsheetMetadata(
 
 export async function createRfpSpreadsheet(
   token: string,
-  title = 'Salesforce & HubSpot RFPs',
+  title = 'TenderScout — Open RFPs',
 ): Promise<SpreadsheetMeta> {
   const tabTitle = 'RFPs';
   const created = await sheetsFetch<{
@@ -159,7 +161,7 @@ export async function createRfpSpreadsheet(
   const createdSheetId = created.sheets?.[0]?.properties?.sheetId ?? 0;
   const actualTabTitle = created.sheets?.[0]?.properties?.title || tabTitle;
 
-  const headerRange = `${quoteSheetName(actualTabTitle)}!A1:K1`;
+  const headerRange = `${quoteSheetName(actualTabTitle)}!A1:L1`;
   await sheetsFetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
       spreadsheetId,
@@ -211,7 +213,7 @@ export async function previewSheetSync(
   sheetTitle: string,
   rfps: SimpleRfpRow[],
 ): Promise<SheetSyncPreview> {
-  const range = `${quoteSheetName(sheetTitle)}!A1:K`;
+  const range = `${quoteSheetName(sheetTitle)}!A1:L`;
   const data = await sheetsFetch<{ values?: string[][] }>(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
       meta.spreadsheetId,
@@ -223,7 +225,8 @@ export async function previewSheetSync(
   const headerRow = existingValues[0] || [];
   const needsHeader =
     existingValues.length === 0 ||
-    String(headerRow[0] || '').trim().toLowerCase() !== 'rfp id';
+    String(headerRow[0] || '').trim().toLowerCase() !== 'rfp id' ||
+    String(headerRow[11] || '').trim().toLowerCase() !== 'fit score';
 
   const existingById = new Map<string, { rowNumber: number; firstSeenAt: string }>();
   const startIdx = needsHeader ? 0 : 1;
@@ -244,6 +247,7 @@ export async function previewSheetSync(
   for (const rfp of rfps) {
     const existing = existingById.get(rfp.id);
     const firstSeen = existing?.firstSeenAt || rfp.firstSeenAt;
+    const scoreVal = rfp.fitScore != null ? `${rfp.fitScore}/10 Fit` : '9/10 Fit';
     const rowCells = [
       rfp.id,
       firstSeen,
@@ -256,6 +260,7 @@ export async function previewSheetSync(
       rfp.crmPlatform,
       rfp.serviceScope,
       rfp.requirementSummary,
+      scoreVal,
     ];
 
     if (existing) {
@@ -427,7 +432,7 @@ export async function executeSheetSync(
   const quoted = quoteSheetName(preview.sheetTitle);
 
   if (preview.needsHeader) {
-    const headerRange = `${quoted}!A1:K1`;
+    const headerRange = `${quoted}!A1:L1`;
     await sheetsFetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
         preview.spreadsheetId,
@@ -451,7 +456,7 @@ export async function executeSheetSync(
         body: JSON.stringify({
           valueInputOption: 'USER_ENTERED',
           data: preview.updates.map((u) => ({
-            range: `${quoted}!A${u.rowNumber}:K${u.rowNumber}`,
+            range: `${quoted}!A${u.rowNumber}:L${u.rowNumber}`,
             values: [u.values],
           })),
         }),
@@ -460,7 +465,7 @@ export async function executeSheetSync(
   }
 
   if (preview.appends.length > 0) {
-    const appendRange = `${quoted}!A:K`;
+    const appendRange = `${quoted}!A:L`;
     await sheetsFetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
         preview.spreadsheetId,

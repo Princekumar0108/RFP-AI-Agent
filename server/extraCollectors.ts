@@ -84,18 +84,21 @@ function extractUrlsFromText(raw: string): string[] {
 
 function buildSearchTermsForMode(keywordMode: FetchKeywordMode): string[] {
   if (keywordMode === 'salesforce') {
-    return ['Salesforce', 'CRM implementation', 'CRM platform', 'MuleSoft', 'Agentforce'];
+    return ['Salesforce', 'MuleSoft', 'Agentforce'];
   }
   if (keywordMode === 'hubspot') {
-    return ['HubSpot', 'CRM implementation', 'CRM platform'];
+    return ['HubSpot'];
   }
   return [
     'Salesforce',
     'HubSpot',
     'CRM implementation',
     'CRM platform',
-    'MuleSoft',
-    'Agentforce',
+    'website design',
+    'website redesign',
+    'website development',
+    'web design services',
+    'CRM',
   ];
 }
 
@@ -559,7 +562,7 @@ export async function collectSamGov(
 }
 
 const NON_TENDER_HOST_RE =
-  /(^|\.)(youtube\.com|youtu\.be|linkedin\.com|facebook\.com|instagram\.com|x\.com|twitter\.com|reddit\.com|wikipedia\.org|medium\.com|trailhead\.salesforce\.com|help\.salesforce\.com|developer\.salesforce\.com|salesforce\.com|knowledge\.hubspot\.com|community\.hubspot\.com|hubspot\.com|g2\.com|capterra\.com|glassdoor\.com|indeed\.com|upwork\.com|fiverr\.com|clutch\.co|gartner\.com)$/i;
+  /(^|\.)(youtube\.com|youtu\.be|tiktok\.com|pinterest\.com|linkedin\.com|facebook\.com|instagram\.com|x\.com|twitter\.com|reddit\.com|wikipedia\.org|medium\.com|trailhead\.salesforce\.com|help\.salesforce\.com|developer\.salesforce\.com|salesforce\.com|knowledge\.hubspot\.com|community\.hubspot\.com|hubspot\.com|g2\.com|capterra\.com|glassdoor\.com|indeed\.com|upwork\.com|fiverr\.com|clutch\.co|gartner\.com|kpmg\.com|accenture\.com|deloitte\.com|pwc\.com|ey\.com|capgemini\.com|infosys\.com|tcs\.com|wipro\.com|cognizant\.com)$/i;
 
 function isLikelyTenderSearchUrl(rawUrl: string): boolean {
   try {
@@ -567,6 +570,7 @@ function isLikelyTenderSearchUrl(rawUrl: string): boolean {
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
     const host = parsed.hostname.toLowerCase();
     if (NON_TENDER_HOST_RE.test(host)) return false;
+    if (/\/(partnerships|alliances|case-studies)\//i.test(parsed.pathname)) return false;
     return true;
   } catch {
     return false;
@@ -628,19 +632,33 @@ async function collectGoogleGroundedSearch(
 
   const today = formatDateYmd(new Date());
   const prompts: Array<{ label: string; platform: string; prompt: string }> = [];
-  if (keywordMode === 'both' || keywordMode === 'salesforce') {
+  if (keywordMode === 'both' || keywordMode === 'all' || keywordMode === 'salesforce') {
     prompts.push({
       label: 'Salesforce',
       platform: 'Salesforce',
-      prompt: `Search the web for currently OPEN public tenders and RFPs (submission deadline on or after ${today}) explicitly requesting Salesforce services (implementation, customization, development, administration, integration, APIs, migration, maintenance/TMA, support, automation, or AI). Prioritize official portals including India (gem.gov.in, eprocure.gov.in), UAE (esupply.dubai.gov.ae), UNGM (ungm.org), Australia, UK, US, EU, and open non-profit/enterprise RFP pages. Return a concise bulleted list of ONLY genuine open RFP/tender pages you found via search, including title, organization, and deadline if stated. Do not include blog posts, job listings, or closed tenders.`,
+      prompt: `Search the web for currently OPEN public tenders and RFPs (submission deadline on or after ${today}) explicitly requesting Salesforce services (implementation, customization, development, administration, integration, APIs, migration, maintenance/TMA, support, automation, or AI). Prioritize official portals including India (gem.gov.in, eprocure.gov.in), UAE (esupply.dubai.gov.ae), UNGM (ungm.org), Australia, UK, US, EU, and open non-profit/enterprise RFP pages. Return ONLY genuine open RFP/tender pages, no contract awards or blog templates.`,
     });
   }
-  if (keywordMode === 'both' || keywordMode === 'hubspot') {
+  if (keywordMode === 'both' || keywordMode === 'all' || keywordMode === 'hubspot') {
     prompts.push({
       label: 'HubSpot',
       platform: 'HubSpot',
-      prompt: `Search the web for currently OPEN public tenders and RFPs (submission deadline on or after ${today}) explicitly requesting HubSpot services (implementation, onboarding, CRM development, customization, integrations, APIs, migration, workflows, automation, maintenance, support, or AI). Prioritize official portals including India (gem.gov.in, eprocure.gov.in), UAE (esupply.dubai.gov.ae), UNGM (ungm.org), Australia, UK, US, EU, and open non-profit/enterprise RFP pages. Return a concise bulleted list of ONLY genuine open RFP/tender pages you found via search, including title, organization, and deadline if stated. Do not include blog posts, job listings, or closed tenders.`,
+      prompt: `Search the web for currently OPEN public tenders and RFPs (submission deadline on or after ${today}) explicitly requesting HubSpot services (implementation, onboarding, CRM development, customization, integrations, APIs, migration, workflows, automation, maintenance, support, or AI). Prioritize official portals including India (gem.gov.in, eprocure.gov.in), UAE (esupply.dubai.gov.ae), UNGM (ungm.org), Australia, UK, US, EU, and open non-profit/enterprise RFP pages. Return ONLY genuine open RFP/tender pages, no contract awards or blog templates.`,
     });
+  }
+  if (keywordMode === 'both' || keywordMode === 'all') {
+    prompts.push(
+      {
+        label: 'CRM implementation',
+        platform: 'CRM implementation',
+        prompt: `Search the web for currently OPEN public tenders and RFPs (submission deadline on or after ${today}) explicitly requesting "CRM implementation" or "CRM platform" deployment/integration/migration. Ignore generic "digital transformation" strategy tenders and ignore contract awards.`,
+      },
+      {
+        label: 'website redesign',
+        platform: 'website redesign',
+        prompt: `Search the web for currently OPEN RFPs and tenders (submission deadline on or after ${today}) explicitly requesting "website design", "website redesign", "website development", or "web design services" from municipalities, nonprofits, universities, UN agencies, or governments. Ignore contract awards and blog templates.`,
+      },
+    );
   }
 
   const byUrl = new Map<string, RawCandidate>();
@@ -769,44 +787,58 @@ export async function collectSerpSearch(
   }
 
   const queries: Array<{ q: string; source: string; country: string }> = [];
-  if (keywordMode === 'both' || keywordMode === 'salesforce') {
+  if (keywordMode === 'both' || keywordMode === 'all' || keywordMode === 'salesforce') {
     queries.push({
-      q: `("Salesforce" OR "MuleSoft" OR "Agentforce") ("request for proposal" OR "RFP" OR "invitation to tender" OR "solicitation") (implementation OR customization OR integration OR migration OR support OR maintenance OR development OR AI OR automation)`,
+      q: `("Salesforce" OR "MuleSoft" OR "Agentforce") ("request for proposal" OR "RFP" OR "invitation to tender" OR "solicitation") (implementation OR customization OR integration OR migration OR support OR maintenance OR development OR AI OR automation) -"contract award" -"awarded"`,
       source: 'SerpAPI Global Search',
       country: 'Global',
     });
   }
-  if (keywordMode === 'both' || keywordMode === 'hubspot') {
+  if (keywordMode === 'both' || keywordMode === 'all' || keywordMode === 'hubspot') {
     queries.push({
-      q: `"HubSpot" ("request for proposal" OR "RFP" OR "invitation to tender" OR "solicitation" OR "call for proposals") (implementation OR onboarding OR CRM OR integration OR migration OR workflow OR automation OR support OR AI)`,
+      q: `"HubSpot" ("request for proposal" OR "RFP" OR "invitation to tender" OR "solicitation" OR "call for proposals") (implementation OR onboarding OR CRM OR integration OR migration OR workflow OR automation OR support OR AI) -"contract award" -"awarded"`,
       source: 'SerpAPI Global Search',
       country: 'Global',
     });
   }
-  queries.push({
-    q: `("CRM implementation" OR "CRM platform") ("request for proposal" OR "RFP" OR "invitation to tender" OR "solicitation") (implementation OR customization OR integration OR migration OR support)`,
-    source: 'SerpAPI Global CRM Search',
-    country: 'Global',
-  });
+  if (keywordMode === 'both' || keywordMode === 'all') {
+    queries.push(
+      {
+        q: `("CRM implementation" OR "CRM platform") ("request for proposal" OR "RFP" OR "invitation to tender" OR "solicitation") -"digital transformation" -"contract award" -"awarded"`,
+        source: 'SerpAPI Global CRM Search',
+        country: 'Global',
+      },
+      {
+        q: `("website design" OR "website redesign" OR "website development" OR "web design services") ("request for proposal" OR "RFP" OR "invitation to tender" OR "call for proposals") -"rfp template" -"contract award" -"awarded"`,
+        source: 'SerpAPI Global Web Design Search',
+        country: 'Global',
+      },
+      {
+        q: `("refonte site internet" OR "création site web" OR "desarrollo sitio web" OR "diseño web" OR "Website Relaunch" OR "Webdesign") ("appel d'offres" OR "licitación" OR "Ausschreibung" OR "RFP" OR "tender") -"attribution" -"awarded"`,
+        source: 'SerpAPI Multilingual Search',
+        country: 'Global (Multi-Lang)',
+      },
+    );
+  }
   const kwOr =
     keywordMode === 'salesforce'
       ? '("Salesforce" OR "MuleSoft" OR "Agentforce")'
       : keywordMode === 'hubspot'
         ? '"HubSpot"'
-        : '("Salesforce" OR "HubSpot" OR "CRM implementation" OR "CRM platform")';
+        : '("Salesforce" OR "HubSpot" OR "CRM implementation" OR "CRM platform" OR "website design" OR "website redesign" OR "website development" OR "web design services")';
   queries.push(
     {
-      q: `(site:gem.gov.in OR site:eprocure.gov.in) ${kwOr} tender`,
+      q: `(site:gem.gov.in OR site:eprocure.gov.in) ${kwOr} tender -"award"`,
       source: 'SerpAPI India Portals (GeM / CPPP)',
       country: 'India',
     },
     {
-      q: `(site:esupply.dubai.gov.ae OR site:dubaipulse.gov.ae OR site:ungm.org) ${kwOr}`,
+      q: `(site:esupply.dubai.gov.ae OR site:dubaipulse.gov.ae OR site:ungm.org) ${kwOr} -"award"`,
       source: 'SerpAPI UAE & UNGM Portals',
       country: 'UAE / UN',
     },
     {
-      q: `(site:tenders.gov.au OR site:tenders.nsw.gov.au OR site:tenders.vic.gov.au OR site:canadabuys.canada.ca OR site:merx.com) ${kwOr}`,
+      q: `(site:tenders.gov.au OR site:tenders.nsw.gov.au OR site:tenders.vic.gov.au OR site:canadabuys.canada.ca OR site:merx.com) ${kwOr} -"award"`,
       source: 'SerpAPI Australia & Canada Portals',
       country: 'AU / CA',
     },
@@ -1213,6 +1245,21 @@ export async function collectSimapCh(
     queries.push({ search: 'HubSpot', lang: 'fr', kws: ['HubSpot'] });
     queries.push({ search: 'HubSpot', lang: 'en', kws: ['HubSpot'] });
   }
+  if (keywords.includes('CRM implementation') || keywords.includes('CRM platform')) {
+    queries.push({ search: 'CRM', lang: 'de', kws: ['CRM implementation', 'CRM platform'] });
+    queries.push({ search: 'CRM', lang: 'fr', kws: ['CRM implementation', 'CRM platform'] });
+    queries.push({ search: 'CRM', lang: 'en', kws: ['CRM implementation', 'CRM platform'] });
+  }
+  if (
+    keywords.includes('website design') ||
+    keywords.includes('website redesign') ||
+    keywords.includes('website development') ||
+    keywords.includes('web design services')
+  ) {
+    queries.push({ search: 'Website', lang: 'de', kws: ['website design', 'website development'] });
+    queries.push({ search: 'site web', lang: 'fr', kws: ['website design', 'website development'] });
+    queries.push({ search: 'website', lang: 'en', kws: ['website design', 'website development'] });
+  }
 
   try {
     const seenProjectPubs = new Map<
@@ -1367,6 +1414,19 @@ export async function collectColombiaSecop(
   }
   if (keywords.includes('HubSpot')) {
     terms.push({ word: 'HUBSPOT', kw: 'HubSpot' });
+  }
+  if (keywords.includes('CRM implementation') || keywords.includes('CRM platform')) {
+    terms.push({ word: 'CRM', kw: 'CRM platform' });
+  }
+  if (
+    keywords.includes('website design') ||
+    keywords.includes('website redesign') ||
+    keywords.includes('website development') ||
+    keywords.includes('web design services')
+  ) {
+    terms.push({ word: 'SITIO WEB', kw: 'website development' });
+    terms.push({ word: 'PAGINA WEB', kw: 'website design' });
+    terms.push({ word: 'DESARROLLO WEB', kw: 'website development' });
   }
 
   try {

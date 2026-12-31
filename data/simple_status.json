@@ -1,29 +1,29 @@
 {
-  "apiName": "Strict Salesforce & HubSpot RFPs · 14 Services",
+  "apiName": "Focused RFP Agent · SF, HubSpot, CRM & Web Design",
   "apiUrl": "https://api.ted.europa.eu/v3/notices/search",
   "apiStatus": "working",
   "lastHttpStatus": 200,
-  "lastCheckedAt": "2026-12-31T10:40:16.577Z",
+  "lastCheckedAt": "2026-12-31T11:09:30.088Z",
   "lastError": null,
   "lastKeywordMode": "both",
   "lastWindowMode": "open",
-  "lastFetchedCount": 11,
-  "lastAddedCount": 0,
+  "lastFetchedCount": 65,
+  "lastAddedCount": 33,
   "googleWebhookUrl": "https://script.google.com/macros/s/AKfycbxWUNgKHGksp80KDJf6MF7THk6D1E9s4G0pbzvp3WU_pkXIbaWWyz-W8w4IVwO8CLYh/exec",
-  "lastWebhookSyncAt": "2026-12-31T10:41:13.384Z",
+  "lastWebhookSyncAt": "2026-12-31T11:13:01.190Z",
   "lastWebhookError": null,
-  "lastWebhookSummary": "Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (10 total in Google Sheet).",
+  "lastWebhookSummary": "Synced 33 open RFP(s) — appended 30 new, refreshed 3 existing (33 total in Google Sheet). (Synced in 11-column mode for your current Apps Script — redeploy updated Code.gs once to put Fit Score into its own Col L.)",
   "googleSheetUrl": "https://docs.google.com/spreadsheets/d/1mANRLJzbt4Yy2jW79dMckyYbX0VAjxrufe0s3gbwL-k/edit",
   "apiSources": [
     {
       "id": "ted-eu",
       "name": "TED EU Official API v3",
-      "region": "Europe (EU + EEA · SF/HS Only)",
+      "region": "Europe (EU + EEA · Multilingual · 8 Topics)",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 1,
-      "scannedCount": 8,
-      "lastCheckedAt": "2026-12-31T10:40:16.578Z",
+      "matchedCount": 45,
+      "scannedCount": 221,
+      "lastCheckedAt": "2026-12-31T11:09:30.089Z",
       "error": null
     },
     {
@@ -32,9 +32,9 @@
       "region": "France (National + Regional)",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 1,
-      "scannedCount": 58,
-      "lastCheckedAt": "2026-12-31T10:40:16.586Z",
+      "matchedCount": 16,
+      "scannedCount": 170,
+      "lastCheckedAt": "2026-12-31T11:09:30.102Z",
       "error": null
     },
     {
@@ -43,9 +43,9 @@
       "region": "Global Projects (English)",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 0,
-      "scannedCount": 10,
-      "lastCheckedAt": "2026-12-31T10:40:16.589Z",
+      "matchedCount": 1,
+      "scannedCount": 250,
+      "lastCheckedAt": "2026-12-31T11:09:30.106Z",
       "error": null
     },
     {
@@ -54,9 +54,9 @@
       "region": "United Kingdom (English)",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 0,
-      "scannedCount": 0,
-      "lastCheckedAt": "2026-12-31T10:40:16.590Z",
+      "matchedCount": 1,
+      "scannedCount": 73,
+      "lastCheckedAt": "2026-12-31T11:09:30.108Z",
       "error": null
     },
     {
@@ -65,9 +65,9 @@
       "region": "UK High-Value (English)",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 2,
+      "matchedCount": 3,
       "scannedCount": 800,
-      "lastCheckedAt": "2026-12-31T10:40:16.591Z",
+      "lastCheckedAt": "2026-12-31T11:09:30.109Z",
       "error": null
     },
     {
@@ -76,9 +76,9 @@
       "region": "Canada (Federal · English)",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 0,
+      "matchedCount": 3,
       "scannedCount": 963,
-      "lastCheckedAt": "2026-12-31T10:40:16.593Z",
+      "lastCheckedAt": "2026-12-31T11:09:30.110Z",
       "error": null
     },
     {
@@ -89,7 +89,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 213,
-      "lastCheckedAt": "2026-12-31T10:40:16.594Z",
+      "lastCheckedAt": "2026-12-31T11:09:30.112Z",
       "error": null
     },
     {
@@ -99,8 +99,8 @@
       "status": "working",
       "httpStatus": 200,
       "matchedCount": 0,
-      "scannedCount": 11,
-      "lastCheckedAt": "2026-12-31T10:40:16.595Z",
+      "scannedCount": 112,
+      "lastCheckedAt": "2026-12-31T11:09:30.114Z",
       "error": null
     },
     {
@@ -111,7 +111,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 0,
-      "lastCheckedAt": "2026-12-31T10:40:16.596Z",
+      "lastCheckedAt": "2026-12-31T11:09:30.115Z",
       "error": null
     },
     {
@@ -121,8 +121,8 @@
       "status": "working",
       "httpStatus": 200,
       "matchedCount": 0,
-      "scannedCount": 52,
-      "lastCheckedAt": "2026-12-31T10:40:16.599Z",
+      "scannedCount": 158,
+      "lastCheckedAt": "2026-12-31T11:09:30.117Z",
       "error": null
     },
     {
@@ -131,9 +131,9 @@
       "region": "Global + India (GeM) + UAE + UN",
       "status": "working",
       "httpStatus": 200,
-      "matchedCount": 10,
-      "scannedCount": 31,
-      "lastCheckedAt": "2026-12-31T10:40:16.600Z",
+      "matchedCount": 20,
+      "scannedCount": 51,
+      "lastCheckedAt": "2026-12-31T11:09:30.118Z",
       "error": null,
       "requiresKeyEnv": "SERPAPI_KEY"
     },
@@ -145,7 +145,7 @@
       "httpStatus": 200,
       "matchedCount": 0,
       "scannedCount": 0,
-      "lastCheckedAt": "2026-12-31T10:40:16.602Z",
+      "lastCheckedAt": "2026-12-31T11:09:30.121Z",
       "error": null
     }
   ],
@@ -158,6 +158,46 @@
     "lastAutoRunAt": "2026-12-31T10:28:35.429Z"
   },
   "logs": [
+    {
+      "time": "2026-12-31T11:13:01.190Z",
+      "level": "ok",
+      "message": "[Google Sheet Sync] Synced 33 open RFP(s) — appended 30 new, refreshed 3 existing (33 total in Google Sheet). (Synced in 11-column mode for your current Apps Script — redeploy updated Code.gs once to put Fit Score into its own Col L.)"
+    },
+    {
+      "time": "2026-12-31T11:10:50.938Z",
+      "level": "error",
+      "message": "[Google Sheet Auto-Sync] Exception: 資料中的欄數與範圍中的欄數不符。資料中有 12 欄，但範圍中有 11 欄。"
+    },
+    {
+      "time": "2026-12-31T11:09:30.088Z",
+      "level": "ok",
+      "message": "[Manual] 12/11 free APIs live · Scanned 65 candidates · AI translated/scored 6 new (59 cached) -> 33 relevant English RFP(s) saved (28.2 KB)."
+    },
+    {
+      "time": "2026-12-31T11:08:39.159Z",
+      "level": "error",
+      "message": "[Google Sheet Auto-Sync] Exception: 資料中的欄數與範圍中的欄數不符。資料中有 12 欄，但範圍中有 11 欄。"
+    },
+    {
+      "time": "2026-12-31T11:06:50.472Z",
+      "level": "ok",
+      "message": "[Manual] 12/11 free APIs live · Scanned 65 candidates · AI translated/scored 65 new (0 cached) -> 35 relevant English RFP(s) saved (29.7 KB)."
+    },
+    {
+      "time": "2026-12-31T11:06:11.171Z",
+      "level": "error",
+      "message": "[Google Sheet Auto-Sync] Exception: 資料中的欄數與範圍中的欄數不符。資料中有 12 欄，但範圍中有 11 欄。"
+    },
+    {
+      "time": "2026-12-31T11:02:16.016Z",
+      "level": "ok",
+      "message": "[Manual] 12/11 free APIs live · Scanned 64 candidates · AI translated/scored 64 new (0 cached) -> 32 relevant English RFP(s) saved (27.3 KB)."
+    },
+    {
+      "time": "2026-12-31T10:50:09.027Z",
+      "level": "ok",
+      "message": "[Google Sheet Sync] Synced 3 open RFP(s) — appended 0 new, refreshed 3 existing (3 total in Google Sheet)."
+    },
     {
       "time": "2026-12-31T10:41:13.384Z",
       "level": "ok",
@@ -367,46 +407,6 @@
       "time": "2026-12-29T11:04:43.014Z",
       "level": "ok",
       "message": "[Google Sheet Auto-Sync] Appended 1 new row(s) below previous rows and refreshed 8 row(s) (98 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T11:04:19.657Z",
-      "level": "ok",
-      "message": "[Manual] 6/7 free APIs live — found 9 RFP(s). Appended 9 new row(s) below previous 0 row(s) in data/rfps.xlsx (9 total, 9.1 KB)."
-    },
-    {
-      "time": "2026-12-29T11:04:19.628Z",
-      "level": "info",
-      "message": "Automation enabled: fetches all 7 free APIs every 1 hour(s) and appends new RFPs below previous rows automatically."
-    },
-    {
-      "time": "2026-12-29T10:58:36.944Z",
-      "level": "ok",
-      "message": "[Google Sheet Auto-Sync] Appended 0 new row(s) below previous rows and refreshed 19 row(s) (97 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T10:58:14.761Z",
-      "level": "ok",
-      "message": "[Auto-Run] 5/5 free APIs live — found 19 RFP(s). Appended 0 new row(s) below previous 19 row(s) in data/rfps.xlsx (19 total, 11.1 KB)."
-    },
-    {
-      "time": "2026-12-29T09:06:33.058Z",
-      "level": "ok",
-      "message": "[Google Sheet Auto-Sync] Appended 0 new row(s) below previous rows and refreshed 19 row(s) (53 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T09:06:10.094Z",
-      "level": "ok",
-      "message": "[Manual] 5/5 free APIs live — found 19 RFP(s). Appended 19 new row(s) below previous 0 row(s) in data/rfps.xlsx (19 total, 11.1 KB)."
-    },
-    {
-      "time": "2026-12-29T09:05:20.588Z",
-      "level": "ok",
-      "message": "[Google Sheet Auto-Sync] Appended 16 new row(s) below previous rows and refreshed 4 row(s) (53 total in Google Sheet)."
-    },
-    {
-      "time": "2026-12-29T09:04:57.806Z",
-      "level": "ok",
-      "message": "[Manual] 5/5 free APIs live — found 20 RFP(s). Appended 20 new row(s) below previous 0 row(s) in data/rfps.xlsx (20 total, 11.5 KB)."
     }
   ]
 }
